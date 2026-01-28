@@ -30,18 +30,28 @@ export function PeriodicTableGrid({ resources }: PeriodicTableGridProps) {
   const baseCardSize = isMobile ? 64 : 72;
   const cardSize = Math.round(baseCardSize * zoomLevel);
 
-  // Filter only by search query - we show all resources but mute non-matching categories
+  // Filter by search query and category (on mobile, category filters completely)
   const filteredResources = useMemo(() => {
-    if (searchQuery === "") return resources;
+    let filtered = resources;
 
-    return resources.filter((resource) => {
-      return (
-        resource.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        resource.prefix.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        resource.description.toLowerCase().includes(searchQuery.toLowerCase())
-      );
-    });
-  }, [resources, searchQuery]);
+    // Apply search filter
+    if (searchQuery !== "") {
+      filtered = filtered.filter((resource) => {
+        return (
+          resource.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          resource.prefix.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          resource.description.toLowerCase().includes(searchQuery.toLowerCase())
+        );
+      });
+    }
+
+    // On mobile, filter by category completely (don't show grayed out)
+    if (isMobile && selectedCategory !== null) {
+      filtered = filtered.filter((resource) => resource.category === selectedCategory);
+    }
+
+    return filtered;
+  }, [resources, searchQuery, isMobile, selectedCategory]);
 
   const handleCategoryClick = (categoryId: Category) => {
     // Toggle: if already selected, deselect (show all); otherwise select this one
@@ -52,8 +62,10 @@ export function PeriodicTableGrid({ resources }: PeriodicTableGridProps) {
     }
   };
 
-  // Check if a resource should be muted (grayed out)
+  // Check if a resource should be muted (grayed out) - only on desktop
+  // On mobile, we filter instead of muting
   const isResourceMuted = (resource: AzureResource) => {
+    if (isMobile) return false; // Mobile uses filtering, not muting
     if (selectedCategory === null) return false;
     return resource.category !== selectedCategory;
   };
