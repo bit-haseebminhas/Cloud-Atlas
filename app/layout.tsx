@@ -9,7 +9,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Azure Periodic Table | BITSUMMIT",
+  title: "Azure Atlas | BITSUMMIT",
   description:
     "Bringing together core Azure content to supercharge your productivity. Explore Azure services, naming conventions, and infrastructure as code examples.",
   keywords: [
@@ -21,14 +21,15 @@ export const metadata: Metadata = {
     "Bicep",
     "ARM",
     "BITSUMMIT",
+    "Azure Atlas",
   ],
   authors: [{ name: "BITSUMMIT" }],
   openGraph: {
-    title: "Azure Periodic Table | BITSUMMIT",
+    title: "Azure Atlas | BITSUMMIT",
     description:
       "Bringing together core Azure content to supercharge your productivity.",
-    url: "https://azureperiodictable.bitsummit.com",
-    siteName: "Azure Periodic Table",
+    url: "https://azureatlas.bitsummit.com",
+    siteName: "Azure Atlas",
     type: "website",
   },
 };

@@ -24,7 +24,7 @@ export function ResourceDetail({ resource }: ResourceDetailProps) {
       <Link href="/">
         <Button variant="ghost" className="mb-6">
           <ArrowLeft className="mr-2 h-4 w-4" />
-          Back to Periodic Table
+          Back to Atlas
         </Button>
       </Link>
 

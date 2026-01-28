@@ -21,15 +21,15 @@ export async function generateMetadata({
 
   if (!resource) {
     return {
-      title: "Resource Not Found | Azure Periodic Table",
+      title: "Resource Not Found | Azure Atlas",
     };
   }
 
   return {
-    title: `${resource.name} | Azure Periodic Table | BITSUMMIT`,
+    title: `${resource.name} | Azure Atlas | BITSUMMIT`,
     description: resource.description.substring(0, 160),
     openGraph: {
-      title: `${resource.name} | Azure Periodic Table`,
+      title: `${resource.name} | Azure Atlas`,
       description: resource.description,
     },
   };

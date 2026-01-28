@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AzureResource, Category, CATEGORIES, getCategoryConfig } from "@/types/resource";
+import { AzureResource, Category, CATEGORIES } from "@/types/resource";
 import { ResourceCard } from "./resource-card";
 import { Toolbar } from "./toolbar";
 import { DetailSheet } from "@/components/resource-detail/detail-sheet";
@@ -12,35 +12,40 @@ interface PeriodicTableGridProps {
 
 export function PeriodicTableGrid({ resources }: PeriodicTableGridProps) {
   const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategories, setSelectedCategories] = useState<Category[]>(
-    CATEGORIES.map((c) => c.id)
-  );
+  const [selectedCategory, setSelectedCategory] = useState<Category | null>(null);
   const [selectedResource, setSelectedResource] = useState<AzureResource | null>(null);
+  const [zoomLevel, setZoomLevel] = useState(1);
 
+  // Calculate card size based on zoom
+  const baseCardSize = 72;
+  const cardSize = Math.round(baseCardSize * zoomLevel);
+
+  // Filter only by search query - we show all resources but mute non-matching categories
   const filteredResources = useMemo(() => {
+    if (searchQuery === "") return resources;
+
     return resources.filter((resource) => {
-      // Filter by search query
-      const matchesSearch =
-        searchQuery === "" ||
+      return (
         resource.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         resource.prefix.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        resource.description.toLowerCase().includes(searchQuery.toLowerCase());
-
-      // Filter by category
-      const matchesCategory =
-        selectedCategories.length === 0 ||
-        selectedCategories.includes(resource.category);
-
-      return matchesSearch && matchesCategory;
+        resource.description.toLowerCase().includes(searchQuery.toLowerCase())
+      );
     });
-  }, [resources, searchQuery, selectedCategories]);
+  }, [resources, searchQuery]);
 
-  const handleCategoryToggle = (categoryId: Category) => {
-    if (selectedCategories.includes(categoryId)) {
-      setSelectedCategories(selectedCategories.filter((c) => c !== categoryId));
+  const handleCategoryClick = (categoryId: Category) => {
+    // Toggle: if already selected, deselect (show all); otherwise select this one
+    if (selectedCategory === categoryId) {
+      setSelectedCategory(null);
     } else {
-      setSelectedCategories([...selectedCategories, categoryId]);
+      setSelectedCategory(categoryId);
     }
+  };
+
+  // Check if a resource should be muted (grayed out)
+  const isResourceMuted = (resource: AzureResource) => {
+    if (selectedCategory === null) return false;
+    return resource.category !== selectedCategory;
   };
 
   return (
@@ -48,23 +53,28 @@ export function PeriodicTableGrid({ resources }: PeriodicTableGridProps) {
       <Toolbar
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
-        selectedCategories={selectedCategories}
-        onCategoriesChange={setSelectedCategories}
+        selectedCategory={selectedCategory}
+        onCategoryChange={setSelectedCategory}
+        zoomLevel={zoomLevel}
+        onZoomChange={setZoomLevel}
       />
 
-      <div className="flex gap-4">
+      <div className="flex gap-4" data-grid="azure-atlas">
         {/* Main Grid */}
         <div className="flex-1">
           <div
-            className="grid gap-1 justify-center"
+            className="grid gap-1"
             style={{
-              gridTemplateColumns: "repeat(auto-fill, 72px)",
+              gridTemplateColumns: `repeat(auto-fill, minmax(${cardSize}px, ${cardSize}px))`,
+              justifyContent: "start",
             }}
           >
             {filteredResources.map((resource) => (
               <ResourceCard
                 key={resource.id}
                 resource={resource}
+                muted={isResourceMuted(resource)}
+                size={cardSize}
                 onClick={() => setSelectedResource(resource)}
               />
             ))}
@@ -80,25 +90,26 @@ export function PeriodicTableGrid({ resources }: PeriodicTableGridProps) {
         </div>
 
         {/* Category Legend - Right Side */}
-        <div className="hidden lg:block w-40 shrink-0">
-          <div className="sticky top-4 space-y-1">
+        <div className="hidden lg:block w-48 shrink-0">
+          <div className="sticky top-4 space-y-1.5">
             {CATEGORIES.map((category) => {
-              const isSelected = selectedCategories.includes(category.id);
+              const isSelected = selectedCategory === category.id;
+              const isAnySelected = selectedCategory !== null;
               return (
                 <button
                   key={category.id}
-                  onClick={() => handleCategoryToggle(category.id)}
+                  onClick={() => handleCategoryClick(category.id)}
                   className={`
                     flex items-center gap-2 w-full text-left px-2 py-1 rounded text-sm
-                    transition-opacity hover:opacity-80
-                    ${!isSelected ? "opacity-40" : ""}
+                    transition-all duration-200 hover:bg-muted/50
+                    ${isAnySelected && !isSelected ? "opacity-50" : "opacity-100"}
                   `}
                 >
+                  <span className="truncate flex-1 text-right">{category.name}</span>
                   <div
-                    className="w-4 h-4 rounded-sm shrink-0"
+                    className="w-4 h-4 rounded shrink-0"
                     style={{ backgroundColor: category.color }}
                   />
-                  <span className="truncate">{category.name}</span>
                 </button>
               );
             })}

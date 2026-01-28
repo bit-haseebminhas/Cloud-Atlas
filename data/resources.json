@@ -14,7 +14,7 @@
       "scope": "tenant"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/governance/management-groups/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -44,7 +44,7 @@
       "scope": "tenant"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/create-subscription",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -74,7 +74,7 @@
       "scope": "tenant"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/manage-resource-groups-portal",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -104,7 +104,7 @@
       "scope": "tenant"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -134,7 +134,7 @@
       "scope": "tenant"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/governance/policy/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -164,7 +164,7 @@
       "scope": "tenant"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/governance/policy/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -194,7 +194,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/application-gateway/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -224,7 +224,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-network/application-security-groups",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -254,7 +254,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -284,7 +284,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-monitoring-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -314,7 +314,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-manage-subnet",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -344,7 +344,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -374,7 +374,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -404,7 +404,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -434,7 +434,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-addresses",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -464,7 +464,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-about",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -494,7 +494,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -524,7 +524,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -554,7 +554,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -584,7 +584,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-address-prefix",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -614,7 +614,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -644,7 +644,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -674,7 +674,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/expressroute/how-to-routefilter-portal",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -704,7 +704,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/expressroute/how-to-routefilter-portal",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -734,7 +734,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-howto-site-to-site-resource-manager-portal",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -764,7 +764,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/dns/dns-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -794,7 +794,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -824,7 +824,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-network/manage-route-table",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -854,7 +854,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-site-to-site-portal",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -884,7 +884,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/dns/private-dns-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -914,7 +914,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/nat-gateway/nat-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -944,7 +944,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoint-policies-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -974,7 +974,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1004,7 +1004,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/firewall/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1034,7 +1034,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-network-interface",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1064,7 +1064,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1094,7 +1094,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/web-application-firewall/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1124,7 +1124,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/firewall/policy-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1154,7 +1154,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1184,7 +1184,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1214,7 +1214,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/application-gateway-waf-configuration",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1244,7 +1244,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/cdn/cdn-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1274,7 +1274,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/web-application-firewall/afds/afds-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1304,7 +1304,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/cdn/cdn-create-endpoint-how-to",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1334,7 +1334,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1364,7 +1364,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1394,7 +1394,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/app-service/environment/intro",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1424,7 +1424,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/app-service/overview-hosting-plans",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1454,7 +1454,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/app-service/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1484,7 +1484,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1514,7 +1514,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/static-web-apps/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1544,7 +1544,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1574,7 +1574,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-machines/azure-compute-gallery",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1604,7 +1604,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1634,7 +1634,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1664,7 +1664,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-machines/linux/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1694,7 +1694,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-machines/windows/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1724,7 +1724,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1754,7 +1754,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1784,7 +1784,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-machines/snapshot-copy-managed-disk",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1814,7 +1814,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/aks/intro-kubernetes",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1844,7 +1844,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/container-registry/container-registry-intro",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1874,7 +1874,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1904,7 +1904,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/container-apps/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1934,7 +1934,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/container-apps/environment",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1964,7 +1964,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/azure-arc/kubernetes/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -1994,7 +1994,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -2024,7 +2024,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/cosmos-db/introduction",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -2054,7 +2054,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/azure-sql/database/sql-database-paas-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -2084,7 +2084,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/azure-sql/database/sql-database-paas-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -2114,7 +2114,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/mysql/single-server/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -2144,7 +2144,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/postgresql/single-server/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -2174,7 +2174,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-pool-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -2204,7 +2204,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/sql-managed-instance-paas-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -2234,7 +2234,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -2264,7 +2264,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/mariadb/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -2294,7 +2294,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -2324,7 +2324,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-introduction",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -2354,7 +2354,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/data-lake-analytics/data-lake-analytics-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -2384,7 +2384,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/storsimple/storsimple-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -2414,7 +2414,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/machine-learning/overview-what-is-azure-machine-learning",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -2444,7 +2444,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/ai-services/openai/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -2474,7 +2474,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -2504,7 +2504,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -2534,7 +2534,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview-identity",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -2564,7 +2564,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/ai-services/anomaly-detector/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -2594,7 +2594,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -2624,7 +2624,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/bot-service/bot-service-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -2654,7 +2654,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/ai-services/personalizer/what-is-personalizer",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -2684,7 +2684,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/ai-services/metrics-advisor/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -2714,7 +2714,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/azure-video-indexer/video-indexer-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -2744,7 +2744,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/ai-services/immersive-reader/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -2774,7 +2774,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/ai-services/translator/translator-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -2804,7 +2804,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -2834,7 +2834,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -2864,7 +2864,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -2894,7 +2894,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/analysis-services/analysis-services-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -2924,7 +2924,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-introduction",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -2954,7 +2954,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/event-grid/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -2984,7 +2984,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/event-grid/event-domains",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -3014,7 +3014,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/event-grid/concepts",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -3044,7 +3044,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/data-explorer/data-explorer-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -3074,7 +3074,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/data-explorer/data-explorer-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -3104,7 +3104,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/hdinsight/hadoop/apache-hadoop-introduction",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -3134,7 +3134,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/hdinsight/hbase/apache-hbase-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -3164,7 +3164,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/hdinsight/kafka/apache-kafka-introduction",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -3194,7 +3194,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/hdinsight/spark/apache-spark-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -3224,7 +3224,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/hdinsight/storm/apache-storm-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -3254,7 +3254,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/hdinsight/r-server/r-server-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -3284,7 +3284,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-features",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -3314,7 +3314,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-about",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -3344,7 +3344,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/iot-hub/iot-concepts-and-iot-hub",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -3374,7 +3374,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/databricks/introduction/",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -3404,7 +3404,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/data-factory/introduction",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -3434,7 +3434,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/time-series-insights/overview-what-is-tsi",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -3464,7 +3464,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/purview/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -3494,7 +3494,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-desktop/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -3524,7 +3524,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-desktop/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -3554,7 +3554,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-desktop/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -3584,7 +3584,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -3614,7 +3614,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/power-bi/developer/embedded/embedded-analytics-power-bi",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -3644,7 +3644,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-new-workspaces",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -3674,7 +3674,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/azure-app-configuration/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -3704,7 +3704,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/azure-signalr/signalr-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -3734,7 +3734,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/digital-twins/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -3764,7 +3764,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/load-testing/overview-what-is-azure-load-testing",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -3794,7 +3794,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/devtest-labs/devtest-lab-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -3824,7 +3824,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/notification-hubs/notification-hubs-push-notification-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -3854,7 +3854,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/notification-hubs/notification-hubs-push-notification-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -3884,7 +3884,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -3914,7 +3914,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-messaging-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -3944,7 +3944,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-queues-topics-subscriptions",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -3974,7 +3974,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-queues-topics-subscriptions",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -4004,7 +4004,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-enterprise-integration-create-integration-account",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -4034,7 +4034,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/dms/dms-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -4064,7 +4064,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/migrate/migrate-services-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -4094,7 +4094,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/backup/backup-azure-recovery-services-vault-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -4124,7 +4124,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/api-management/api-management-key-concepts",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -4154,7 +4154,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/automation/automation-intro",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -4184,7 +4184,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/iot-dps/about-iot-dps",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -4214,7 +4214,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/iot-dps/about-iot-dps",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -4244,7 +4244,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/action-groups",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -4274,7 +4274,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/governance/blueprints/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -4304,7 +4304,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/governance/blueprints/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -4334,7 +4334,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/key-vault/general/overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -4364,7 +4364,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -4394,7 +4394,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/batch/batch-technical-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -4424,7 +4424,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -4454,7 +4454,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/azure-maps/about-azure-maps",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -4484,7 +4484,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/synapse-analytics/overview-what-is",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -4514,7 +4514,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/synapse-analytics/sql-data-warehouse/sql-data-warehouse-overview-what-is",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -4544,7 +4544,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/synapse-analytics/spark/apache-spark-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {
@@ -4574,7 +4574,7 @@
       "scope": "resource group"
     },
     "references": {
-      "microsoftLearn": "https://learn.microsoft.com/en-us/azure/",
+      "microsoftLearn": "https://learn.microsoft.com/en-us/fabric/get-started/microsoft-fabric-overview",
       "pricing": "https://azure.microsoft.com/en-us/pricing/"
     },
     "code": {

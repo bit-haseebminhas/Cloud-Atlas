@@ -26,8 +26,8 @@ export function DetailSheet({ resource, open, onClose }: DetailSheetProps) {
 
   return (
     <Sheet open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
-      <SheetContent className="w-full sm:max-w-lg overflow-y-auto">
-        <SheetHeader className="pb-4">
+      <SheetContent className="w-full sm:max-w-lg overflow-y-auto gap-0">
+        <SheetHeader className="pb-6">
           <div className="flex items-start gap-3">
             <div
               className="w-12 h-12 rounded-lg flex items-center justify-center shrink-0"
@@ -43,7 +43,7 @@ export function DetailSheet({ resource, open, onClose }: DetailSheetProps) {
           </div>
         </SheetHeader>
 
-        <div className="space-y-6">
+        <div className="space-y-6 px-4 pb-6">
           {/* General Section */}
           <div>
             <h3 className="font-semibold text-lg mb-1">General</h3>
@@ -51,7 +51,7 @@ export function DetailSheet({ resource, open, onClose }: DetailSheetProps) {
               General information about the service.
             </p>
 
-            <div className="space-y-4">
+            <div className="space-y-3">
               <div>
                 <h4 className="font-medium text-sm mb-1">Description</h4>
                 <p className="text-sm text-muted-foreground">
@@ -60,14 +60,14 @@ export function DetailSheet({ resource, open, onClose }: DetailSheetProps) {
               </div>
 
               <div>
-                <h4 className="font-medium text-sm mb-2">Namespace and Entity</h4>
+                <h4 className="font-medium text-sm mb-1">Namespace and Entity</h4>
                 <Badge variant="secondary" className="font-mono text-xs">
                   {resource.namespace}
                 </Badge>
               </div>
 
               <div>
-                <h4 className="font-medium text-sm mb-2">Category</h4>
+                <h4 className="font-medium text-sm mb-1">Category</h4>
                 <Badge
                   style={{
                     backgroundColor: category.color,
@@ -79,7 +79,7 @@ export function DetailSheet({ resource, open, onClose }: DetailSheetProps) {
               </div>
 
               <div>
-                <h4 className="font-medium text-sm mb-2">References</h4>
+                <h4 className="font-medium text-sm mb-1">References</h4>
                 <div className="flex flex-wrap gap-2">
                   {resource.references.microsoftLearn && (
                     <Button variant="outline" size="sm" asChild>
