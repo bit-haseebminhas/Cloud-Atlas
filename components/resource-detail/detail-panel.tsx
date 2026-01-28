@@ -1,6 +1,7 @@
 "use client";
 
-import { AzureResource, getCategoryConfig } from "@/types/resource";
+import { useState } from "react";
+import { AzureResource, getCategoryConfig, PrivateEndpointConfig } from "@/types/resource";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -8,7 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Separator } from "@/components/ui/separator";
 import { CodeBlock } from "./code-block";
 import { ChatSection } from "./chat-section";
-import { ArrowLeft, ExternalLink } from "lucide-react";
+import { ArrowLeft, ExternalLink, Terminal, Calculator } from "lucide-react";
 import Link from "next/link";
 
 interface ResourceDetailProps {
@@ -175,25 +176,215 @@ export function ResourceDetail({ resource }: ResourceDetailProps) {
               </TabsList>
 
               {resource.code.terraform && (
-                <TabsContent value="terraform">
+                <TabsContent value="terraform" className="space-y-4">
+                  {resource.references.terraformDocs && (
+                    <Button variant="outline" size="sm" asChild>
+                      <a
+                        href={resource.references.terraformDocs}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Official Documentation
+                        <img src="/logos/terraform.svg" alt="Terraform" className="ml-2 h-4 w-4" />
+                      </a>
+                    </Button>
+                  )}
                   <CodeBlock code={resource.code.terraform} language="terraform" />
                 </TabsContent>
               )}
 
               {resource.code.bicep && (
-                <TabsContent value="bicep">
+                <TabsContent value="bicep" className="space-y-4">
+                  {resource.references.bicepDocs && (
+                    <Button variant="outline" size="sm" asChild>
+                      <a
+                        href={resource.references.bicepDocs}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Official Documentation
+                        <img src="/logos/bicep.svg" alt="Bicep" className="ml-2 h-4 w-4" />
+                      </a>
+                    </Button>
+                  )}
                   <CodeBlock code={resource.code.bicep} language="bicep" />
                 </TabsContent>
               )}
 
               {resource.code.arm && (
-                <TabsContent value="arm">
+                <TabsContent value="arm" className="space-y-4">
+                  {resource.references.armDocs && (
+                    <Button variant="outline" size="sm" asChild>
+                      <a
+                        href={resource.references.armDocs}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Official Documentation
+                        <img src="/logos/arm.svg" alt="ARM" className="ml-2 h-4 w-4" />
+                      </a>
+                    </Button>
+                  )}
                   <CodeBlock code={resource.code.arm} language="arm" />
                 </TabsContent>
               )}
             </Tabs>
           </CardContent>
         </Card>
+
+        {/* Utilities Section */}
+        <Card>
+          <CardHeader>
+            <CardTitle>Utilities</CardTitle>
+            <p className="text-sm text-muted-foreground">
+              Utilities to support app deployment or configuration.
+            </p>
+          </CardHeader>
+          <CardContent>
+            <div className="flex flex-wrap gap-2">
+              {resource.utilities?.portalUrl && (
+                <Button variant="outline" size="sm" asChild>
+                  <a
+                    href={resource.utilities.portalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Azure Portal
+                    <img src="/logos/microsoft-azure.svg" alt="Azure" className="ml-2 h-4 w-4" />
+                  </a>
+                </Button>
+              )}
+              <Button variant="outline" size="sm" asChild>
+                <a
+                  href="https://shell.azure.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Cloud Shell
+                  <Terminal className="ml-2 h-4 w-4" />
+                </a>
+              </Button>
+              {resource.references.pricing && (
+                <Button variant="outline" size="sm" asChild>
+                  <a
+                    href={resource.references.pricing}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Pricing Calculator
+                    <Calculator className="ml-2 h-4 w-4" />
+                  </a>
+                </Button>
+              )}
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Private Endpoints Section */}
+        {resource.privateEndpoints && (
+          <Card>
+            <CardHeader>
+              <CardTitle>Private Endpoints</CardTitle>
+              <p className="text-sm text-muted-foreground">
+                Details to successfully deploy private endpoints on Azure.
+              </p>
+            </CardHeader>
+            <CardContent>
+              <PrivateEndpointsSection privateEndpoints={resource.privateEndpoints} />
+            </CardContent>
+          </Card>
+        )}
+      </div>
+    </div>
+  );
+}
+
+interface PrivateEndpointsSectionProps {
+  privateEndpoints: {
+    commercial?: PrivateEndpointConfig;
+    government?: PrivateEndpointConfig;
+    china?: PrivateEndpointConfig;
+  };
+}
+
+function PrivateEndpointsSection({ privateEndpoints }: PrivateEndpointsSectionProps) {
+  const availableTabs = [];
+  if (privateEndpoints.commercial) availableTabs.push("commercial");
+  if (privateEndpoints.government) availableTabs.push("government");
+  if (privateEndpoints.china) availableTabs.push("china");
+
+  const [activeTab, setActiveTab] = useState(availableTabs[0] || "commercial");
+
+  const getConfig = (tab: string): PrivateEndpointConfig | undefined => {
+    switch (tab) {
+      case "commercial":
+        return privateEndpoints.commercial;
+      case "government":
+        return privateEndpoints.government;
+      case "china":
+        return privateEndpoints.china;
+      default:
+        return undefined;
+    }
+  };
+
+  const config = getConfig(activeTab);
+
+  if (!config) return null;
+
+  return (
+    <div className="space-y-4">
+      <Tabs value={activeTab} onValueChange={setActiveTab}>
+        <TabsList>
+          {privateEndpoints.commercial && (
+            <TabsTrigger value="commercial">Commercial</TabsTrigger>
+          )}
+          {privateEndpoints.government && (
+            <TabsTrigger value="government">Government</TabsTrigger>
+          )}
+          {privateEndpoints.china && (
+            <TabsTrigger value="china">China</TabsTrigger>
+          )}
+        </TabsList>
+      </Tabs>
+
+      <div className="space-y-4">
+        <div>
+          <h4 className="font-semibold text-sm mb-2">Sub-Resource Names</h4>
+          <div className="flex flex-wrap gap-2">
+            {config.subResourceNames.map((name) => (
+              <code key={name} className="px-2 py-1 bg-muted rounded text-sm">
+                {name}
+              </code>
+            ))}
+          </div>
+        </div>
+
+        <Separator />
+
+        <div>
+          <h4 className="font-semibold text-sm mb-2">Private DNS Zone Names</h4>
+          <div className="flex flex-wrap gap-2">
+            {config.privateDnsZoneNames.map((name) => (
+              <code key={name} className="px-2 py-1 bg-muted rounded text-sm">
+                {name}
+              </code>
+            ))}
+          </div>
+        </div>
+
+        <Separator />
+
+        <div>
+          <h4 className="font-semibold text-sm mb-2">Public DNS Zone Forwarders</h4>
+          <div className="flex flex-wrap gap-2">
+            {config.publicDnsZoneForwarders.map((name) => (
+              <code key={name} className="px-2 py-1 bg-muted rounded text-sm">
+                {name}
+              </code>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );

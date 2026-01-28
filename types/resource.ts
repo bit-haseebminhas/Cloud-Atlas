@@ -23,12 +23,32 @@ export interface NamingInfo {
 export interface References {
   microsoftLearn?: string;
   pricing?: string;
+  terraformDocs?: string;
+  bicepDocs?: string;
+  armDocs?: string;
 }
 
 export interface CodeExamples {
   terraform?: string;
   bicep?: string;
   arm?: string;
+}
+
+export interface PrivateEndpointConfig {
+  subResourceNames: string[];
+  privateDnsZoneNames: string[];
+  publicDnsZoneForwarders: string[];
+}
+
+export interface PrivateEndpoints {
+  commercial?: PrivateEndpointConfig;
+  government?: PrivateEndpointConfig;
+  china?: PrivateEndpointConfig;
+}
+
+export interface Utilities {
+  portalUrl?: string;
+  cloudShellCommand?: string;
 }
 
 export interface AzureResource {
@@ -43,6 +63,8 @@ export interface AzureResource {
   references: References;
   code: CodeExamples;
   suggestedQuestions: string[];
+  utilities?: Utilities;
+  privateEndpoints?: PrivateEndpoints;
 }
 
 export interface CategoryConfig {
