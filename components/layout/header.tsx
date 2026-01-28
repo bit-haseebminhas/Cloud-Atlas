@@ -1,6 +1,6 @@
 "use client";
 
-import { Moon, Sun, Github, Linkedin } from "lucide-react";
+import { Moon, Sun, Globe, Linkedin } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -36,12 +36,12 @@ export function Header() {
         <div className="flex items-center gap-2 ml-auto">
           <Button variant="ghost" size="icon" asChild>
             <Link
-              href="https://github.com/bitsummit"
+              href="https://www.bitsummit.com"
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Github className="h-5 w-5" />
-              <span className="sr-only">GitHub</span>
+              <Globe className="h-5 w-5" />
+              <span className="sr-only">Website</span>
             </Link>
           </Button>
           <Button variant="ghost" size="icon" asChild>
