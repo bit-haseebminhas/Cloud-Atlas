@@ -10,7 +10,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from "@/components/ui/sheet";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Separator } from "@/components/ui/separator";
 import { ChatSection } from "./chat-section";
 import { CodeBlock } from "./code-block";
@@ -132,13 +132,14 @@ export function DetailSheet({ resource, open, onClose }: DetailSheetProps) {
                   <TabsTrigger value="bicep" className="text-xs">Bicep</TabsTrigger>
                 )}
                 {resource.code.arm && (
-                  <TabsTrigger value="arm" className="text-xs">ARM</TabsTrigger>
+                  <TabsTrigger value="arm" className="text-xs">ARM Template</TabsTrigger>
                 )}
               </TabsList>
+
               {resource.code.terraform && (
-                <div data-state="active" className="mt-2">
+                <TabsContent value="terraform" className="mt-2 space-y-2">
                   {resource.references.terraformDocs && (
-                    <Button variant="outline" size="sm" className="mb-2" asChild>
+                    <Button variant="outline" size="sm" asChild>
                       <a
                         href={resource.references.terraformDocs}
                         target="_blank"
@@ -150,7 +151,43 @@ export function DetailSheet({ resource, open, onClose }: DetailSheetProps) {
                     </Button>
                   )}
                   <CodeBlock code={resource.code.terraform} language="terraform" />
-                </div>
+                </TabsContent>
+              )}
+
+              {resource.code.bicep && (
+                <TabsContent value="bicep" className="mt-2 space-y-2">
+                  {resource.references.bicepDocs && (
+                    <Button variant="outline" size="sm" asChild>
+                      <a
+                        href={resource.references.bicepDocs}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Official Documentation
+                        <img src="/logos/bicep.svg" alt="Bicep" className="ml-2 h-4 w-4" />
+                      </a>
+                    </Button>
+                  )}
+                  <CodeBlock code={resource.code.bicep} language="bicep" />
+                </TabsContent>
+              )}
+
+              {resource.code.arm && (
+                <TabsContent value="arm" className="mt-2 space-y-2">
+                  {resource.references.armDocs && (
+                    <Button variant="outline" size="sm" asChild>
+                      <a
+                        href={resource.references.armDocs}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Official Documentation
+                        <img src="/logos/arm.svg" alt="ARM" className="ml-2 h-4 w-4" />
+                      </a>
+                    </Button>
+                  )}
+                  <CodeBlock code={resource.code.arm} language="json" />
+                </TabsContent>
               )}
             </Tabs>
           </div>
