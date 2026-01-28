@@ -1,6 +1,6 @@
 "use client";
 
-import { Share2, Download, Maximize2, ZoomIn, ZoomOut, MessageCircle, MoreHorizontal } from "lucide-react";
+import { Share2, Maximize2, ZoomIn, ZoomOut, MessageCircle, MoreHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Category } from "@/types/resource";
@@ -17,8 +17,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Search } from "lucide-react";
-import domtoimage from "dom-to-image-more";
-import { useState } from "react";
 
 interface ToolbarProps {
   searchQuery: string;
@@ -35,8 +33,6 @@ export function Toolbar({
   zoomLevel,
   onZoomChange,
 }: ToolbarProps) {
-  const [isDownloading, setIsDownloading] = useState(false);
-
   const handleShare = async () => {
     if (navigator.share) {
       await navigator.share({
@@ -46,38 +42,6 @@ export function Toolbar({
       });
     } else {
       await navigator.clipboard.writeText(window.location.href);
-    }
-  };
-
-  const handleDownload = async () => {
-    setIsDownloading(true);
-    try {
-      // Find the grid element to capture
-      const gridElement = document.querySelector('[data-grid="azure-atlas"]') as HTMLElement;
-      const targetElement = gridElement || document.querySelector('main') as HTMLElement;
-
-      if (!targetElement) {
-        console.error('No element found to capture');
-        return;
-      }
-
-      // Use dom-to-image-more which has better CSS support
-      const dataUrl = await domtoimage.toPng(targetElement, {
-        bgcolor: '#0f172a',
-        scale: 2,
-        style: {
-          transform: 'none',
-        },
-      });
-
-      const link = document.createElement('a');
-      link.download = 'azure-atlas.png';
-      link.href = dataUrl;
-      link.click();
-    } catch (error) {
-      console.error('Download failed:', error);
-    } finally {
-      setIsDownloading(false);
     }
   };
 
@@ -126,10 +90,6 @@ export function Toolbar({
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start">
-              <DropdownMenuItem onClick={handleDownload} disabled={isDownloading}>
-                <Download className="h-4 w-4 mr-2" />
-                {isDownloading ? 'Downloading...' : 'Download'}
-              </DropdownMenuItem>
               <DropdownMenuItem onClick={handleTalkToExpert}>
                 <MessageCircle className="h-4 w-4 mr-2" />
                 Talk to Azure Expert
@@ -170,7 +130,7 @@ export function Toolbar({
 
       {/* Desktop: Original layout */}
       <div className="hidden md:flex items-center gap-3">
-        {/* Left - Share, Download, and Talk to Expert */}
+        {/* Left - Share and Talk to Expert */}
         <TooltipProvider>
           <Tooltip>
             <TooltipTrigger asChild>
@@ -180,21 +140,6 @@ export function Toolbar({
               </Button>
             </TooltipTrigger>
             <TooltipContent>Share this page</TooltipContent>
-          </Tooltip>
-
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={handleDownload}
-                disabled={isDownloading}
-              >
-                <Download className="h-4 w-4 mr-2" />
-                {isDownloading ? 'Downloading...' : 'Download'}
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>Export as image</TooltipContent>
           </Tooltip>
 
           <Tooltip>
