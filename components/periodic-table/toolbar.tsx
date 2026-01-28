@@ -17,7 +17,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Search } from "lucide-react";
-import html2canvas from "html2canvas";
+import domtoimage from "dom-to-image-more";
 import { useState } from "react";
 
 interface ToolbarProps {
@@ -54,31 +54,26 @@ export function Toolbar({
     try {
       // Find the grid element to capture
       const gridElement = document.querySelector('[data-grid="azure-atlas"]') as HTMLElement;
-      if (!gridElement) {
-        // Fallback to main content if grid not found
-        const mainContent = document.querySelector('main') as HTMLElement;
-        if (!mainContent) return;
+      const targetElement = gridElement || document.querySelector('main') as HTMLElement;
 
-        const canvas = await html2canvas(mainContent, {
-          backgroundColor: '#0f172a',
-          scale: 2,
-        });
-
-        const link = document.createElement('a');
-        link.download = 'azure-atlas.png';
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-      } else {
-        const canvas = await html2canvas(gridElement, {
-          backgroundColor: '#0f172a',
-          scale: 2,
-        });
-
-        const link = document.createElement('a');
-        link.download = 'azure-atlas.png';
-        link.href = canvas.toDataURL('image/png');
-        link.click();
+      if (!targetElement) {
+        console.error('No element found to capture');
+        return;
       }
+
+      // Use dom-to-image-more which has better CSS support
+      const dataUrl = await domtoimage.toPng(targetElement, {
+        bgcolor: '#0f172a',
+        scale: 2,
+        style: {
+          transform: 'none',
+        },
+      });
+
+      const link = document.createElement('a');
+      link.download = 'azure-atlas.png';
+      link.href = dataUrl;
+      link.click();
     } catch (error) {
       console.error('Download failed:', error);
     } finally {
