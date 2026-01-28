@@ -5,7 +5,6 @@ import { AzureResource, Category, CATEGORIES } from "@/types/resource";
 import { ResourceCard } from "./resource-card";
 import { Toolbar } from "./toolbar";
 import { DetailSheet } from "@/components/resource-detail/detail-sheet";
-import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 
 interface PeriodicTableGridProps {
   resources: AzureResource[];
@@ -81,50 +80,47 @@ export function PeriodicTableGrid({ resources }: PeriodicTableGridProps) {
         onZoomChange={setZoomLevel}
       />
 
-      {/* Mobile Category Selector - Horizontal Scrollable */}
+      {/* Mobile Category Selector - Stacked/Wrapped */}
       <div className="lg:hidden">
-        <ScrollArea className="w-full whitespace-nowrap">
-          <div className="flex gap-2 pb-2">
-            <button
-              onClick={() => setSelectedCategory(null)}
-              className={`
-                inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium
-                transition-all duration-200 shrink-0
-                ${selectedCategory === null
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-muted hover:bg-muted/80"
-                }
-              `}
-            >
-              All
-            </button>
-            {CATEGORIES.map((category) => {
-              const isSelected = selectedCategory === category.id;
-              return (
-                <button
-                  key={category.id}
-                  onClick={() => handleCategoryClick(category.id)}
-                  className={`
-                    inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium
-                    transition-all duration-200 shrink-0
-                    ${isSelected
-                      ? "text-white"
-                      : "bg-muted hover:bg-muted/80"
-                    }
-                  `}
-                  style={isSelected ? { backgroundColor: category.color } : {}}
-                >
-                  <div
-                    className="w-2.5 h-2.5 rounded-full shrink-0"
-                    style={{ backgroundColor: category.color }}
-                  />
-                  {category.name}
-                </button>
-              );
-            })}
-          </div>
-          <ScrollBar orientation="horizontal" />
-        </ScrollArea>
+        <div className="flex flex-wrap gap-2">
+          <button
+            onClick={() => setSelectedCategory(null)}
+            className={`
+              inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium
+              transition-all duration-200
+              ${selectedCategory === null
+                ? "bg-primary text-primary-foreground"
+                : "bg-muted hover:bg-muted/80"
+              }
+            `}
+          >
+            All
+          </button>
+          {CATEGORIES.map((category) => {
+            const isSelected = selectedCategory === category.id;
+            return (
+              <button
+                key={category.id}
+                onClick={() => handleCategoryClick(category.id)}
+                className={`
+                  inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium
+                  transition-all duration-200
+                  ${isSelected
+                    ? "text-white"
+                    : "bg-muted hover:bg-muted/80"
+                  }
+                `}
+                style={isSelected ? { backgroundColor: category.color } : {}}
+              >
+                <div
+                  className="w-2.5 h-2.5 rounded-full shrink-0"
+                  style={{ backgroundColor: category.color }}
+                />
+                {category.name}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       <div className="flex gap-4" data-grid="azure-atlas">
