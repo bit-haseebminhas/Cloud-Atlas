@@ -33,7 +33,7 @@ export function Header() {
           </Link>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 ml-auto">
           <Button variant="ghost" size="icon" asChild>
             <Link
               href="https://github.com/bitsummit"
