@@ -10,6 +10,7 @@ interface ResourceCardProps {
   muted?: boolean;
   size?: number;
   onClick?: () => void;
+  isMobile?: boolean;
 }
 
 // Helper to generate Azure icon URL from namespace
@@ -27,7 +28,7 @@ function getAzureIconUrl(namespace: string): string {
   return `https://raw.githubusercontent.com/microsoft/azure-icons/main/icons/${iconName}.svg`;
 }
 
-export function ResourceCard({ resource, muted = false, size = 72, onClick }: ResourceCardProps) {
+export function ResourceCard({ resource, muted = false, size = 72, onClick, isMobile = false }: ResourceCardProps) {
   const category = getCategoryConfig(resource.category);
   const [iconError, setIconError] = useState(false);
 
@@ -47,7 +48,10 @@ export function ResourceCard({ resource, muted = false, size = 72, onClick }: Re
       onClick={onClick}
       className={cn(
         "relative flex flex-col rounded transition-all duration-200",
-        "hover:scale-150 hover:shadow-xl hover:z-50",
+        // Reduced hover effect on mobile for better touch experience
+        isMobile
+          ? "active:scale-105 active:shadow-lg active:z-50"
+          : "hover:scale-150 hover:shadow-xl hover:z-50",
         "cursor-pointer border border-white/10"
       )}
       style={{
