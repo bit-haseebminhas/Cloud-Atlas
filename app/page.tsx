@@ -28,7 +28,7 @@ export default function Home() {
       </main>
 
       <footer className="border-t py-4 sm:py-6 text-center text-xs sm:text-sm text-muted-foreground px-4">
-        <p className="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-0">
+        <p className="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2">
           <span>
             Built by{" "}
             <a
@@ -40,9 +40,9 @@ export default function Home() {
               BITSUMMIT
             </a>
           </span>
-          <span className="hidden sm:inline">{" "}|{" "}</span>
+          <span className="hidden sm:inline">|</span>
           <span>Azure, Cloud & Data Analytics Consulting</span>
-          <span className="hidden sm:inline">{" "}|{" "}</span>
+          <span className="hidden sm:inline">|</span>
           <a
             href="https://www.bitsummit.com/contact"
             target="_blank"
