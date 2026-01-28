@@ -2,7 +2,6 @@
 
 import { AzureResource, getCategoryConfig } from "@/types/resource";
 import { cn } from "@/lib/utils";
-import Link from "next/link";
 
 interface ResourceCardProps {
   resource: AzureResource;
@@ -13,32 +12,31 @@ export function ResourceCard({ resource, onClick }: ResourceCardProps) {
   const category = getCategoryConfig(resource.category);
 
   return (
-    <Link
-      href={`/resource/${resource.id}`}
+    <button
       onClick={onClick}
       className={cn(
-        "group relative flex flex-col p-2 rounded-lg transition-all duration-200",
+        "relative flex flex-col p-1.5 rounded transition-all duration-150",
         "hover:scale-105 hover:shadow-lg hover:z-10",
-        "cursor-pointer border border-transparent hover:border-white/20",
-        "min-w-[90px] min-h-[100px]"
+        "cursor-pointer border border-white/10",
+        "w-[72px] h-[72px]"
       )}
       style={{ backgroundColor: category.color }}
     >
       {/* Length constraint - top right */}
-      <div className="absolute top-1 right-1 text-[10px] opacity-80 font-medium text-white">
+      <div className="absolute top-0.5 right-1 text-[8px] opacity-90 font-medium text-white">
         {resource.naming.length}
       </div>
 
       {/* Icon placeholder - top left */}
-      <div className="absolute top-1 left-1 w-5 h-5 flex items-center justify-center">
-        <div className="w-4 h-4 bg-white/20 rounded" />
+      <div className="absolute top-0.5 left-1 w-3.5 h-3.5 flex items-center justify-center">
+        <div className="w-3 h-3 bg-white/30 rounded-sm" />
       </div>
 
       {/* Prefix - center, large */}
-      <div className="flex-1 flex items-center justify-center mt-4">
+      <div className="flex-1 flex items-center justify-center mt-2">
         <span
           className={cn(
-            "text-lg font-bold leading-tight",
+            "text-base font-bold leading-none",
             category.textClass
           )}
         >
@@ -47,10 +45,10 @@ export function ResourceCard({ resource, onClick }: ResourceCardProps) {
       </div>
 
       {/* Name - bottom */}
-      <div className="mt-auto">
+      <div className="mt-auto pb-0.5">
         <p
           className={cn(
-            "text-[9px] font-medium leading-tight line-clamp-2 text-center",
+            "text-[7px] font-medium leading-tight line-clamp-2 text-center",
             category.textClass,
             "opacity-90"
           )}
@@ -58,6 +56,6 @@ export function ResourceCard({ resource, onClick }: ResourceCardProps) {
           {resource.name.toLowerCase()}
         </p>
       </div>
-    </Link>
+    </button>
   );
 }

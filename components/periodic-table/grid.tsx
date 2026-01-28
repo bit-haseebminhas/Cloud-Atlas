@@ -1,10 +1,10 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { AzureResource, Category, CATEGORIES } from "@/types/resource";
+import { AzureResource, Category, CATEGORIES, getCategoryConfig } from "@/types/resource";
 import { ResourceCard } from "./resource-card";
 import { Toolbar } from "./toolbar";
-import { Badge } from "@/components/ui/badge";
+import { DetailSheet } from "@/components/resource-detail/detail-sheet";
 
 interface PeriodicTableGridProps {
   resources: AzureResource[];
@@ -15,6 +15,7 @@ export function PeriodicTableGrid({ resources }: PeriodicTableGridProps) {
   const [selectedCategories, setSelectedCategories] = useState<Category[]>(
     CATEGORIES.map((c) => c.id)
   );
+  const [selectedResource, setSelectedResource] = useState<AzureResource | null>(null);
 
   const filteredResources = useMemo(() => {
     return resources.filter((resource) => {
@@ -34,22 +35,16 @@ export function PeriodicTableGrid({ resources }: PeriodicTableGridProps) {
     });
   }, [resources, searchQuery, selectedCategories]);
 
-  // Group resources by category for display
-  const resourcesByCategory = useMemo(() => {
-    const grouped = new Map<Category, AzureResource[]>();
-    CATEGORIES.forEach((cat) => {
-      const categoryResources = filteredResources.filter(
-        (r) => r.category === cat.id
-      );
-      if (categoryResources.length > 0) {
-        grouped.set(cat.id, categoryResources);
-      }
-    });
-    return grouped;
-  }, [filteredResources]);
+  const handleCategoryToggle = (categoryId: Category) => {
+    if (selectedCategories.includes(categoryId)) {
+      setSelectedCategories(selectedCategories.filter((c) => c !== categoryId));
+    } else {
+      setSelectedCategories([...selectedCategories, categoryId]);
+    }
+  };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
       <Toolbar
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
@@ -57,50 +52,66 @@ export function PeriodicTableGrid({ resources }: PeriodicTableGridProps) {
         onCategoriesChange={setSelectedCategories}
       />
 
-      {/* Legend */}
-      <div className="flex flex-wrap gap-2 justify-center mb-4">
-        {CATEGORIES.map((category) => (
-          <Badge
-            key={category.id}
-            variant="secondary"
-            className="cursor-pointer hover:opacity-80 transition-opacity"
+      <div className="flex gap-4">
+        {/* Main Grid */}
+        <div className="flex-1">
+          <div
+            className="grid gap-1 justify-center"
             style={{
-              backgroundColor: category.color,
-              color: category.textClass.includes("gray-900") ? "#111" : "#fff",
-            }}
-            onClick={() => {
-              if (selectedCategories.includes(category.id)) {
-                setSelectedCategories(
-                  selectedCategories.filter((c) => c !== category.id)
-                );
-              } else {
-                setSelectedCategories([...selectedCategories, category.id]);
-              }
+              gridTemplateColumns: "repeat(auto-fill, 72px)",
             }}
           >
-            {category.name}
-          </Badge>
-        ))}
-      </div>
+            {filteredResources.map((resource) => (
+              <ResourceCard
+                key={resource.id}
+                resource={resource}
+                onClick={() => setSelectedResource(resource)}
+              />
+            ))}
+          </div>
 
-      {/* Grid */}
-      <div className="grid grid-cols-3 sm:grid-cols-6 md:grid-cols-9 lg:grid-cols-12 xl:grid-cols-18 gap-2 justify-items-center">
-        {filteredResources.map((resource) => (
-          <ResourceCard key={resource.id} resource={resource} />
-        ))}
-      </div>
-
-      {filteredResources.length === 0 && (
-        <div className="text-center py-12">
-          <p className="text-muted-foreground">
-            No resources found matching your criteria.
-          </p>
+          {filteredResources.length === 0 && (
+            <div className="text-center py-12">
+              <p className="text-muted-foreground">
+                No resources found matching your criteria.
+              </p>
+            </div>
+          )}
         </div>
-      )}
 
-      <div className="text-center text-sm text-muted-foreground mt-8">
-        Showing {filteredResources.length} of {resources.length} Azure resources
+        {/* Category Legend - Right Side */}
+        <div className="hidden lg:block w-40 shrink-0">
+          <div className="sticky top-4 space-y-1">
+            {CATEGORIES.map((category) => {
+              const isSelected = selectedCategories.includes(category.id);
+              return (
+                <button
+                  key={category.id}
+                  onClick={() => handleCategoryToggle(category.id)}
+                  className={`
+                    flex items-center gap-2 w-full text-left px-2 py-1 rounded text-sm
+                    transition-opacity hover:opacity-80
+                    ${!isSelected ? "opacity-40" : ""}
+                  `}
+                >
+                  <div
+                    className="w-4 h-4 rounded-sm shrink-0"
+                    style={{ backgroundColor: category.color }}
+                  />
+                  <span className="truncate">{category.name}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </div>
+
+      {/* Detail Sheet */}
+      <DetailSheet
+        resource={selectedResource}
+        open={!!selectedResource}
+        onClose={() => setSelectedResource(null)}
+      />
     </div>
   );
 }

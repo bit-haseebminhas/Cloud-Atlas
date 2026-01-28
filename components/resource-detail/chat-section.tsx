@@ -2,11 +2,10 @@
 
 import { useState } from "react";
 import { AzureResource } from "@/types/resource";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Badge } from "@/components/ui/badge";
 import { Send, Sparkles, Loader2 } from "lucide-react";
 
 interface Message {
@@ -99,24 +98,23 @@ export function ChatSection({ resource }: ChatSectionProps) {
   };
 
   return (
-    <Card>
-      <CardHeader>
-        <div className="flex items-center gap-2">
-          <CardTitle>Chat</CardTitle>
-          <Badge variant="secondary" className="gap-1">
-            <Sparkles className="h-3 w-3" />
-            Powered by AI
-          </Badge>
-        </div>
-        <p className="text-sm text-muted-foreground">
-          Talk to this service to learn more about it.
-        </p>
-      </CardHeader>
-      <CardContent className="space-y-4">
+    <div>
+      <div className="flex items-center gap-2 mb-1">
+        <h3 className="font-semibold text-lg">Chat</h3>
+        <Badge variant="secondary" className="gap-1 text-xs">
+          <Sparkles className="h-3 w-3" />
+          Powered by AI
+        </Badge>
+      </div>
+      <p className="text-sm text-muted-foreground mb-4">
+        Talk to this service to learn more about it.
+      </p>
+
+      <div className="space-y-4">
         {/* Messages */}
         {messages.length > 0 && (
-          <ScrollArea className="h-64 rounded-lg border p-4">
-            <div className="space-y-4">
+          <ScrollArea className="h-48 rounded-lg border p-3">
+            <div className="space-y-3">
               {messages.map((message, index) => (
                 <div
                   key={index}
@@ -125,7 +123,7 @@ export function ChatSection({ resource }: ChatSectionProps) {
                   }`}
                 >
                   <div
-                    className={`max-w-[80%] rounded-lg px-4 py-2 ${
+                    className={`max-w-[85%] rounded-lg px-3 py-2 ${
                       message.role === "user"
                         ? "bg-primary text-primary-foreground"
                         : "bg-muted"
@@ -139,7 +137,7 @@ export function ChatSection({ resource }: ChatSectionProps) {
               ))}
               {isLoading && messages[messages.length - 1]?.role === "user" && (
                 <div className="flex justify-start">
-                  <div className="bg-muted rounded-lg px-4 py-2">
+                  <div className="bg-muted rounded-lg px-3 py-2">
                     <Loader2 className="h-4 w-4 animate-spin" />
                   </div>
                 </div>
@@ -161,8 +159,14 @@ export function ChatSection({ resource }: ChatSectionProps) {
               }
             }}
             disabled={isLoading}
+            className="flex-1"
           />
-          <Button onClick={handleSend} disabled={isLoading || !input.trim()}>
+          <Button
+            onClick={handleSend}
+            disabled={isLoading || !input.trim()}
+            size="icon"
+            variant="ghost"
+          >
             {isLoading ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
@@ -177,21 +181,19 @@ export function ChatSection({ resource }: ChatSectionProps) {
           <p className="text-sm text-muted-foreground mb-2">
             Suggested questions:
           </p>
-          <div className="flex flex-wrap gap-2">
+          <div className="space-y-1">
             {resource.suggestedQuestions.map((question, index) => (
-              <Button
+              <button
                 key={index}
-                variant="outline"
-                size="sm"
-                className="text-xs h-auto py-1.5 px-3"
                 onClick={() => handleSuggestedQuestion(question)}
+                className="block w-full text-left text-sm p-2 rounded hover:bg-muted transition-colors"
               >
                 {question}
-              </Button>
+              </button>
             ))}
           </div>
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }
