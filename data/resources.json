@@ -15,7 +15,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/governance/management-groups/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.management/managementgroups",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.management/managementgroups"
     },
     "code": {
       "terraform": "resource \"azurerm_management_group\" \"main\" {\n  name = \"mg-${local.naming_suffix}\"\n}",
@@ -27,7 +29,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Management%2FmanagementGroups"
+    }
   },
   {
     "id": "subscriptions",
@@ -45,7 +50,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/cost-management-billing/manage/create-subscription",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.subscription/subscriptions",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.subscription/subscriptions"
     },
     "code": {
       "terraform": "resource \"azurerm_subscriptions\" \"main\" {\n  name = \"sub-${local.naming_suffix}\"\n}",
@@ -57,7 +64,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Subscription%2Fsubscriptions"
+    }
   },
   {
     "id": "resource-group",
@@ -75,7 +85,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/azure-resource-manager/management/manage-resource-groups-portal",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/resource_group",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.resources/resourcegroups",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.resources/resourcegroups"
     },
     "code": {
       "terraform": "resource \"azurerm_resource_group\" \"main\" {\n  name = \"rg-${local.naming_suffix}\"\n}",
@@ -87,7 +100,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Resources%2FresourceGroups"
+    }
   },
   {
     "id": "managed-identity",
@@ -105,7 +121,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.managedidentity/userassignedidentities",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.managedidentity/userassignedidentities"
     },
     "code": {
       "terraform": "resource \"azurerm_managed_identity\" \"main\" {\n  name = \"id-${local.naming_suffix}\"\n}",
@@ -117,7 +135,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.ManagedIdentity%2FuserAssignedIdentities"
+    }
   },
   {
     "id": "policy-initiative",
@@ -135,7 +156,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/governance/policy/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.authorization/policysetdefinitions",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.authorization/policysetdefinitions"
     },
     "code": {
       "terraform": "resource \"azurerm_policy_initiative\" \"main\" {\n  name = \"set-${local.naming_suffix}\"\n}",
@@ -147,7 +170,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Authorization%2FpolicySetDefinitions"
+    }
   },
   {
     "id": "policy-definition",
@@ -165,7 +191,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/governance/policy/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.authorization/policydefinitions",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.authorization/policydefinitions"
     },
     "code": {
       "terraform": "resource \"azurerm_policy_definition\" \"main\" {\n  name = \"def-${local.naming_suffix}\"\n}",
@@ -177,7 +205,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Authorization%2FpolicyDefinitions"
+    }
   },
   {
     "id": "application-gateway",
@@ -195,7 +226,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/application-gateway/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/application_gateway",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/applicationgateways",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/applicationgateways"
     },
     "code": {
       "terraform": "resource \"azurerm_application_gateway\" \"main\" {\n  name = \"agw-${local.naming_suffix}\"\n}",
@@ -207,7 +241,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FapplicationGateways"
+    }
   },
   {
     "id": "app-security-group",
@@ -225,7 +262,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-network/application-security-groups",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/applicationsecuritygroups",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/applicationsecuritygroups"
     },
     "code": {
       "terraform": "resource \"azurerm_app_security_group\" \"main\" {\n  name = \"asg-${local.naming_suffix}\"\n}",
@@ -237,7 +276,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FapplicationSecurityGroups"
+    }
   },
   {
     "id": "front-door",
@@ -255,7 +297,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/frontdoor",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/frontdoors",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/frontdoors"
     },
     "code": {
       "terraform": "resource \"azurerm_front_door\" \"main\" {\n  name = \"fd-${local.naming_suffix}\"\n}",
@@ -267,7 +312,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FfrontDoors"
+    }
   },
   {
     "id": "network-watcher",
@@ -285,7 +333,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-monitoring-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/networkwatchers",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/networkwatchers"
     },
     "code": {
       "terraform": "resource \"azurerm_network_watcher\" \"main\" {\n  name = \"nw-${local.naming_suffix}\"\n}",
@@ -297,7 +347,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FnetworkWatchers"
+    }
   },
   {
     "id": "subnet",
@@ -315,7 +368,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-manage-subnet",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/virtualnetworks/subnets",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/virtualnetworks/subnets"
     },
     "code": {
       "terraform": "resource \"azurerm_subnet\" \"main\" {\n  name = \"snet-${local.naming_suffix}\"\n}",
@@ -327,7 +382,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FvirtualNetworks%2Fsubnets"
+    }
   },
   {
     "id": "virtual-network",
@@ -345,7 +403,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/virtual_network",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/virtualnetworks",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/virtualnetworks"
     },
     "code": {
       "terraform": "resource \"azurerm_virtual_network\" \"main\" {\n  name = \"vnet-${local.naming_suffix}\"\n}",
@@ -357,7 +418,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FvirtualNetworks"
+    }
   },
   {
     "id": "private-endpoint",
@@ -375,7 +439,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/private_endpoint",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/privateendpoints",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/privateendpoints"
     },
     "code": {
       "terraform": "resource \"azurerm_private_endpoint\" \"main\" {\n  name = \"pep-${local.naming_suffix}\"\n}",
@@ -387,7 +454,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FprivateEndpoints"
+    }
   },
   {
     "id": "vnet-peering",
@@ -405,7 +475,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/virtualnetworks/virtualnetworkpeerings",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/virtualnetworks/virtualnetworkpeerings"
     },
     "code": {
       "terraform": "resource \"azurerm_vnet_peering\" \"main\" {\n  name = \"peer-${local.naming_suffix}\"\n}",
@@ -417,7 +489,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FvirtualNetworks%2FvirtualNetworkPeerings"
+    }
   },
   {
     "id": "public-ip",
@@ -435,7 +510,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-addresses",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/public_ip",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/publicipaddresses",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/publicipaddresses"
     },
     "code": {
       "terraform": "resource \"azurerm_public_ip\" \"main\" {\n  name = \"pip-${local.naming_suffix}\"\n}",
@@ -447,7 +525,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FpublicIPAddresses"
+    }
   },
   {
     "id": "virtual-wan",
@@ -465,7 +546,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-about",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/virtualwans",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/virtualwans"
     },
     "code": {
       "terraform": "resource \"azurerm_virtual_wan\" \"main\" {\n  name = \"vwan-${local.naming_suffix}\"\n}",
@@ -477,7 +560,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FvirtualWans"
+    }
   },
   {
     "id": "expressroute-circuit",
@@ -495,7 +581,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/express_route_circuit",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/expressroutecircuits",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/expressroutecircuits"
     },
     "code": {
       "terraform": "resource \"azurerm_expressroute_circuit\" \"main\" {\n  name = \"erc-${local.naming_suffix}\"\n}",
@@ -507,7 +596,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FexpressRouteCircuits"
+    }
   },
   {
     "id": "load-balancer-external",
@@ -525,7 +617,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/lb",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/loadbalancers",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/loadbalancers"
     },
     "code": {
       "terraform": "resource \"azurerm_load_balancer_external\" \"main\" {\n  name = \"lbe-${local.naming_suffix}\"\n}",
@@ -537,7 +632,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FloadBalancers"
+    }
   },
   {
     "id": "load-balancer-internal",
@@ -555,7 +653,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/lb",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/loadbalancers",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/loadbalancers"
     },
     "code": {
       "terraform": "resource \"azurerm_load_balancer_internal\" \"main\" {\n  name = \"lbi-${local.naming_suffix}\"\n}",
@@ -567,7 +668,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FloadBalancers"
+    }
   },
   {
     "id": "public-ip-prefix",
@@ -585,7 +689,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-address-prefix",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/publicipprefixes",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/publicipprefixes"
     },
     "code": {
       "terraform": "resource \"azurerm_public_ip_prefix\" \"main\" {\n  name = \"ippre-${local.naming_suffix}\"\n}",
@@ -597,7 +703,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FpublicIPPrefixes"
+    }
   },
   {
     "id": "vpn-gateway",
@@ -615,7 +724,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/virtual_network_gateway",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/virtualnetworkgateways",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/virtualnetworkgateways"
     },
     "code": {
       "terraform": "resource \"azurerm_vpn_gateway\" \"main\" {\n  name = \"vpng-${local.naming_suffix}\"\n}",
@@ -627,7 +739,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FvirtualNetworkGateways"
+    }
   },
   {
     "id": "expressroute-connection",
@@ -645,7 +760,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/connections",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/connections"
     },
     "code": {
       "terraform": "resource \"azurerm_expressroute_connection\" \"main\" {\n  name = \"gc-${local.naming_suffix}\"\n}",
@@ -657,7 +774,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2Fconnections"
+    }
   },
   {
     "id": "route-filter",
@@ -675,7 +795,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/expressroute/how-to-routefilter-portal",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/routefilters",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/routefilters"
     },
     "code": {
       "terraform": "resource \"azurerm_route_filter\" \"main\" {\n  name = \"rule-${local.naming_suffix}\"\n}",
@@ -687,7 +809,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FrouteFilters"
+    }
   },
   {
     "id": "route-filter-rule",
@@ -705,7 +830,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/expressroute/how-to-routefilter-portal",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/routefilters/routefilterrules",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/routefilters/routefilterrules"
     },
     "code": {
       "terraform": "resource \"azurerm_route_filter_rule\" \"main\" {\n  name = \"rf-${local.naming_suffix}\"\n}",
@@ -717,7 +844,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FrouteFilters%2FrouteFilterRules"
+    }
   },
   {
     "id": "vpn-connection",
@@ -735,7 +865,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-howto-site-to-site-resource-manager-portal",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/connections",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/connections"
     },
     "code": {
       "terraform": "resource \"azurerm_vpn_connection\" \"main\" {\n  name = \"vcn-${local.naming_suffix}\"\n}",
@@ -747,7 +879,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2Fconnections"
+    }
   },
   {
     "id": "dns-zone",
@@ -765,7 +900,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/dns/dns-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/dnszones",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/dnszones"
     },
     "code": {
       "terraform": "resource \"azurerm_dns_zone\" \"main\" {\n  name = \"dnsz-${local.naming_suffix}\"\n}",
@@ -777,7 +914,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FdnsZones"
+    }
   },
   {
     "id": "local-network-gateway",
@@ -795,7 +935,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/localnetworkgateways",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/localnetworkgateways"
     },
     "code": {
       "terraform": "resource \"azurerm_local_network_gateway\" \"main\" {\n  name = \"lgw-${local.naming_suffix}\"\n}",
@@ -807,7 +949,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FlocalNetworkGateways"
+    }
   },
   {
     "id": "route-table",
@@ -825,7 +970,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-network/manage-route-table",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/route_table",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/routetables",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/routetables"
     },
     "code": {
       "terraform": "resource \"azurerm_route_table\" \"main\" {\n  name = \"rt-${local.naming_suffix}\"\n}",
@@ -837,7 +985,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FrouteTables"
+    }
   },
   {
     "id": "vpn-site",
@@ -855,7 +1006,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-site-to-site-portal",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/vpnsites",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/vpnsites"
     },
     "code": {
       "terraform": "resource \"azurerm_vpn_site\" \"main\" {\n  name = \"vst-${local.naming_suffix}\"\n}",
@@ -867,7 +1020,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FvpnSites"
+    }
   },
   {
     "id": "private-dns-zone",
@@ -885,7 +1041,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/dns/private-dns-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/private_dns_zone",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/privatednszones",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/privatednszones"
     },
     "code": {
       "terraform": "resource \"azurerm_private_dns_zone\" \"main\" {\n  name = \"pdnsz-${local.naming_suffix}\"\n}",
@@ -897,7 +1056,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FprivateDnsZones"
+    }
   },
   {
     "id": "nat-gateway",
@@ -915,7 +1077,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/nat-gateway/nat-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/nat_gateway",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/natgateways",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/natgateways"
     },
     "code": {
       "terraform": "resource \"azurerm_nat_gateway\" \"main\" {\n  name = \"ngw-${local.naming_suffix}\"\n}",
@@ -927,7 +1092,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FnatGateways"
+    }
   },
   {
     "id": "service-endpoint-policy",
@@ -945,7 +1113,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoint-policies-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/serviceendpointpolicies",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/serviceendpointpolicies"
     },
     "code": {
       "terraform": "resource \"azurerm_service_endpoint_policy\" \"main\" {\n  name = \"se-${local.naming_suffix}\"\n}",
@@ -957,7 +1127,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FserviceEndpointPolicies"
+    }
   },
   {
     "id": "virtual-network-gateway",
@@ -975,7 +1148,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/virtual_network_gateway",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/virtualnetworkgateways",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/virtualnetworkgateways"
     },
     "code": {
       "terraform": "resource \"azurerm_virtual_network_gateway\" \"main\" {\n  name = \"vgw-${local.naming_suffix}\"\n}",
@@ -987,7 +1163,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FvirtualNetworkGateways"
+    }
   },
   {
     "id": "azure-firewall",
@@ -1005,7 +1184,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/firewall/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/firewall",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/azurefirewalls",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/azurefirewalls"
     },
     "code": {
       "terraform": "resource \"azurerm_azure_firewall\" \"main\" {\n  name = \"afw-${local.naming_suffix}\"\n}",
@@ -1017,7 +1199,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FazureFirewalls"
+    }
   },
   {
     "id": "network-interface",
@@ -1035,7 +1220,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-network-interface",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/network_interface",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/networkinterfaces",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/networkinterfaces"
     },
     "code": {
       "terraform": "resource \"azurerm_network_interface\" \"main\" {\n  name = \"nic-${local.naming_suffix}\"\n}",
@@ -1047,7 +1235,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FnetworkInterfaces"
+    }
   },
   {
     "id": "traffic-manager",
@@ -1065,7 +1256,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/traffic_manager_profile",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/trafficmanagerprofiles",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/trafficmanagerprofiles"
     },
     "code": {
       "terraform": "resource \"azurerm_traffic_manager\" \"main\" {\n  name = \"traf-${local.naming_suffix}\"\n}",
@@ -1077,7 +1271,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FtrafficManagerProfiles"
+    }
   },
   {
     "id": "web-app-firewall",
@@ -1095,7 +1292,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/web-application-firewall/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/applicationgatewaywebapplicationfirewallpolicies",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/applicationgatewaywebapplicationfirewallpolicies"
     },
     "code": {
       "terraform": "resource \"azurerm_web_app_firewall\" \"main\" {\n  name = \"waf-${local.naming_suffix}\"\n}",
@@ -1107,7 +1306,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FApplicationGatewayWebApplicationFirewallPolicies"
+    }
   },
   {
     "id": "firewall-policy",
@@ -1125,7 +1327,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/firewall/policy-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/firewallpolicies",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/firewallpolicies"
     },
     "code": {
       "terraform": "resource \"azurerm_firewall_policy\" \"main\" {\n  name = \"afwp-${local.naming_suffix}\"\n}",
@@ -1137,7 +1341,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FfirewallPolicies"
+    }
   },
   {
     "id": "network-security-group",
@@ -1155,7 +1362,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/network_security_group",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/networksecuritygroups",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/networksecuritygroups"
     },
     "code": {
       "terraform": "resource \"azurerm_network_security_group\" \"main\" {\n  name = \"nsg-${local.naming_suffix}\"\n}",
@@ -1167,7 +1377,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FnetworkSecurityGroups"
+    }
   },
   {
     "id": "user-defined-route",
@@ -1185,7 +1398,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/routetables/routes",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/routetables/routes"
     },
     "code": {
       "terraform": "resource \"azurerm_user_defined_route\" \"main\" {\n  name = \"udr-${local.naming_suffix}\"\n}",
@@ -1197,7 +1412,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FrouteTables%2Froutes"
+    }
   },
   {
     "id": "waf-rule-group",
@@ -1215,7 +1433,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/application-gateway-waf-configuration",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/applicationgatewaywebapplicationfirewallpolicies",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/applicationgatewaywebapplicationfirewallpolicies"
     },
     "code": {
       "terraform": "resource \"azurerm_waf_rule_group\" \"main\" {\n  name = \"wafrg-${local.naming_suffix}\"\n}",
@@ -1227,7 +1447,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FApplicationGatewayWebApplicationFirewallPolicies"
+    }
   },
   {
     "id": "cdn-profile",
@@ -1245,7 +1468,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/cdn/cdn-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/cdn_profile",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.cdn/profiles",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.cdn/profiles"
     },
     "code": {
       "terraform": "resource \"azurerm_cdn_profile\" \"main\" {\n  name = \"cdnp-${local.naming_suffix}\"\n}",
@@ -1257,7 +1483,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Cdn%2Fprofiles"
+    }
   },
   {
     "id": "front-door-firewall",
@@ -1275,7 +1504,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/web-application-firewall/afds/afds-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/frontdoorwebapplicationfirewallpolicies",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/frontdoorwebapplicationfirewallpolicies"
     },
     "code": {
       "terraform": "resource \"azurerm_front_door_firewall\" \"main\" {\n  name = \"fdfp-${local.naming_suffix}\"\n}",
@@ -1287,7 +1518,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FFrontDoorWebApplicationFirewallPolicies"
+    }
   },
   {
     "id": "cdn-endpoint",
@@ -1305,7 +1539,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/cdn/cdn-create-endpoint-how-to",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.cdn/profiles/endpoints",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.cdn/profiles/endpoints"
     },
     "code": {
       "terraform": "resource \"azurerm_cdn_endpoint\" \"main\" {\n  name = \"cdne-${local.naming_suffix}\"\n}",
@@ -1317,7 +1553,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Cdn%2Fprofiles%2Fendpoints"
+    }
   },
   {
     "id": "bastion",
@@ -1335,7 +1574,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/bastion/bastion-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/bastion_host",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/bastionhosts",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/bastionhosts"
     },
     "code": {
       "terraform": "resource \"azurerm_bastion\" \"main\" {\n  name = \"bas-${local.naming_suffix}\"\n}",
@@ -1347,7 +1589,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FbastionHosts"
+    }
   },
   {
     "id": "nsg-security-rule",
@@ -1365,7 +1610,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/networksecuritygroups/securityrules",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.network/networksecuritygroups/securityrules"
     },
     "code": {
       "terraform": "resource \"azurerm_nsg_security_rule\" \"main\" {\n  name = \"nsgsr-${local.naming_suffix}\"\n}",
@@ -1377,7 +1624,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Network%2FnetworkSecurityGroups%2FsecurityRules"
+    }
   },
   {
     "id": "app-service-environment",
@@ -1395,7 +1645,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/app-service/environment/intro",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.web/hostingenvironments",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.web/hostingenvironments"
     },
     "code": {
       "terraform": "resource \"azurerm_app_service_environment\" \"main\" {\n  name = \"ase-${local.naming_suffix}\"\n}",
@@ -1407,7 +1659,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Web%2FhostingEnvironments"
+    }
   },
   {
     "id": "app-service-plan",
@@ -1425,7 +1680,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/app-service/overview-hosting-plans",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.web/serverfarms",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.web/serverfarms"
     },
     "code": {
       "terraform": "resource \"azurerm_app_service_plan\" \"main\" {\n  name = \"asp-${local.naming_suffix}\"\n}",
@@ -1437,7 +1694,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Web%2FserverFarms"
+    }
   },
   {
     "id": "app-service",
@@ -1455,7 +1715,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/app-service/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/linux_web_app",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.web/sites",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.web/sites"
     },
     "code": {
       "terraform": "resource \"azurerm_app_service\" \"main\" {\n  name = \"app-${local.naming_suffix}\"\n}",
@@ -1467,7 +1730,23 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Web%2Fsites"
+    },
+    "privateEndpoints": {
+      "commercial": {
+        "subResourceNames": [
+          "sites"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.azurewebsites.net"
+        ],
+        "publicDnsZoneForwarders": [
+          "azurewebsites.net"
+        ]
+      }
+    }
   },
   {
     "id": "availability-set",
@@ -1485,7 +1764,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-machines/availability-set-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.compute/availabilitysets",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.compute/availabilitysets"
     },
     "code": {
       "terraform": "resource \"azurerm_availability_set\" \"main\" {\n  name = \"avail-${local.naming_suffix}\"\n}",
@@ -1497,7 +1778,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Compute%2FavailabilitySets"
+    }
   },
   {
     "id": "static-web-app",
@@ -1515,7 +1799,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/static-web-apps/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.web/staticsites",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.web/staticsites"
     },
     "code": {
       "terraform": "resource \"azurerm_static_web_app\" \"main\" {\n  name = \"stapp-${local.naming_suffix}\"\n}",
@@ -1527,7 +1813,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Web%2FstaticSites"
+    }
   },
   {
     "id": "function-app",
@@ -1545,7 +1834,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/linux_web_app",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.web/sites",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.web/sites"
     },
     "code": {
       "terraform": "resource \"azurerm_function_app\" \"main\" {\n  name = \"func-${local.naming_suffix}\"\n}",
@@ -1557,7 +1849,23 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Web%2Fsites"
+    },
+    "privateEndpoints": {
+      "commercial": {
+        "subResourceNames": [
+          "sites"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.azurewebsites.net"
+        ],
+        "publicDnsZoneForwarders": [
+          "azurewebsites.net"
+        ]
+      }
+    }
   },
   {
     "id": "shared-image-gallery",
@@ -1575,7 +1883,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-machines/azure-compute-gallery",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.compute/galleries",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.compute/galleries"
     },
     "code": {
       "terraform": "resource \"azurerm_shared_image_gallery\" \"main\" {\n  name = \"gal${local.naming_suffix}\"\n}",
@@ -1587,7 +1897,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Compute%2Fgalleries"
+    }
   },
   {
     "id": "vm-scale-set",
@@ -1605,7 +1918,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-machine-scale-sets/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/linux_virtual_machine_scale_set",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.compute/virtualmachinescalesets",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.compute/virtualmachinescalesets"
     },
     "code": {
       "terraform": "resource \"azurerm_vm_scale_set\" \"main\" {\n  name = \"vmss-${local.naming_suffix}\"\n}",
@@ -1617,7 +1933,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Compute%2FvirtualMachineScaleSets"
+    }
   },
   {
     "id": "virtual-machine",
@@ -1635,7 +1954,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-machines/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/linux_virtual_machine",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.compute/virtualmachines",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.compute/virtualmachines"
     },
     "code": {
       "terraform": "resource \"azurerm_virtual_machine\" \"main\" {\n  name = \"vm${local.naming_suffix}\"\n}",
@@ -1647,7 +1969,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Compute%2FvirtualMachines"
+    }
   },
   {
     "id": "virtual-machine-linux",
@@ -1665,7 +1990,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-machines/linux/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/linux_virtual_machine",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.compute/virtualmachines",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.compute/virtualmachines"
     },
     "code": {
       "terraform": "resource \"azurerm_virtual_machine_linux\" \"main\" {\n  name = \"vml${local.naming_suffix}\"\n}",
@@ -1677,7 +2005,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Compute%2FvirtualMachines"
+    }
   },
   {
     "id": "virtual-machine-windows",
@@ -1695,7 +2026,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-machines/windows/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/linux_virtual_machine",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.compute/virtualmachines",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.compute/virtualmachines"
     },
     "code": {
       "terraform": "resource \"azurerm_virtual_machine_windows\" \"main\" {\n  name = \"vmw${local.naming_suffix}\"\n}",
@@ -1707,7 +2041,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Compute%2FvirtualMachines"
+    }
   },
   {
     "id": "managed-disk",
@@ -1725,7 +2062,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.compute/disks",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.compute/disks"
     },
     "code": {
       "terraform": "resource \"azurerm_managed_disk\" \"main\" {\n  name = \"disk-${local.naming_suffix}\"\n}",
@@ -1737,7 +2076,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Compute%2Fdisks"
+    }
   },
   {
     "id": "os-disk",
@@ -1755,7 +2097,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-machines/managed-disks-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.compute/disks",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.compute/disks"
     },
     "code": {
       "terraform": "resource \"azurerm_os_disk\" \"main\" {\n  name = \"osdisk-${local.naming_suffix}\"\n}",
@@ -1767,7 +2111,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Compute%2Fdisks"
+    }
   },
   {
     "id": "snapshot",
@@ -1785,7 +2132,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-machines/snapshot-copy-managed-disk",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.compute/snapshots",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.compute/snapshots"
     },
     "code": {
       "terraform": "resource \"azurerm_snapshot\" \"main\" {\n  name = \"snap-${local.naming_suffix}\"\n}",
@@ -1797,7 +2146,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Compute%2Fsnapshots"
+    }
   },
   {
     "id": "aks-cluster",
@@ -1815,7 +2167,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/aks/intro-kubernetes",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/kubernetes_cluster",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.containerservice/managedclusters",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.containerservice/managedclusters"
     },
     "code": {
       "terraform": "resource \"azurerm_aks_cluster\" \"main\" {\n  name = \"aks-${local.naming_suffix}\"\n}",
@@ -1827,7 +2182,23 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.ContainerService%2FmanagedClusters"
+    },
+    "privateEndpoints": {
+      "commercial": {
+        "subResourceNames": [
+          "management"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.{region}.azmk8s.io"
+        ],
+        "publicDnsZoneForwarders": [
+          "{region}.azmk8s.io"
+        ]
+      }
+    }
   },
   {
     "id": "container-registry",
@@ -1845,7 +2216,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/container-registry/container-registry-intro",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/container_registry",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.containerregistry/registries",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.containerregistry/registries"
     },
     "code": {
       "terraform": "resource \"azurerm_container_registry\" \"main\" {\n  name = \"cr${local.naming_suffix}\"\n}",
@@ -1857,7 +2231,23 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.ContainerRegistry%2Fregistries"
+    },
+    "privateEndpoints": {
+      "commercial": {
+        "subResourceNames": [
+          "registry"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.azurecr.io"
+        ],
+        "publicDnsZoneForwarders": [
+          "azurecr.io"
+        ]
+      }
+    }
   },
   {
     "id": "container-instance",
@@ -1875,7 +2265,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/container-instances/container-instances-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/container_group",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.containerinstance/containergroups",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.containerinstance/containergroups"
     },
     "code": {
       "terraform": "resource \"azurerm_container_instance\" \"main\" {\n  name = \"ci${local.naming_suffix}\"\n}",
@@ -1887,7 +2280,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.ContainerInstance%2FcontainerGroups"
+    }
   },
   {
     "id": "container-app",
@@ -1905,7 +2301,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/container-apps/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/container_app",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.app/containerapps",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.app/containerapps"
     },
     "code": {
       "terraform": "resource \"azurerm_container_app\" \"main\" {\n  name = \"ca-${local.naming_suffix}\"\n}",
@@ -1917,7 +2316,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.App%2FcontainerApps"
+    }
   },
   {
     "id": "container-app-env",
@@ -1935,7 +2337,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/container-apps/environment",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/container_app_environment",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.app/managedenvironments",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.app/managedenvironments"
     },
     "code": {
       "terraform": "resource \"azurerm_container_app_env\" \"main\" {\n  name = \"cas-${local.naming_suffix}\"\n}",
@@ -1947,7 +2352,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.App%2FmanagedEnvironments"
+    }
   },
   {
     "id": "arc-kubernetes",
@@ -1965,7 +2373,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/azure-arc/kubernetes/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.kubernetes/connectedclusters",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.kubernetes/connectedclusters"
     },
     "code": {
       "terraform": "resource \"azurerm_arc_kubernetes\" \"main\" {\n  name = \"arck-${local.naming_suffix}\"\n}",
@@ -1977,7 +2387,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Kubernetes%2FconnectedClusters"
+    }
   },
   {
     "id": "arc-server",
@@ -1995,7 +2408,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/azure-arc/servers/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.hybridcompute/machines",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.hybridcompute/machines"
     },
     "code": {
       "terraform": "resource \"azurerm_arc_server\" \"main\" {\n  name = \"arcs-${local.naming_suffix}\"\n}",
@@ -2007,7 +2422,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.HybridCompute%2Fmachines"
+    }
   },
   {
     "id": "cosmosdb",
@@ -2025,7 +2443,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/cosmos-db/introduction",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/cosmosdb_account",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.documentdb/databaseaccounts",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.documentdb/databaseaccounts"
     },
     "code": {
       "terraform": "resource \"azurerm_cosmosdb\" \"main\" {\n  name = \"cosmos-${local.naming_suffix}\"\n}",
@@ -2037,7 +2458,28 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.DocumentDB%2FdatabaseAccounts"
+    },
+    "privateEndpoints": {
+      "commercial": {
+        "subResourceNames": [
+          "Sql",
+          "MongoDB",
+          "Cassandra",
+          "Gremlin",
+          "Table"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.documents.azure.com",
+          "privatelink.mongo.cosmos.azure.com"
+        ],
+        "publicDnsZoneForwarders": [
+          "documents.azure.com"
+        ]
+      }
+    }
   },
   {
     "id": "sql-server",
@@ -2076,19 +2518,37 @@
     },
     "privateEndpoints": {
       "commercial": {
-        "subResourceNames": ["sqlServer"],
-        "privateDnsZoneNames": ["privatelink.database.windows.net"],
-        "publicDnsZoneForwarders": ["database.windows.net"]
+        "subResourceNames": [
+          "sqlServer"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.database.windows.net"
+        ],
+        "publicDnsZoneForwarders": [
+          "database.windows.net"
+        ]
       },
       "government": {
-        "subResourceNames": ["sqlServer"],
-        "privateDnsZoneNames": ["privatelink.database.usgovcloudapi.net"],
-        "publicDnsZoneForwarders": ["database.usgovcloudapi.net"]
+        "subResourceNames": [
+          "sqlServer"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.database.usgovcloudapi.net"
+        ],
+        "publicDnsZoneForwarders": [
+          "database.usgovcloudapi.net"
+        ]
       },
       "china": {
-        "subResourceNames": ["sqlServer"],
-        "privateDnsZoneNames": ["privatelink.database.chinacloudapi.cn"],
-        "publicDnsZoneForwarders": ["database.chinacloudapi.cn"]
+        "subResourceNames": [
+          "sqlServer"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.database.chinacloudapi.cn"
+        ],
+        "publicDnsZoneForwarders": [
+          "database.chinacloudapi.cn"
+        ]
       }
     }
   },
@@ -2108,7 +2568,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/azure-sql/database/sql-database-paas-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_database",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.sql/servers/databases",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.sql/servers/databases"
     },
     "code": {
       "terraform": "resource \"azurerm_sql_database\" \"main\" {\n  name = \"sqldb-${local.naming_suffix}\"\n}",
@@ -2120,7 +2583,45 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Sql%2Fservers%2Fdatabases"
+    },
+    "privateEndpoints": {
+      "commercial": {
+        "subResourceNames": [
+          "sqlServer"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.database.windows.net"
+        ],
+        "publicDnsZoneForwarders": [
+          "database.windows.net"
+        ]
+      },
+      "government": {
+        "subResourceNames": [
+          "sqlServer"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.database.usgovcloudapi.net"
+        ],
+        "publicDnsZoneForwarders": [
+          "database.usgovcloudapi.net"
+        ]
+      },
+      "china": {
+        "subResourceNames": [
+          "sqlServer"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.database.chinacloudapi.cn"
+        ],
+        "publicDnsZoneForwarders": [
+          "database.chinacloudapi.cn"
+        ]
+      }
+    }
   },
   {
     "id": "mysql-database",
@@ -2138,7 +2639,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/mysql/single-server/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mysql_server",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.dbformysql/servers",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.dbformysql/servers"
     },
     "code": {
       "terraform": "resource \"azurerm_mysql_database\" \"main\" {\n  name = \"mysqldb-${local.naming_suffix}\"\n}",
@@ -2150,7 +2654,23 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.DBforMySQL%2Fservers"
+    },
+    "privateEndpoints": {
+      "commercial": {
+        "subResourceNames": [
+          "mysqlServer"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.mysql.database.azure.com"
+        ],
+        "publicDnsZoneForwarders": [
+          "mysql.database.azure.com"
+        ]
+      }
+    }
   },
   {
     "id": "postgresql-database",
@@ -2168,7 +2688,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/postgresql/single-server/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/postgresql_server",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.dbforpostgresql/servers",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.dbforpostgresql/servers"
     },
     "code": {
       "terraform": "resource \"azurerm_postgresql_database\" \"main\" {\n  name = \"psqldb-${local.naming_suffix}\"\n}",
@@ -2180,7 +2703,23 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.DBforPostgreSQL%2Fservers"
+    },
+    "privateEndpoints": {
+      "commercial": {
+        "subResourceNames": [
+          "postgresqlServer"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.postgres.database.azure.com"
+        ],
+        "publicDnsZoneForwarders": [
+          "postgres.database.azure.com"
+        ]
+      }
+    }
   },
   {
     "id": "sql-stretch-database",
@@ -2198,7 +2737,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/azure-sql/database/elastic-pool-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mssql_database",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.sql/servers/databases",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.sql/servers/databases"
     },
     "code": {
       "terraform": "resource \"azurerm_sql_stretch_database\" \"main\" {\n  name = \"sqlstrdb-${local.naming_suffix}\"\n}",
@@ -2210,7 +2752,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Sql%2Fservers%2Fdatabases"
+    }
   },
   {
     "id": "sql-managed-instance",
@@ -2228,7 +2773,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/sql-managed-instance-paas-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.sql/managedinstances",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.sql/managedinstances"
     },
     "code": {
       "terraform": "resource \"azurerm_sql_managed_instance\" \"main\" {\n  name = \"sqlmi-${local.naming_suffix}\"\n}",
@@ -2240,7 +2787,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Sql%2FmanagedInstances"
+    }
   },
   {
     "id": "redis-cache",
@@ -2258,7 +2808,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/redis_cache",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.cache/redis",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.cache/redis"
     },
     "code": {
       "terraform": "resource \"azurerm_redis_cache\" \"main\" {\n  name = \"redis-${local.naming_suffix}\"\n}",
@@ -2270,7 +2823,23 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Cache%2FRedis"
+    },
+    "privateEndpoints": {
+      "commercial": {
+        "subResourceNames": [
+          "redisCache"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.redis.cache.windows.net"
+        ],
+        "publicDnsZoneForwarders": [
+          "redis.cache.windows.net"
+        ]
+      }
+    }
   },
   {
     "id": "mariadb",
@@ -2288,7 +2857,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/mariadb/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/mariadb_server",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.dbformariadb/servers",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.dbformariadb/servers"
     },
     "code": {
       "terraform": "resource \"azurerm_mariadb\" \"main\" {\n  name = \"maria-${local.naming_suffix}\"\n}",
@@ -2300,7 +2872,23 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.DBforMariaDB%2Fservers"
+    },
+    "privateEndpoints": {
+      "commercial": {
+        "subResourceNames": [
+          "mariadbServer"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.mariadb.database.azure.com"
+        ],
+        "publicDnsZoneForwarders": [
+          "mariadb.database.azure.com"
+        ]
+      }
+    }
   },
   {
     "id": "storage-account",
@@ -2318,7 +2906,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/storage/common/storage-account-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/storage_account",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.storage/storageaccounts",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.storage/storageaccounts"
     },
     "code": {
       "terraform": "resource \"azurerm_storage_account\" \"main\" {\n  name = \"st${local.naming_suffix}\"\n}",
@@ -2330,7 +2921,35 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Storage%2FstorageAccounts"
+    },
+    "privateEndpoints": {
+      "commercial": {
+        "subResourceNames": [
+          "blob",
+          "blob_secondary",
+          "table",
+          "queue",
+          "file",
+          "web",
+          "dfs"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.blob.core.windows.net",
+          "privatelink.table.core.windows.net",
+          "privatelink.queue.core.windows.net",
+          "privatelink.file.core.windows.net"
+        ],
+        "publicDnsZoneForwarders": [
+          "blob.core.windows.net",
+          "table.core.windows.net",
+          "queue.core.windows.net",
+          "file.core.windows.net"
+        ]
+      }
+    }
   },
   {
     "id": "data-lake-store",
@@ -2348,7 +2967,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/storage/blobs/data-lake-storage-introduction",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/data_lake_store",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.datalakestore/accounts",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.datalakestore/accounts"
     },
     "code": {
       "terraform": "resource \"azurerm_data_lake_store\" \"main\" {\n  name = \"dls${local.naming_suffix}\"\n}",
@@ -2360,7 +2982,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.DataLakeStore%2Faccounts"
+    }
   },
   {
     "id": "data-lake-analytics",
@@ -2378,7 +3003,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/data-lake-analytics/data-lake-analytics-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/data_lake_analytics_account",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.datalakeanalytics/accounts",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.datalakeanalytics/accounts"
     },
     "code": {
       "terraform": "resource \"azurerm_data_lake_analytics\" \"main\" {\n  name = \"dla${local.naming_suffix}\"\n}",
@@ -2390,7 +3018,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.DataLakeAnalytics%2Faccounts"
+    }
   },
   {
     "id": "storsimple",
@@ -2408,7 +3039,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/storsimple/storsimple-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.storsimple/managers",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.storsimple/managers"
     },
     "code": {
       "terraform": "resource \"azurerm_storsimple\" \"main\" {\n  name = \"ssimp-${local.naming_suffix}\"\n}",
@@ -2420,7 +3053,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.StorSimple%2Fmanagers"
+    }
   },
   {
     "id": "machine-learning",
@@ -2438,7 +3074,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/machine-learning/overview-what-is-azure-machine-learning",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/machine_learning_workspace",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.machinelearningservices/workspaces",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.machinelearningservices/workspaces"
     },
     "code": {
       "terraform": "resource \"azurerm_machine_learning\" \"main\" {\n  name = \"mlw-${local.naming_suffix}\"\n}",
@@ -2450,7 +3089,24 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.MachineLearningServices%2Fworkspaces"
+    },
+    "privateEndpoints": {
+      "commercial": {
+        "subResourceNames": [
+          "amlworkspace"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.api.azureml.ms",
+          "privatelink.notebooks.azure.net"
+        ],
+        "publicDnsZoneForwarders": [
+          "api.azureml.ms"
+        ]
+      }
+    }
   },
   {
     "id": "openai-service",
@@ -2468,7 +3124,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/ai-services/openai/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/cognitive_account",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.cognitiveservices/accounts",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.cognitiveservices/accounts"
     },
     "code": {
       "terraform": "resource \"azurerm_openai_service\" \"main\" {\n  name = \"oai-${local.naming_suffix}\"\n}",
@@ -2480,7 +3139,23 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.CognitiveServices%2Faccounts"
+    },
+    "privateEndpoints": {
+      "commercial": {
+        "subResourceNames": [
+          "account"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.openai.azure.com"
+        ],
+        "publicDnsZoneForwarders": [
+          "openai.azure.com"
+        ]
+      }
+    }
   },
   {
     "id": "speech-service",
@@ -2498,7 +3173,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/ai-services/speech-service/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/cognitive_account",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.cognitiveservices/accounts",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.cognitiveservices/accounts"
     },
     "code": {
       "terraform": "resource \"azurerm_speech_service\" \"main\" {\n  name = \"spch-${local.naming_suffix}\"\n}",
@@ -2510,7 +3188,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.CognitiveServices%2Faccounts"
+    }
   },
   {
     "id": "language-service",
@@ -2528,7 +3209,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/ai-services/language-service/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/cognitive_account",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.cognitiveservices/accounts",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.cognitiveservices/accounts"
     },
     "code": {
       "terraform": "resource \"azurerm_language_service\" \"main\" {\n  name = \"lang-${local.naming_suffix}\"\n}",
@@ -2540,7 +3224,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.CognitiveServices%2Faccounts"
+    }
   },
   {
     "id": "face-api",
@@ -2558,7 +3245,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview-identity",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/cognitive_account",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.cognitiveservices/accounts",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.cognitiveservices/accounts"
     },
     "code": {
       "terraform": "resource \"azurerm_face_api\" \"main\" {\n  name = \"face-${local.naming_suffix}\"\n}",
@@ -2570,7 +3260,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.CognitiveServices%2Faccounts"
+    }
   },
   {
     "id": "anomaly-detector",
@@ -2588,7 +3281,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/ai-services/anomaly-detector/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/cognitive_account",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.cognitiveservices/accounts",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.cognitiveservices/accounts"
     },
     "code": {
       "terraform": "resource \"azurerm_anomaly_detector\" \"main\" {\n  name = \"ad-${local.naming_suffix}\"\n}",
@@ -2600,7 +3296,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.CognitiveServices%2Faccounts"
+    }
   },
   {
     "id": "cognitive-search",
@@ -2618,7 +3317,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/search/search-what-is-azure-search",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/search_service",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.search/searchservices",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.search/searchservices"
     },
     "code": {
       "terraform": "resource \"azurerm_cognitive_search\" \"main\" {\n  name = \"srch-${local.naming_suffix}\"\n}",
@@ -2630,7 +3332,23 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Search%2FsearchServices"
+    },
+    "privateEndpoints": {
+      "commercial": {
+        "subResourceNames": [
+          "searchService"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.search.windows.net"
+        ],
+        "publicDnsZoneForwarders": [
+          "search.windows.net"
+        ]
+      }
+    }
   },
   {
     "id": "bot-service",
@@ -2648,7 +3366,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/bot-service/bot-service-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/bot_channels_registration",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.botservice/botservices",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.botservice/botservices"
     },
     "code": {
       "terraform": "resource \"azurerm_bot_service\" \"main\" {\n  name = \"bot-${local.naming_suffix}\"\n}",
@@ -2660,7 +3381,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.BotService%2FbotServices"
+    }
   },
   {
     "id": "personalizer",
@@ -2678,7 +3402,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/ai-services/personalizer/what-is-personalizer",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/cognitive_account",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.cognitiveservices/accounts",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.cognitiveservices/accounts"
     },
     "code": {
       "terraform": "resource \"azurerm_personalizer\" \"main\" {\n  name = \"pers-${local.naming_suffix}\"\n}",
@@ -2690,7 +3417,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.CognitiveServices%2Faccounts"
+    }
   },
   {
     "id": "metrics-advisor",
@@ -2708,7 +3438,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/ai-services/metrics-advisor/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/cognitive_account",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.cognitiveservices/accounts",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.cognitiveservices/accounts"
     },
     "code": {
       "terraform": "resource \"azurerm_metrics_advisor\" \"main\" {\n  name = \"ma-${local.naming_suffix}\"\n}",
@@ -2720,7 +3453,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.CognitiveServices%2Faccounts"
+    }
   },
   {
     "id": "video-indexer",
@@ -2738,7 +3474,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/azure-video-indexer/video-indexer-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.videoindexer/accounts",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.videoindexer/accounts"
     },
     "code": {
       "terraform": "resource \"azurerm_video_indexer\" \"main\" {\n  name = \"vi-${local.naming_suffix}\"\n}",
@@ -2750,7 +3488,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.VideoIndexer%2Faccounts"
+    }
   },
   {
     "id": "immersive-reader",
@@ -2768,7 +3509,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/ai-services/immersive-reader/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/cognitive_account",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.cognitiveservices/accounts",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.cognitiveservices/accounts"
     },
     "code": {
       "terraform": "resource \"azurerm_immersive_reader\" \"main\" {\n  name = \"ir-${local.naming_suffix}\"\n}",
@@ -2780,7 +3524,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.CognitiveServices%2Faccounts"
+    }
   },
   {
     "id": "translator",
@@ -2798,7 +3545,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/ai-services/translator/translator-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/cognitive_account",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.cognitiveservices/accounts",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.cognitiveservices/accounts"
     },
     "code": {
       "terraform": "resource \"azurerm_translator\" \"main\" {\n  name = \"tran-${local.naming_suffix}\"\n}",
@@ -2810,7 +3560,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.CognitiveServices%2Faccounts"
+    }
   },
   {
     "id": "document-intelligence",
@@ -2828,7 +3581,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/cognitive_account",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.cognitiveservices/accounts",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.cognitiveservices/accounts"
     },
     "code": {
       "terraform": "resource \"azurerm_document_intelligence\" \"main\" {\n  name = \"doci-${local.naming_suffix}\"\n}",
@@ -2840,7 +3596,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.CognitiveServices%2Faccounts"
+    }
   },
   {
     "id": "vision-service",
@@ -2858,7 +3617,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/ai-services/computer-vision/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/cognitive_account",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.cognitiveservices/accounts",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.cognitiveservices/accounts"
     },
     "code": {
       "terraform": "resource \"azurerm_vision_service\" \"main\" {\n  name = \"vis-${local.naming_suffix}\"\n}",
@@ -2870,7 +3632,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.CognitiveServices%2Faccounts"
+    }
   },
   {
     "id": "content-safety",
@@ -2888,7 +3653,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/ai-services/content-safety/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/cognitive_account",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.cognitiveservices/accounts",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.cognitiveservices/accounts"
     },
     "code": {
       "terraform": "resource \"azurerm_content_safety\" \"main\" {\n  name = \"cs-${local.naming_suffix}\"\n}",
@@ -2900,7 +3668,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.CognitiveServices%2Faccounts"
+    }
   },
   {
     "id": "analysis-services",
@@ -2918,7 +3689,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/analysis-services/analysis-services-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/analysis_services_server",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.analysisservices/servers",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.analysisservices/servers"
     },
     "code": {
       "terraform": "resource \"azurerm_analysis_services\" \"main\" {\n  name = \"as${local.naming_suffix}\"\n}",
@@ -2930,7 +3704,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.AnalysisServices%2Fservers"
+    }
   },
   {
     "id": "stream-analytics",
@@ -2948,7 +3725,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/stream-analytics/stream-analytics-introduction",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/stream_analytics_job",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.streamanalytics/streamingjobs",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.streamanalytics/streamingjobs"
     },
     "code": {
       "terraform": "resource \"azurerm_stream_analytics\" \"main\" {\n  name = \"asa-${local.naming_suffix}\"\n}",
@@ -2960,7 +3740,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.StreamAnalytics%2Fstreamingjobs"
+    }
   },
   {
     "id": "event-grid-topic",
@@ -2978,7 +3761,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/event-grid/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/eventgrid_topic",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.eventgrid/topics",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.eventgrid/topics"
     },
     "code": {
       "terraform": "resource \"azurerm_event_grid_topic\" \"main\" {\n  name = \"evgt-${local.naming_suffix}\"\n}",
@@ -2990,7 +3776,23 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.EventGrid%2Ftopics"
+    },
+    "privateEndpoints": {
+      "commercial": {
+        "subResourceNames": [
+          "topic"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.eventgrid.azure.net"
+        ],
+        "publicDnsZoneForwarders": [
+          "eventgrid.azure.net"
+        ]
+      }
+    }
   },
   {
     "id": "event-grid-domain",
@@ -3008,7 +3810,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/event-grid/event-domains",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/eventgrid_domain",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.eventgrid/domains",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.eventgrid/domains"
     },
     "code": {
       "terraform": "resource \"azurerm_event_grid_domain\" \"main\" {\n  name = \"evgd-${local.naming_suffix}\"\n}",
@@ -3020,7 +3825,23 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.EventGrid%2Fdomains"
+    },
+    "privateEndpoints": {
+      "commercial": {
+        "subResourceNames": [
+          "domain"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.eventgrid.azure.net"
+        ],
+        "publicDnsZoneForwarders": [
+          "eventgrid.azure.net"
+        ]
+      }
+    }
   },
   {
     "id": "event-grid-subscription",
@@ -3038,7 +3859,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/event-grid/concepts",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.eventgrid/eventsubscriptions",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.eventgrid/eventsubscriptions"
     },
     "code": {
       "terraform": "resource \"azurerm_event_grid_subscription\" \"main\" {\n  name = \"egst-${local.naming_suffix}\"\n}",
@@ -3050,7 +3873,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.EventGrid%2FeventSubscriptions"
+    }
   },
   {
     "id": "data-explorer",
@@ -3068,7 +3894,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/data-explorer/data-explorer-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.kusto/clusters",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.kusto/clusters"
     },
     "code": {
       "terraform": "resource \"azurerm_data_explorer\" \"main\" {\n  name = \"dec${local.naming_suffix}\"\n}",
@@ -3080,7 +3908,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Kusto%2Fclusters"
+    }
   },
   {
     "id": "data-explorer-database",
@@ -3098,7 +3929,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/data-explorer/data-explorer-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.kusto/clusters/databases",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.kusto/clusters/databases"
     },
     "code": {
       "terraform": "resource \"azurerm_data_explorer_database\" \"main\" {\n  name = \"dedb-${local.naming_suffix}\"\n}",
@@ -3110,7 +3943,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Kusto%2Fclusters%2Fdatabases"
+    }
   },
   {
     "id": "hdinsight-hadoop",
@@ -3128,7 +3964,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/hdinsight/hadoop/apache-hadoop-introduction",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/hdinsight_hadoop_cluster",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.hdinsight/clusters",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.hdinsight/clusters"
     },
     "code": {
       "terraform": "resource \"azurerm_hdinsight_hadoop\" \"main\" {\n  name = \"hadoop-${local.naming_suffix}\"\n}",
@@ -3140,7 +3979,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.HDInsight%2Fclusters"
+    }
   },
   {
     "id": "hdinsight-hbase",
@@ -3158,7 +4000,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/hdinsight/hbase/apache-hbase-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/hdinsight_hadoop_cluster",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.hdinsight/clusters",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.hdinsight/clusters"
     },
     "code": {
       "terraform": "resource \"azurerm_hdinsight_hbase\" \"main\" {\n  name = \"hbase-${local.naming_suffix}\"\n}",
@@ -3170,7 +4015,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.HDInsight%2Fclusters"
+    }
   },
   {
     "id": "hdinsight-kafka",
@@ -3188,7 +4036,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/hdinsight/kafka/apache-kafka-introduction",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/hdinsight_hadoop_cluster",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.hdinsight/clusters",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.hdinsight/clusters"
     },
     "code": {
       "terraform": "resource \"azurerm_hdinsight_kafka\" \"main\" {\n  name = \"kafka-${local.naming_suffix}\"\n}",
@@ -3200,7 +4051,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.HDInsight%2Fclusters"
+    }
   },
   {
     "id": "hdinsight-spark",
@@ -3218,7 +4072,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/hdinsight/spark/apache-spark-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/hdinsight_hadoop_cluster",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.hdinsight/clusters",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.hdinsight/clusters"
     },
     "code": {
       "terraform": "resource \"azurerm_hdinsight_spark\" \"main\" {\n  name = \"spark-${local.naming_suffix}\"\n}",
@@ -3230,7 +4087,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.HDInsight%2Fclusters"
+    }
   },
   {
     "id": "hdinsight-storm",
@@ -3248,7 +4108,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/hdinsight/storm/apache-storm-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/hdinsight_hadoop_cluster",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.hdinsight/clusters",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.hdinsight/clusters"
     },
     "code": {
       "terraform": "resource \"azurerm_hdinsight_storm\" \"main\" {\n  name = \"storm-${local.naming_suffix}\"\n}",
@@ -3260,7 +4123,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.HDInsight%2Fclusters"
+    }
   },
   {
     "id": "hdinsight-ml",
@@ -3278,7 +4144,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/hdinsight/r-server/r-server-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/hdinsight_hadoop_cluster",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.hdinsight/clusters",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.hdinsight/clusters"
     },
     "code": {
       "terraform": "resource \"azurerm_hdinsight_ml\" \"main\" {\n  name = \"mls-${local.naming_suffix}\"\n}",
@@ -3290,7 +4159,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.HDInsight%2Fclusters"
+    }
   },
   {
     "id": "event-hub-namespace",
@@ -3308,7 +4180,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-features",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/eventhub_namespace",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.eventhub/namespaces",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.eventhub/namespaces"
     },
     "code": {
       "terraform": "resource \"azurerm_event_hub_namespace\" \"main\" {\n  name = \"evhns-${local.naming_suffix}\"\n}",
@@ -3320,7 +4195,23 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.EventHub%2Fnamespaces"
+    },
+    "privateEndpoints": {
+      "commercial": {
+        "subResourceNames": [
+          "namespace"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.servicebus.windows.net"
+        ],
+        "publicDnsZoneForwarders": [
+          "servicebus.windows.net"
+        ]
+      }
+    }
   },
   {
     "id": "event-hub",
@@ -3338,7 +4229,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/event-hubs/event-hubs-about",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.eventhub/namespaces/eventhubs",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.eventhub/namespaces/eventhubs"
     },
     "code": {
       "terraform": "resource \"azurerm_event_hub\" \"main\" {\n  name = \"evh-${local.naming_suffix}\"\n}",
@@ -3350,7 +4243,23 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.EventHub%2Fnamespaces%2Feventhubs"
+    },
+    "privateEndpoints": {
+      "commercial": {
+        "subResourceNames": [
+          "namespace"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.servicebus.windows.net"
+        ],
+        "publicDnsZoneForwarders": [
+          "servicebus.windows.net"
+        ]
+      }
+    }
   },
   {
     "id": "iot-hub",
@@ -3368,7 +4277,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/iot-hub/iot-concepts-and-iot-hub",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/iothub",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.devices/iothubs",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.devices/iothubs"
     },
     "code": {
       "terraform": "resource \"azurerm_iot_hub\" \"main\" {\n  name = \"iot-${local.naming_suffix}\"\n}",
@@ -3380,7 +4292,23 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Devices%2FIotHubs"
+    },
+    "privateEndpoints": {
+      "commercial": {
+        "subResourceNames": [
+          "iotHub"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.azure-devices.net"
+        ],
+        "publicDnsZoneForwarders": [
+          "azure-devices.net"
+        ]
+      }
+    }
   },
   {
     "id": "databricks-workspace",
@@ -3398,7 +4326,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/databricks/introduction/",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/databricks_workspace",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.databricks/workspaces",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.databricks/workspaces"
     },
     "code": {
       "terraform": "resource \"azurerm_databricks_workspace\" \"main\" {\n  name = \"dbw-${local.naming_suffix}\"\n}",
@@ -3410,7 +4341,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Databricks%2Fworkspaces"
+    }
   },
   {
     "id": "data-factory",
@@ -3428,7 +4362,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/data-factory/introduction",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/data_factory",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.datafactory/factories",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.datafactory/factories"
     },
     "code": {
       "terraform": "resource \"azurerm_data_factory\" \"main\" {\n  name = \"adf-${local.naming_suffix}\"\n}",
@@ -3440,7 +4377,24 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.DataFactory%2Ffactories"
+    },
+    "privateEndpoints": {
+      "commercial": {
+        "subResourceNames": [
+          "dataFactory",
+          "portal"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.datafactory.azure.net"
+        ],
+        "publicDnsZoneForwarders": [
+          "datafactory.azure.net"
+        ]
+      }
+    }
   },
   {
     "id": "time-series-insights",
@@ -3458,7 +4412,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/time-series-insights/overview-what-is-tsi",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/iot_time_series_insights_gen2_environment",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.timeseriesinsights/environments",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.timeseriesinsights/environments"
     },
     "code": {
       "terraform": "resource \"azurerm_time_series_insights\" \"main\" {\n  name = \"tsi-${local.naming_suffix}\"\n}",
@@ -3470,7 +4427,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.TimeSeriesInsights%2Fenvironments"
+    }
   },
   {
     "id": "purview",
@@ -3488,7 +4448,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/purview/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/purview_account",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.purview/accounts",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.purview/accounts"
     },
     "code": {
       "terraform": "resource \"azurerm_purview\" \"main\" {\n  name = \"pview-${local.naming_suffix}\"\n}",
@@ -3500,7 +4463,24 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Purview%2Faccounts"
+    },
+    "privateEndpoints": {
+      "commercial": {
+        "subResourceNames": [
+          "account",
+          "portal"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.purview.azure.com"
+        ],
+        "publicDnsZoneForwarders": [
+          "purview.azure.com"
+        ]
+      }
+    }
   },
   {
     "id": "virtual-desktop-host-pool",
@@ -3518,7 +4498,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-desktop/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/virtual_desktop_host_pool",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.desktopvirtualization/hostpools",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.desktopvirtualization/hostpools"
     },
     "code": {
       "terraform": "resource \"azurerm_virtual_desktop_host_pool\" \"main\" {\n  name = \"vdpool-${local.naming_suffix}\"\n}",
@@ -3530,7 +4513,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.DesktopVirtualization%2FhostPools"
+    }
   },
   {
     "id": "virtual-desktop-app-group",
@@ -3548,7 +4534,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-desktop/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/virtual_desktop_application_group",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.desktopvirtualization/applicationgroups",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.desktopvirtualization/applicationgroups"
     },
     "code": {
       "terraform": "resource \"azurerm_virtual_desktop_app_group\" \"main\" {\n  name = \"vdag-${local.naming_suffix}\"\n}",
@@ -3560,7 +4549,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.DesktopVirtualization%2FapplicationGroups"
+    }
   },
   {
     "id": "virtual-desktop-workspace",
@@ -3578,7 +4570,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-desktop/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/virtual_desktop_workspace",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.desktopvirtualization/workspaces",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.desktopvirtualization/workspaces"
     },
     "code": {
       "terraform": "resource \"azurerm_virtual_desktop_workspace\" \"main\" {\n  name = \"vdws-${local.naming_suffix}\"\n}",
@@ -3590,7 +4585,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.DesktopVirtualization%2Fworkspaces"
+    }
   },
   {
     "id": "app-insights",
@@ -3608,7 +4606,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/azure-monitor/app/app-insights-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/application_insights",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.insights/components",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.insights/components"
     },
     "code": {
       "terraform": "resource \"azurerm_app_insights\" \"main\" {\n  name = \"appi-${local.naming_suffix}\"\n}",
@@ -3620,7 +4621,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Insights%2Fcomponents"
+    }
   },
   {
     "id": "power-bi-embedded",
@@ -3638,7 +4642,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/power-bi/developer/embedded/embedded-analytics-power-bi",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/powerbi_embedded",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.powerbidedicated/capacities",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.powerbidedicated/capacities"
     },
     "code": {
       "terraform": "resource \"azurerm_power_bi_embedded\" \"main\" {\n  name = \"pbi-${local.naming_suffix}\"\n}",
@@ -3650,7 +4657,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.PowerBIDedicated%2Fcapacities"
+    }
   },
   {
     "id": "power-bi-workspace",
@@ -3668,7 +4678,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-new-workspaces",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.powerbi/workspaces",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.powerbi/workspaces"
     },
     "code": {
       "terraform": "resource \"azurerm_power_bi_workspace\" \"main\" {\n  name = \"pbiw-${local.naming_suffix}\"\n}",
@@ -3680,7 +4692,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.PowerBI%2Fworkspaces"
+    }
   },
   {
     "id": "app-configuration",
@@ -3698,7 +4713,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/azure-app-configuration/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/app_configuration",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.appconfiguration/configurationstores",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.appconfiguration/configurationstores"
     },
     "code": {
       "terraform": "resource \"azurerm_app_configuration\" \"main\" {\n  name = \"appcs-${local.naming_suffix}\"\n}",
@@ -3710,7 +4728,23 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.AppConfiguration%2FconfigurationStores"
+    },
+    "privateEndpoints": {
+      "commercial": {
+        "subResourceNames": [
+          "configurationStores"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.azconfig.io"
+        ],
+        "publicDnsZoneForwarders": [
+          "azconfig.io"
+        ]
+      }
+    }
   },
   {
     "id": "signalr",
@@ -3728,7 +4762,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/azure-signalr/signalr-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/signalr_service",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.signalrservice/signalr",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.signalrservice/signalr"
     },
     "code": {
       "terraform": "resource \"azurerm_signalr\" \"main\" {\n  name = \"sigr-${local.naming_suffix}\"\n}",
@@ -3740,7 +4777,23 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.SignalRService%2FSignalR"
+    },
+    "privateEndpoints": {
+      "commercial": {
+        "subResourceNames": [
+          "signalr"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.service.signalr.net"
+        ],
+        "publicDnsZoneForwarders": [
+          "service.signalr.net"
+        ]
+      }
+    }
   },
   {
     "id": "digital-twins",
@@ -3758,7 +4811,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/digital-twins/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/digital_twins_instance",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.digitaltwins/digitaltwinsinstances",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.digitaltwins/digitaltwinsinstances"
     },
     "code": {
       "terraform": "resource \"azurerm_digital_twins\" \"main\" {\n  name = \"dt-${local.naming_suffix}\"\n}",
@@ -3770,7 +4826,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.DigitalTwins%2FdigitalTwinsInstances"
+    }
   },
   {
     "id": "load-testing",
@@ -3788,7 +4847,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/load-testing/overview-what-is-azure-load-testing",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/load_test",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.loadtestservice/loadtests",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.loadtestservice/loadtests"
     },
     "code": {
       "terraform": "resource \"azurerm_load_testing\" \"main\" {\n  name = \"lt-${local.naming_suffix}\"\n}",
@@ -3800,7 +4862,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.LoadTestService%2FloadTests"
+    }
   },
   {
     "id": "devtest-labs",
@@ -3818,7 +4883,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/devtest-labs/devtest-lab-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/dev_test_lab",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.devtestlab/labs",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.devtestlab/labs"
     },
     "code": {
       "terraform": "resource \"azurerm_devtest_labs\" \"main\" {\n  name = \"lab-${local.naming_suffix}\"\n}",
@@ -3830,7 +4898,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.DevTestLab%2Flabs"
+    }
   },
   {
     "id": "notification-hubs",
@@ -3848,7 +4919,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/notification-hubs/notification-hubs-push-notification-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/notification_hub_namespace",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.notificationhubs/namespaces",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.notificationhubs/namespaces"
     },
     "code": {
       "terraform": "resource \"azurerm_notification_hubs\" \"main\" {\n  name = \"nft-${local.naming_suffix}\"\n}",
@@ -3860,7 +4934,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.NotificationHubs%2Fnamespaces"
+    }
   },
   {
     "id": "notification-hubs-namespace",
@@ -3878,7 +4955,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/notification-hubs/notification-hubs-push-notification-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/notification_hub_namespace",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.notificationhubs/namespaces",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.notificationhubs/namespaces"
     },
     "code": {
       "terraform": "resource \"azurerm_notification_hubs_namespace\" \"main\" {\n  name = \"nftns-${local.naming_suffix}\"\n}",
@@ -3890,7 +4970,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.NotificationHubs%2Fnamespaces"
+    }
   },
   {
     "id": "logic-apps",
@@ -3908,7 +4991,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/logic_app_workflow",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.logic/workflows",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.logic/workflows"
     },
     "code": {
       "terraform": "resource \"azurerm_logic_apps\" \"main\" {\n  name = \"logic-${local.naming_suffix}\"\n}",
@@ -3920,7 +5006,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Logic%2Fworkflows"
+    }
   },
   {
     "id": "service-bus-namespace",
@@ -3938,7 +5027,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-messaging-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/servicebus_namespace",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.servicebus/namespaces",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.servicebus/namespaces"
     },
     "code": {
       "terraform": "resource \"azurerm_service_bus_namespace\" \"main\" {\n  name = \"sbns-${local.naming_suffix}\"\n}",
@@ -3950,7 +5042,23 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.ServiceBus%2Fnamespaces"
+    },
+    "privateEndpoints": {
+      "commercial": {
+        "subResourceNames": [
+          "namespace"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.servicebus.windows.net"
+        ],
+        "publicDnsZoneForwarders": [
+          "servicebus.windows.net"
+        ]
+      }
+    }
   },
   {
     "id": "service-bus-queue",
@@ -3968,7 +5076,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-queues-topics-subscriptions",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.servicebus/namespaces/queues",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.servicebus/namespaces/queues"
     },
     "code": {
       "terraform": "resource \"azurerm_service_bus_queue\" \"main\" {\n  name = \"sbq-${local.naming_suffix}\"\n}",
@@ -3980,7 +5090,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.ServiceBus%2Fnamespaces%2Fqueues"
+    }
   },
   {
     "id": "service-bus-topic",
@@ -3998,7 +5111,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-queues-topics-subscriptions",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.servicebus/namespaces/topics",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.servicebus/namespaces/topics"
     },
     "code": {
       "terraform": "resource \"azurerm_service_bus_topic\" \"main\" {\n  name = \"sbt-${local.naming_suffix}\"\n}",
@@ -4010,7 +5125,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.ServiceBus%2Fnamespaces%2Ftopics"
+    }
   },
   {
     "id": "integration-account",
@@ -4028,7 +5146,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/logic-apps/logic-apps-enterprise-integration-create-integration-account",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.logic/integrationaccounts",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.logic/integrationaccounts"
     },
     "code": {
       "terraform": "resource \"azurerm_integration_account\" \"main\" {\n  name = \"ia-${local.naming_suffix}\"\n}",
@@ -4040,7 +5160,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Logic%2FintegrationAccounts"
+    }
   },
   {
     "id": "database-migration",
@@ -4058,7 +5181,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/dms/dms-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.datamigration/services",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.datamigration/services"
     },
     "code": {
       "terraform": "resource \"azurerm_database_migration\" \"main\" {\n  name = \"dms-${local.naming_suffix}\"\n}",
@@ -4070,7 +5195,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.DataMigration%2Fservices"
+    }
   },
   {
     "id": "migration-project",
@@ -4088,7 +5216,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/migrate/migrate-services-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.migrate/migrateprojects",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.migrate/migrateprojects"
     },
     "code": {
       "terraform": "resource \"azurerm_migration_project\" \"main\" {\n  name = \"migr-${local.naming_suffix}\"\n}",
@@ -4100,7 +5230,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Migrate%2FmigrateProjects"
+    }
   },
   {
     "id": "recovery-services-vault",
@@ -4118,7 +5251,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/backup/backup-azure-recovery-services-vault-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/recovery_services_vault",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.recoveryservices/vaults",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.recoveryservices/vaults"
     },
     "code": {
       "terraform": "resource \"azurerm_recovery_services_vault\" \"main\" {\n  name = \"rsv-${local.naming_suffix}\"\n}",
@@ -4130,7 +5266,24 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.RecoveryServices%2Fvaults"
+    },
+    "privateEndpoints": {
+      "commercial": {
+        "subResourceNames": [
+          "AzureBackup",
+          "AzureSiteRecovery"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.{region}.backup.windowsazure.com"
+        ],
+        "publicDnsZoneForwarders": [
+          "{region}.backup.windowsazure.com"
+        ]
+      }
+    }
   },
   {
     "id": "api-management",
@@ -4148,7 +5301,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/api-management/api-management-key-concepts",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/api_management",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.apimanagement/service",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.apimanagement/service"
     },
     "code": {
       "terraform": "resource \"azurerm_api_management\" \"main\" {\n  name = \"apim-${local.naming_suffix}\"\n}",
@@ -4160,7 +5316,25 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.ApiManagement%2Fservice"
+    },
+    "privateEndpoints": {
+      "commercial": {
+        "subResourceNames": [
+          "Gateway",
+          "Portal",
+          "Management"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.azure-api.net"
+        ],
+        "publicDnsZoneForwarders": [
+          "azure-api.net"
+        ]
+      }
+    }
   },
   {
     "id": "automation-account",
@@ -4178,7 +5352,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/automation/automation-intro",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/automation_account",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.automation/automationaccounts",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.automation/automationaccounts"
     },
     "code": {
       "terraform": "resource \"azurerm_automation_account\" \"main\" {\n  name = \"aa-${local.naming_suffix}\"\n}",
@@ -4190,7 +5367,24 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Automation%2FautomationAccounts"
+    },
+    "privateEndpoints": {
+      "commercial": {
+        "subResourceNames": [
+          "Webhook",
+          "DSCAndHybridWorker"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.azure-automation.net"
+        ],
+        "publicDnsZoneForwarders": [
+          "azure-automation.net"
+        ]
+      }
+    }
   },
   {
     "id": "provisioning-services",
@@ -4208,7 +5402,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/iot-dps/about-iot-dps",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.devices/provisioningservices",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.devices/provisioningservices"
     },
     "code": {
       "terraform": "resource \"azurerm_provisioning_services\" \"main\" {\n  name = \"provs-${local.naming_suffix}\"\n}",
@@ -4220,7 +5416,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Devices%2FprovisioningServices"
+    }
   },
   {
     "id": "provisioning-certificate",
@@ -4238,7 +5437,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/iot-dps/about-iot-dps",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.devices/provisioningservices/certificates",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.devices/provisioningservices/certificates"
     },
     "code": {
       "terraform": "resource \"azurerm_provisioning_certificate\" \"main\" {\n  name = \"pcert-${local.naming_suffix}\"\n}",
@@ -4250,7 +5451,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Devices%2FprovisioningServices%2Fcertificates"
+    }
   },
   {
     "id": "action-group",
@@ -4268,7 +5472,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/action-groups",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.insights/actiongroups",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.insights/actiongroups"
     },
     "code": {
       "terraform": "resource \"azurerm_action_group\" \"main\" {\n  name = \"ag-${local.naming_suffix}\"\n}",
@@ -4280,7 +5486,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Insights%2FactionGroups"
+    }
   },
   {
     "id": "blueprint",
@@ -4298,7 +5507,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/governance/blueprints/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.blueprint/blueprints",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.blueprint/blueprints"
     },
     "code": {
       "terraform": "resource \"azurerm_blueprint\" \"main\" {\n  name = \"bp-${local.naming_suffix}\"\n}",
@@ -4310,7 +5521,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Blueprint%2Fblueprints"
+    }
   },
   {
     "id": "blueprint-assignment",
@@ -4328,7 +5542,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/governance/blueprints/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.blueprint/blueprintassignments",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.blueprint/blueprintassignments"
     },
     "code": {
       "terraform": "resource \"azurerm_blueprint_assignment\" \"main\" {\n  name = \"bpa-${local.naming_suffix}\"\n}",
@@ -4340,7 +5556,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Blueprint%2FblueprintAssignments"
+    }
   },
   {
     "id": "key-vault",
@@ -4358,7 +5577,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/key-vault/general/overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/key_vault",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.keyvault/vaults",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.keyvault/vaults"
     },
     "code": {
       "terraform": "resource \"azurerm_key_vault\" \"main\" {\n  name = \"kv-${local.naming_suffix}\"\n}",
@@ -4370,7 +5592,34 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.KeyVault%2Fvaults"
+    },
+    "privateEndpoints": {
+      "commercial": {
+        "subResourceNames": [
+          "vault"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.vaultcore.azure.net"
+        ],
+        "publicDnsZoneForwarders": [
+          "vault.azure.net"
+        ]
+      },
+      "government": {
+        "subResourceNames": [
+          "vault"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.vaultcore.usgovcloudapi.net"
+        ],
+        "publicDnsZoneForwarders": [
+          "vault.usgovcloudapi.net"
+        ]
+      }
+    }
   },
   {
     "id": "log-analytics",
@@ -4388,7 +5637,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/azure-monitor/logs/log-analytics-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/log_analytics_workspace",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.operationalinsights/workspaces",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.operationalinsights/workspaces"
     },
     "code": {
       "terraform": "resource \"azurerm_log_analytics\" \"main\" {\n  name = \"log-${local.naming_suffix}\"\n}",
@@ -4400,7 +5652,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.OperationalInsights%2Fworkspaces"
+    }
   },
   {
     "id": "batch-account",
@@ -4418,7 +5673,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/batch/batch-technical-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/batch_account",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.batch/batchaccounts",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.batch/batchaccounts"
     },
     "code": {
       "terraform": "resource \"azurerm_batch_account\" \"main\" {\n  name = \"ba-${local.naming_suffix}\"\n}",
@@ -4430,7 +5688,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Batch%2FbatchAccounts"
+    }
   },
   {
     "id": "disk-encryption-set",
@@ -4448,7 +5709,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/virtual-machines/disk-encryption",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.compute/diskencryptionsets",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.compute/diskencryptionsets"
     },
     "code": {
       "terraform": "resource \"azurerm_disk_encryption_set\" \"main\" {\n  name = \"des-${local.naming_suffix}\"\n}",
@@ -4460,7 +5723,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Compute%2FdiskEncryptionSets"
+    }
   },
   {
     "id": "maps-account",
@@ -4478,7 +5744,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/azure-maps/about-azure-maps",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/maps_account",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.maps/accounts",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.maps/accounts"
     },
     "code": {
       "terraform": "resource \"azurerm_maps_account\" \"main\" {\n  name = \"map-${local.naming_suffix}\"\n}",
@@ -4490,7 +5759,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Maps%2Faccounts"
+    }
   },
   {
     "id": "synapse-workspace",
@@ -4508,7 +5780,10 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/synapse-analytics/overview-what-is",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/synapse_workspace",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.synapse/workspaces",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.synapse/workspaces"
     },
     "code": {
       "terraform": "resource \"azurerm_synapse_workspace\" \"main\" {\n  name = \"synw-${local.naming_suffix}\"\n}",
@@ -4520,7 +5795,26 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Synapse%2Fworkspaces"
+    },
+    "privateEndpoints": {
+      "commercial": {
+        "subResourceNames": [
+          "Sql",
+          "SqlOnDemand",
+          "Dev"
+        ],
+        "privateDnsZoneNames": [
+          "privatelink.sql.azuresynapse.net",
+          "privatelink.dev.azuresynapse.net"
+        ],
+        "publicDnsZoneForwarders": [
+          "sql.azuresynapse.net"
+        ]
+      }
+    }
   },
   {
     "id": "synapse-dedicated-pool",
@@ -4538,7 +5832,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/synapse-analytics/sql-data-warehouse/sql-data-warehouse-overview-what-is",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.synapse/workspaces/sqlpools",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.synapse/workspaces/sqlpools"
     },
     "code": {
       "terraform": "resource \"azurerm_synapse_dedicated_pool\" \"main\" {\n  name = \"syndp${local.naming_suffix}\"\n}",
@@ -4550,7 +5846,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Synapse%2Fworkspaces%2FsqlPools"
+    }
   },
   {
     "id": "synapse-spark-pool",
@@ -4568,7 +5867,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/azure/synapse-analytics/spark/apache-spark-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.synapse/workspaces/bigdatapools",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.synapse/workspaces/bigdatapools"
     },
     "code": {
       "terraform": "resource \"azurerm_synapse_spark_pool\" \"main\" {\n  name = \"synsp${local.naming_suffix}\"\n}",
@@ -4580,7 +5881,10 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Synapse%2Fworkspaces%2FbigDataPools"
+    }
   },
   {
     "id": "microsoft-fabric",
@@ -4598,7 +5902,9 @@
     },
     "references": {
       "microsoftLearn": "https://learn.microsoft.com/en-us/fabric/get-started/microsoft-fabric-overview",
-      "pricing": "https://azure.microsoft.com/en-us/pricing/"
+      "pricing": "https://azure.microsoft.com/en-us/pricing/",
+      "bicepDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.fabric/capacities",
+      "armDocs": "https://learn.microsoft.com/en-us/azure/templates/microsoft.fabric/capacities"
     },
     "code": {
       "terraform": "resource \"azurerm_microsoft_fabric\" \"main\" {\n  name = \"fab-${local.naming_suffix}\"\n}",
@@ -4610,6 +5916,9 @@
       "What are some common CLI commands to work with this service?",
       "Can you show me how to deploy this with Terraform?",
       "What is the pricing model of this service?"
-    ]
+    ],
+    "utilities": {
+      "portalUrl": "https://portal.azure.com/#browse/Microsoft.Fabric%2Fcapacities"
+    }
   }
 ]
