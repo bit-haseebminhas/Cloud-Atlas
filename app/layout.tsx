@@ -24,6 +24,10 @@ export const metadata: Metadata = {
     "Azure Atlas",
   ],
   authors: [{ name: "BITSUMMIT" }],
+  icons: {
+    icon: "/logos/bitsummit-icon.svg",
+    apple: "/logos/bitsummit-icon.svg",
+  },
   openGraph: {
     title: "Azure Atlas | BITSUMMIT",
     description:
