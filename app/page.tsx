@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useTheme } from "next-themes";
 import { Header } from "@/components/layout/header";
 import { PeriodicTableGrid } from "@/components/periodic-table/grid";
 import { CloudProvider } from "@/types/resource";
@@ -18,6 +19,13 @@ function getDefaultCloudFromHostname(): CloudProvider {
 export default function Home() {
   const [cloudProvider, setCloudProvider] = useState<CloudProvider>("azure");
   const [isInitialized, setIsInitialized] = useState(false);
+  const { resolvedTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  // Avoid hydration mismatch
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Set initial cloud provider based on hostname (client-side only)
   useEffect(() => {
@@ -55,14 +63,9 @@ export default function Home() {
             ) : (
               <>
                 <img
-                  src="/logos/aws.svg"
+                  src={mounted && resolvedTheme === "dark" ? "/logos/aws-white.svg" : "/logos/aws.svg"}
                   alt="AWS"
-                  className="h-6 sm:h-8 md:h-10 w-auto block dark:hidden"
-                />
-                <img
-                  src="/logos/aws-white.svg"
-                  alt="AWS"
-                  className="h-6 sm:h-8 md:h-10 w-auto hidden dark:block"
+                  className="h-6 sm:h-8 md:h-10 w-auto"
                 />
                 AWS Atlas
               </>
