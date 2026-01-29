@@ -1,31 +1,22 @@
 "use client";
 
-import { AzureResource, getCategoryConfig } from "@/types/resource";
+import { CloudResource, getCategoryConfig } from "@/types/resource";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { useState } from "react";
+import { isAzureResource } from "@/lib/cloud-resources";
 
 interface ResourceCardProps {
-  resource: AzureResource;
+  resource: CloudResource;
   muted?: boolean;
   size?: number;
   onClick?: () => void;
   isMobile?: boolean;
 }
 
-// Helper to generate Azure icon URL from namespace
-function getAzureIconUrl(namespace: string): string {
-  // Extract the service name from namespace (e.g., "Microsoft.Compute/virtualMachines" -> "Virtual-Machine")
-  const parts = namespace.split("/");
-  const servicePart = parts[parts.length - 1] || parts[0];
-
-  // Convert to kebab case for Azure icon naming
-  const iconName = servicePart
-    .replace(/([a-z])([A-Z])/g, "$1-$2")
-    .toLowerCase();
-
-  // Use Azure icons from Microsoft's CDN
-  return `https://raw.githubusercontent.com/microsoft/azure-icons/main/icons/${iconName}.svg`;
+// Helper to get the naming length display
+function getNamingLength(resource: CloudResource): string {
+  return resource.naming.length;
 }
 
 export function ResourceCard({ resource, muted = false, size = 72, onClick, isMobile = false }: ResourceCardProps) {
@@ -73,7 +64,7 @@ export function ResourceCard({ resource, muted = false, size = 72, onClick, isMo
           fontSize: `${lengthSize}px`,
         }}
       >
-        {resource.naming.length}
+        {getNamingLength(resource)}
       </div>
 
       {/* Azure Service Icon - top left */}

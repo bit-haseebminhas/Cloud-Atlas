@@ -1,3 +1,6 @@
+// Cloud Provider Types
+export type CloudProvider = "azure" | "aws";
+
 export type Category =
   | "general"
   | "networking"
@@ -11,7 +14,9 @@ export type Category =
   | "dev-tools"
   | "integration"
   | "migration"
-  | "management";
+  | "management"
+  | "security"
+  | "business-apps";
 
 export interface NamingInfo {
   convention: string;
@@ -20,7 +25,8 @@ export interface NamingInfo {
   scope: string;
 }
 
-export interface References {
+// Azure-specific references
+export interface AzureReferences {
   microsoftLearn?: string;
   pricing?: string;
   terraformDocs?: string;
@@ -28,10 +34,27 @@ export interface References {
   armDocs?: string;
 }
 
-export interface CodeExamples {
+// AWS-specific references
+export interface AwsReferences {
+  awsDocs?: string;
+  pricing?: string;
+  terraformDocs?: string;
+  cloudformationDocs?: string;
+  cdkDocs?: string;
+}
+
+// Azure-specific code examples
+export interface AzureCodeExamples {
   terraform?: string;
   bicep?: string;
   arm?: string;
+}
+
+// AWS-specific code examples
+export interface AwsCodeExamples {
+  terraform?: string;
+  cloudformation?: string;
+  cdk?: string;
 }
 
 export interface PrivateEndpointConfig {
@@ -46,26 +69,66 @@ export interface PrivateEndpoints {
   china?: PrivateEndpointConfig;
 }
 
-export interface Utilities {
+// AWS VPC Endpoint configuration
+export interface VpcEndpointConfig {
+  serviceName: string;
+  endpointType: "Interface" | "Gateway" | "GatewayLoadBalancer";
+  privateDnsEnabled?: boolean;
+}
+
+// Azure utilities
+export interface AzureUtilities {
   portalUrl?: string;
   cloudShellCommand?: string;
 }
 
-export interface AzureResource {
+// AWS utilities
+export interface AwsUtilities {
+  consoleUrl?: string;
+  cliCommand?: string;
+}
+
+// Base resource interface (shared fields)
+export interface BaseResource {
   id: string;
   name: string;
   prefix: string;
   category: Category;
   icon: string;
   description: string;
+  suggestedQuestions: string[];
+}
+
+// Azure Resource (existing, with cloudProvider)
+export interface AzureResource extends BaseResource {
+  cloudProvider: "azure";
   namespace: string;
   naming: NamingInfo;
-  references: References;
-  code: CodeExamples;
-  suggestedQuestions: string[];
-  utilities?: Utilities;
+  references: AzureReferences;
+  code: AzureCodeExamples;
+  utilities?: AzureUtilities;
   privateEndpoints?: PrivateEndpoints;
 }
+
+// AWS Resource (new)
+export interface AwsResource extends BaseResource {
+  cloudProvider: "aws";
+  serviceNamespace: string; // e.g., "AWS::EC2::Instance"
+  arnPattern?: string; // e.g., "arn:aws:ec2:{region}:{account}:instance/{id}"
+  naming: NamingInfo;
+  references: AwsReferences;
+  code: AwsCodeExamples;
+  utilities?: AwsUtilities;
+  vpcEndpoints?: VpcEndpointConfig;
+}
+
+// Union type for any cloud resource
+export type CloudResource = AzureResource | AwsResource;
+
+// Legacy type alias for backward compatibility
+export type References = AzureReferences;
+export type CodeExamples = AzureCodeExamples;
+export type Utilities = AzureUtilities;
 
 export interface CategoryConfig {
   id: Category;
@@ -165,6 +228,20 @@ export const CATEGORIES: CategoryConfig[] = [
     name: "Management",
     color: "#475569",
     bgClass: "bg-slate-600",
+    textClass: "text-white",
+  },
+  {
+    id: "security",
+    name: "Security",
+    color: "#be123c",
+    bgClass: "bg-rose-700",
+    textClass: "text-white",
+  },
+  {
+    id: "business-apps",
+    name: "Business Apps",
+    color: "#0891b2",
+    bgClass: "bg-cyan-600",
     textClass: "text-white",
   },
 ];

@@ -1,21 +1,37 @@
 "use client";
 
-import { useMemo, useState, useEffect } from "react";
-import { AzureResource, Category, CATEGORIES } from "@/types/resource";
+import { useMemo, useState, useEffect, useRef } from "react";
+import { CloudResource, CloudProvider, Category, CATEGORIES } from "@/types/resource";
 import { ResourceCard } from "./resource-card";
 import { Toolbar } from "./toolbar";
 import { DetailSheet } from "@/components/resource-detail/detail-sheet";
+import { getAllResources } from "@/lib/cloud-resources";
 
 interface PeriodicTableGridProps {
-  resources: AzureResource[];
+  cloudProvider: CloudProvider;
+  onCloudChange: (cloud: CloudProvider) => void;
 }
 
-export function PeriodicTableGrid({ resources }: PeriodicTableGridProps) {
+export function PeriodicTableGrid({ cloudProvider, onCloudChange }: PeriodicTableGridProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedCategory, setSelectedCategory] = useState<Category | null>(null);
-  const [selectedResource, setSelectedResource] = useState<AzureResource | null>(null);
+  const [selectedResource, setSelectedResource] = useState<CloudResource | null>(null);
   const [zoomLevel, setZoomLevel] = useState(1);
   const [isMobile, setIsMobile] = useState(false);
+  const prevCloudRef = useRef(cloudProvider);
+
+  // Get resources for the current cloud provider
+  const resources = useMemo(() => getAllResources(cloudProvider), [cloudProvider]);
+
+  // Clear selection when switching clouds
+  useEffect(() => {
+    if (prevCloudRef.current !== cloudProvider) {
+      setSelectedResource(null);
+      setSelectedCategory(null);
+      setSearchQuery("");
+      prevCloudRef.current = cloudProvider;
+    }
+  }, [cloudProvider]);
 
   // Detect mobile viewport
   useEffect(() => {
@@ -63,7 +79,7 @@ export function PeriodicTableGrid({ resources }: PeriodicTableGridProps) {
 
   // Check if a resource should be muted (grayed out) - only on desktop
   // On mobile, we filter instead of muting
-  const isResourceMuted = (resource: AzureResource) => {
+  const isResourceMuted = (resource: CloudResource) => {
     if (isMobile) return false; // Mobile uses filtering, not muting
     if (selectedCategory === null) return false;
     return resource.category !== selectedCategory;
@@ -78,6 +94,7 @@ export function PeriodicTableGrid({ resources }: PeriodicTableGridProps) {
         onCategoryChange={setSelectedCategory}
         zoomLevel={zoomLevel}
         onZoomChange={setZoomLevel}
+        cloudProvider={cloudProvider}
       />
 
       {/* Mobile Category Selector - Stacked/Wrapped */}

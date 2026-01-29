@@ -4,14 +4,22 @@ import { Moon, Sun, Globe, Linkedin } from "lucide-react";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
+import { CloudProvider } from "@/types/resource";
+import { CloudSwitcher } from "@/components/cloud-switcher";
 
-export function Header() {
+interface HeaderProps {
+  cloudProvider?: CloudProvider;
+  onCloudChange?: (cloud: CloudProvider) => void;
+}
+
+export function Header({ cloudProvider, onCloudChange }: HeaderProps) {
   const { theme, setTheme } = useTheme();
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="flex h-16 items-center justify-between px-4 w-full">
-        <div className="flex items-center gap-2">
+      <div className="flex h-16 items-center px-4 w-full">
+        {/* Left - Logo */}
+        <div className="flex items-center gap-2 flex-shrink-0">
           <Link href="/" className="flex items-center gap-2">
             {/* Light mode logo */}
             <img
@@ -33,7 +41,18 @@ export function Header() {
           </Link>
         </div>
 
-        <div className="flex items-center gap-2 ml-auto">
+        {/* Center - Cloud Switcher */}
+        {cloudProvider && onCloudChange && (
+          <div className="flex-1 flex justify-center">
+            <CloudSwitcher
+              currentCloud={cloudProvider}
+              onCloudChange={onCloudChange}
+            />
+          </div>
+        )}
+
+        {/* Right - Actions */}
+        <div className="flex items-center gap-2 flex-shrink-0">
           <Button variant="ghost" size="icon" asChild>
             <Link
               href="https://www.bitsummit.com"

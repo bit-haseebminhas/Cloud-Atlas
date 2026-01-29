@@ -3,7 +3,7 @@
 import { Share2, Maximize2, ZoomIn, ZoomOut, MessageCircle, MoreHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Category } from "@/types/resource";
+import { Category, CloudProvider } from "@/types/resource";
 import {
   Tooltip,
   TooltipContent,
@@ -25,6 +25,7 @@ interface ToolbarProps {
   onCategoryChange: (category: Category | null) => void;
   zoomLevel: number;
   onZoomChange: (zoom: number) => void;
+  cloudProvider: CloudProvider;
 }
 
 export function Toolbar({
@@ -32,18 +33,32 @@ export function Toolbar({
   onSearchChange,
   zoomLevel,
   onZoomChange,
+  cloudProvider,
 }: ToolbarProps) {
   const handleShare = async () => {
+    const title = cloudProvider === "azure" ? "Azure Atlas | BITSUMMIT" : "AWS Atlas | BITSUMMIT";
+    const text = cloudProvider === "azure"
+      ? "Explore Azure services with Azure Atlas"
+      : "Explore AWS services with AWS Atlas";
+
     if (navigator.share) {
       await navigator.share({
-        title: "Azure Atlas | BITSUMMIT",
-        text: "Explore Azure services with Azure Atlas",
+        title,
+        text,
         url: window.location.href,
       });
     } else {
       await navigator.clipboard.writeText(window.location.href);
     }
   };
+
+  const searchPlaceholder = cloudProvider === "azure"
+    ? "Search Azure resources..."
+    : "Search AWS resources...";
+
+  const expertLabel = cloudProvider === "azure"
+    ? "Talk to Azure Expert"
+    : "Talk to AWS Expert";
 
   const handleFullscreen = () => {
     if (document.fullscreenElement) {
@@ -59,13 +74,13 @@ export function Toolbar({
 
   return (
     <div className="flex flex-col gap-3 mb-4">
-      {/* Mobile: Search on top, full width */}
+      {/* Mobile: Search */}
       <div className="w-full md:hidden">
         <div className="relative w-full">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
             type="search"
-            placeholder="Search Azure resources..."
+            placeholder={searchPlaceholder}
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
             className="pl-9 w-full"
@@ -92,7 +107,7 @@ export function Toolbar({
             <DropdownMenuContent align="start">
               <DropdownMenuItem onClick={handleTalkToExpert}>
                 <MessageCircle className="h-4 w-4 mr-2" />
-                Talk to Azure Expert
+                {expertLabel}
               </DropdownMenuItem>
               <DropdownMenuItem onClick={handleFullscreen}>
                 <Maximize2 className="h-4 w-4 mr-2" />
@@ -146,10 +161,10 @@ export function Toolbar({
             <TooltipTrigger asChild>
               <Button variant="outline" size="sm" onClick={handleTalkToExpert}>
                 <MessageCircle className="h-4 w-4 mr-2" />
-                Talk to Azure Expert
+                {expertLabel}
               </Button>
             </TooltipTrigger>
-            <TooltipContent>Contact BITSUMMIT Azure experts</TooltipContent>
+            <TooltipContent>Contact BITSUMMIT {cloudProvider === "azure" ? "Azure" : "AWS"} experts</TooltipContent>
           </Tooltip>
         </TooltipProvider>
 
@@ -159,7 +174,7 @@ export function Toolbar({
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
             <Input
               type="search"
-              placeholder="Search Azure resources..."
+              placeholder={searchPlaceholder}
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               className="pl-9 w-full"

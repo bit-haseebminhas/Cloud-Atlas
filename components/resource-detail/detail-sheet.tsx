@@ -1,7 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { AzureResource, getCategoryConfig, PrivateEndpointConfig } from "@/types/resource";
+import {
+  CloudResource,
+  AzureResource,
+  AwsResource,
+  getCategoryConfig,
+  PrivateEndpointConfig,
+  VpcEndpointConfig,
+} from "@/types/resource";
+import { isAzureResource, isAwsResource } from "@/lib/cloud-resources";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,10 +22,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Separator } from "@/components/ui/separator";
 import { ChatSection } from "./chat-section";
 import { CodeBlock } from "./code-block";
-import { ExternalLink, Terminal, Calculator } from "lucide-react";
+import { Terminal, Calculator } from "lucide-react";
 
 interface DetailSheetProps {
-  resource: AzureResource | null;
+  resource: CloudResource | null;
   open: boolean;
   onClose: () => void;
 }
@@ -26,6 +34,7 @@ export function DetailSheet({ resource, open, onClose }: DetailSheetProps) {
   if (!resource) return null;
 
   const category = getCategoryConfig(resource.category);
+  const isAzure = isAzureResource(resource);
 
   return (
     <Sheet open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
@@ -48,198 +57,28 @@ export function DetailSheet({ resource, open, onClose }: DetailSheetProps) {
 
         <div className="space-y-6 px-4 pb-6">
           {/* General Section */}
-          <div>
-            <h3 className="font-semibold text-lg mb-1">General</h3>
-            <p className="text-sm text-muted-foreground mb-4">
-              General information about the service.
-            </p>
-
-            <div className="space-y-3">
-              <div>
-                <h4 className="font-medium text-sm mb-1">Description</h4>
-                <p className="text-sm text-muted-foreground">
-                  {resource.description}
-                </p>
-              </div>
-
-              <div>
-                <h4 className="font-medium text-sm mb-1">Namespace and Entity</h4>
-                <Badge variant="secondary" className="font-mono text-xs">
-                  {resource.namespace}
-                </Badge>
-              </div>
-
-              <div>
-                <h4 className="font-medium text-sm mb-1">Category</h4>
-                <Badge
-                  style={{
-                    backgroundColor: category.color,
-                    color: "#fff",
-                  }}
-                >
-                  {category.name}
-                </Badge>
-              </div>
-
-              <div>
-                <h4 className="font-medium text-sm mb-1">References</h4>
-                <div className="flex flex-wrap gap-2">
-                  {resource.references.microsoftLearn && (
-                    <Button variant="outline" size="sm" asChild>
-                      <a
-                        href={resource.references.microsoftLearn}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="gap-2"
-                      >
-                        Microsoft Learn
-                        <span className="text-base">🪟</span>
-                      </a>
-                    </Button>
-                  )}
-                  {resource.references.pricing && (
-                    <Button variant="outline" size="sm" asChild>
-                      <a
-                        href={resource.references.pricing}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="gap-2"
-                      >
-                        Resource Cost
-                        <span className="text-base">🪟</span>
-                      </a>
-                    </Button>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
+          <GeneralSection resource={resource} category={category} />
 
           <Separator />
 
           {/* Code Section */}
-          <div>
-            <h3 className="font-semibold text-lg mb-1">Code</h3>
-            <p className="text-sm text-muted-foreground mb-4">
-              Deploy your infrastructure as code.
-            </p>
-            <Tabs defaultValue="terraform" className="w-full">
-              <TabsList className="mb-3 w-full justify-start">
-                {resource.code.terraform && (
-                  <TabsTrigger value="terraform" className="text-xs">Terraform</TabsTrigger>
-                )}
-                {resource.code.bicep && (
-                  <TabsTrigger value="bicep" className="text-xs">Bicep</TabsTrigger>
-                )}
-                {resource.code.arm && (
-                  <TabsTrigger value="arm" className="text-xs">ARM Template</TabsTrigger>
-                )}
-              </TabsList>
-
-              {resource.code.terraform && (
-                <TabsContent value="terraform" className="mt-2 space-y-2">
-                  {resource.references.terraformDocs && (
-                    <Button variant="outline" size="sm" asChild>
-                      <a
-                        href={resource.references.terraformDocs}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Official Documentation
-                        <img src="/logos/terraform.svg" alt="Terraform" className="ml-2 h-4 w-4" />
-                      </a>
-                    </Button>
-                  )}
-                  <CodeBlock code={resource.code.terraform} language="terraform" />
-                </TabsContent>
-              )}
-
-              {resource.code.bicep && (
-                <TabsContent value="bicep" className="mt-2 space-y-2">
-                  {resource.references.bicepDocs && (
-                    <Button variant="outline" size="sm" asChild>
-                      <a
-                        href={resource.references.bicepDocs}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Official Documentation
-                        <img src="/logos/bicep.svg" alt="Bicep" className="ml-2 h-4 w-4" />
-                      </a>
-                    </Button>
-                  )}
-                  <CodeBlock code={resource.code.bicep} language="bicep" />
-                </TabsContent>
-              )}
-
-              {resource.code.arm && (
-                <TabsContent value="arm" className="mt-2 space-y-2">
-                  {resource.references.armDocs && (
-                    <Button variant="outline" size="sm" asChild>
-                      <a
-                        href={resource.references.armDocs}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Official Documentation
-                        <img src="/logos/arm.svg" alt="ARM" className="ml-2 h-4 w-4" />
-                      </a>
-                    </Button>
-                  )}
-                  <CodeBlock code={resource.code.arm} language="json" />
-                </TabsContent>
-              )}
-            </Tabs>
-          </div>
+          {isAzure ? (
+            <AzureCodeSection resource={resource as AzureResource} />
+          ) : (
+            <AwsCodeSection resource={resource as AwsResource} />
+          )}
 
           <Separator />
 
           {/* Utilities Section */}
-          <div>
-            <h3 className="font-semibold text-lg mb-1">Utilities</h3>
-            <p className="text-sm text-muted-foreground mb-4">
-              Utilities to support app deployment or configuration.
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {resource.utilities?.portalUrl && (
-                <Button variant="outline" size="sm" asChild>
-                  <a
-                    href={resource.utilities.portalUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Azure Portal
-                    <img src="/logos/microsoft-azure.svg" alt="Azure" className="ml-2 h-4 w-4" />
-                  </a>
-                </Button>
-              )}
-              <Button variant="outline" size="sm" asChild>
-                <a
-                  href="https://shell.azure.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Cloud Shell
-                  <Terminal className="ml-2 h-4 w-4" />
-                </a>
-              </Button>
-              {resource.references.pricing && (
-                <Button variant="outline" size="sm" asChild>
-                  <a
-                    href={resource.references.pricing}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Pricing Calculator
-                    <Calculator className="ml-2 h-4 w-4" />
-                  </a>
-                </Button>
-              )}
-            </div>
-          </div>
+          {isAzure ? (
+            <AzureUtilitiesSection resource={resource as AzureResource} />
+          ) : (
+            <AwsUtilitiesSection resource={resource as AwsResource} />
+          )}
 
-          {/* Private Endpoints Section */}
-          {resource.privateEndpoints && (
+          {/* Private Endpoints Section (Azure only) */}
+          {isAzure && (resource as AzureResource).privateEndpoints && (
             <>
               <Separator />
               <div>
@@ -247,8 +86,20 @@ export function DetailSheet({ resource, open, onClose }: DetailSheetProps) {
                 <p className="text-sm text-muted-foreground mb-4">
                   Details to deploy private endpoints on Azure.
                 </p>
-                <PrivateEndpointsSection privateEndpoints={resource.privateEndpoints} />
+                <PrivateEndpointsSection
+                  privateEndpoints={(resource as AzureResource).privateEndpoints!}
+                />
               </div>
+            </>
+          )}
+
+          {/* VPC Endpoints Section (AWS only) */}
+          {!isAzure && (resource as AwsResource).vpcEndpoints && (
+            <>
+              <Separator />
+              <VpcEndpointsSection
+                vpcEndpoints={(resource as AwsResource).vpcEndpoints!}
+              />
             </>
           )}
 
@@ -262,6 +113,485 @@ export function DetailSheet({ resource, open, onClose }: DetailSheetProps) {
   );
 }
 
+// General Section Component
+function GeneralSection({
+  resource,
+  category,
+}: {
+  resource: CloudResource;
+  category: ReturnType<typeof getCategoryConfig>;
+}) {
+  const isAzure = isAzureResource(resource);
+
+  return (
+    <div>
+      <h3 className="font-semibold text-lg mb-1">General</h3>
+      <p className="text-sm text-muted-foreground mb-4">
+        General information about the service.
+      </p>
+
+      <div className="space-y-3">
+        <div>
+          <h4 className="font-medium text-sm mb-1">Description</h4>
+          <p className="text-sm text-muted-foreground">{resource.description}</p>
+        </div>
+
+        <div>
+          <h4 className="font-medium text-sm mb-1">
+            {isAzure ? "Namespace and Entity" : "Service Namespace"}
+          </h4>
+          <Badge variant="secondary" className="font-mono text-xs">
+            {isAzure
+              ? (resource as AzureResource).namespace
+              : (resource as AwsResource).serviceNamespace}
+          </Badge>
+        </div>
+
+        {!isAzure && (resource as AwsResource).arnPattern && (
+          <div>
+            <h4 className="font-medium text-sm mb-1">ARN Pattern</h4>
+            <Badge variant="secondary" className="font-mono text-xs">
+              {(resource as AwsResource).arnPattern}
+            </Badge>
+          </div>
+        )}
+
+        <div>
+          <h4 className="font-medium text-sm mb-1">Category</h4>
+          <Badge
+            style={{
+              backgroundColor: category.color,
+              color: "#fff",
+            }}
+          >
+            {category.name}
+          </Badge>
+        </div>
+
+        <div>
+          <h4 className="font-medium text-sm mb-1">References</h4>
+          <div className="flex flex-wrap gap-2">
+            {isAzure ? (
+              <AzureReferences resource={resource as AzureResource} />
+            ) : (
+              <AwsReferences resource={resource as AwsResource} />
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Azure References
+function AzureReferences({ resource }: { resource: AzureResource }) {
+  return (
+    <>
+      {resource.references.microsoftLearn && (
+        <Button variant="outline" size="sm" asChild>
+          <a
+            href={resource.references.microsoftLearn}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="gap-2"
+          >
+            Microsoft Learn
+            <span className="text-base">🪟</span>
+          </a>
+        </Button>
+      )}
+      {resource.references.pricing && (
+        <Button variant="outline" size="sm" asChild>
+          <a
+            href={resource.references.pricing}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="gap-2"
+          >
+            Pricing
+            <span className="text-base">🪟</span>
+          </a>
+        </Button>
+      )}
+    </>
+  );
+}
+
+// AWS References
+function AwsReferences({ resource }: { resource: AwsResource }) {
+  return (
+    <>
+      {resource.references.awsDocs && (
+        <Button variant="outline" size="sm" asChild>
+          <a
+            href={resource.references.awsDocs}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="gap-2"
+          >
+            AWS Docs
+            <img src="/logos/aws.svg" alt="AWS" className="h-4 w-4" />
+          </a>
+        </Button>
+      )}
+      {resource.references.pricing && (
+        <Button variant="outline" size="sm" asChild>
+          <a
+            href={resource.references.pricing}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="gap-2"
+          >
+            Pricing
+            <img src="/logos/aws.svg" alt="AWS" className="h-4 w-4" />
+          </a>
+        </Button>
+      )}
+    </>
+  );
+}
+
+// Azure Code Section
+function AzureCodeSection({ resource }: { resource: AzureResource }) {
+  return (
+    <div>
+      <h3 className="font-semibold text-lg mb-1">Code</h3>
+      <p className="text-sm text-muted-foreground mb-4">
+        Deploy your infrastructure as code.
+      </p>
+      <Tabs defaultValue="terraform" className="w-full">
+        <TabsList className="mb-3 w-full justify-start">
+          {resource.code.terraform && (
+            <TabsTrigger value="terraform" className="text-xs">
+              Terraform
+            </TabsTrigger>
+          )}
+          {resource.code.bicep && (
+            <TabsTrigger value="bicep" className="text-xs">
+              Bicep
+            </TabsTrigger>
+          )}
+          {resource.code.arm && (
+            <TabsTrigger value="arm" className="text-xs">
+              ARM Template
+            </TabsTrigger>
+          )}
+        </TabsList>
+
+        {resource.code.terraform && (
+          <TabsContent value="terraform" className="mt-2 space-y-2">
+            {resource.references.terraformDocs && (
+              <Button variant="outline" size="sm" asChild>
+                <a
+                  href={resource.references.terraformDocs}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Official Documentation
+                  <img
+                    src="/logos/terraform.svg"
+                    alt="Terraform"
+                    className="ml-2 h-4 w-4"
+                  />
+                </a>
+              </Button>
+            )}
+            <CodeBlock code={resource.code.terraform} language="terraform" />
+          </TabsContent>
+        )}
+
+        {resource.code.bicep && (
+          <TabsContent value="bicep" className="mt-2 space-y-2">
+            {resource.references.bicepDocs && (
+              <Button variant="outline" size="sm" asChild>
+                <a
+                  href={resource.references.bicepDocs}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Official Documentation
+                  <img
+                    src="/logos/bicep.svg"
+                    alt="Bicep"
+                    className="ml-2 h-4 w-4"
+                  />
+                </a>
+              </Button>
+            )}
+            <CodeBlock code={resource.code.bicep} language="bicep" />
+          </TabsContent>
+        )}
+
+        {resource.code.arm && (
+          <TabsContent value="arm" className="mt-2 space-y-2">
+            {resource.references.armDocs && (
+              <Button variant="outline" size="sm" asChild>
+                <a
+                  href={resource.references.armDocs}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Official Documentation
+                  <img
+                    src="/logos/arm.svg"
+                    alt="ARM"
+                    className="ml-2 h-4 w-4"
+                  />
+                </a>
+              </Button>
+            )}
+            <CodeBlock code={resource.code.arm} language="json" />
+          </TabsContent>
+        )}
+      </Tabs>
+    </div>
+  );
+}
+
+// AWS Code Section
+function AwsCodeSection({ resource }: { resource: AwsResource }) {
+  return (
+    <div>
+      <h3 className="font-semibold text-lg mb-1">Code</h3>
+      <p className="text-sm text-muted-foreground mb-4">
+        Deploy your infrastructure as code.
+      </p>
+      <Tabs defaultValue="terraform" className="w-full">
+        <TabsList className="mb-3 w-full justify-start">
+          {resource.code.terraform && (
+            <TabsTrigger value="terraform" className="text-xs">
+              Terraform
+            </TabsTrigger>
+          )}
+          {resource.code.cloudformation && (
+            <TabsTrigger value="cloudformation" className="text-xs">
+              CloudFormation
+            </TabsTrigger>
+          )}
+          {resource.code.cdk && (
+            <TabsTrigger value="cdk" className="text-xs">
+              CDK
+            </TabsTrigger>
+          )}
+        </TabsList>
+
+        {resource.code.terraform && (
+          <TabsContent value="terraform" className="mt-2 space-y-2">
+            {resource.references.terraformDocs && (
+              <Button variant="outline" size="sm" asChild>
+                <a
+                  href={resource.references.terraformDocs}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Official Documentation
+                  <img
+                    src="/logos/terraform.svg"
+                    alt="Terraform"
+                    className="ml-2 h-4 w-4"
+                  />
+                </a>
+              </Button>
+            )}
+            <CodeBlock code={resource.code.terraform} language="terraform" />
+          </TabsContent>
+        )}
+
+        {resource.code.cloudformation && (
+          <TabsContent value="cloudformation" className="mt-2 space-y-2">
+            {resource.references.cloudformationDocs && (
+              <Button variant="outline" size="sm" asChild>
+                <a
+                  href={resource.references.cloudformationDocs}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Official Documentation
+                  <img
+                    src="/logos/cloudformation.svg"
+                    alt="CloudFormation"
+                    className="ml-2 h-4 w-4"
+                  />
+                </a>
+              </Button>
+            )}
+            <CodeBlock code={resource.code.cloudformation} language="yaml" />
+          </TabsContent>
+        )}
+
+        {resource.code.cdk && (
+          <TabsContent value="cdk" className="mt-2 space-y-2">
+            {resource.references.cdkDocs && (
+              <Button variant="outline" size="sm" asChild>
+                <a
+                  href={resource.references.cdkDocs}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Official Documentation
+                  <img
+                    src="/logos/cdk.svg"
+                    alt="CDK"
+                    className="ml-2 h-4 w-4"
+                  />
+                </a>
+              </Button>
+            )}
+            <CodeBlock code={resource.code.cdk} language="typescript" />
+          </TabsContent>
+        )}
+      </Tabs>
+    </div>
+  );
+}
+
+// Azure Utilities Section
+function AzureUtilitiesSection({ resource }: { resource: AzureResource }) {
+  return (
+    <div>
+      <h3 className="font-semibold text-lg mb-1">Utilities</h3>
+      <p className="text-sm text-muted-foreground mb-4">
+        Utilities to support app deployment or configuration.
+      </p>
+      <div className="flex flex-wrap gap-2">
+        {resource.utilities?.portalUrl && (
+          <Button variant="outline" size="sm" asChild>
+            <a
+              href={resource.utilities.portalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Azure Portal
+              <img
+                src="/logos/microsoft-azure.svg"
+                alt="Azure"
+                className="ml-2 h-4 w-4"
+              />
+            </a>
+          </Button>
+        )}
+        <Button variant="outline" size="sm" asChild>
+          <a
+            href="https://shell.azure.com"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Cloud Shell
+            <Terminal className="ml-2 h-4 w-4" />
+          </a>
+        </Button>
+        {resource.references.pricing && (
+          <Button variant="outline" size="sm" asChild>
+            <a
+              href={resource.references.pricing}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Pricing Calculator
+              <Calculator className="ml-2 h-4 w-4" />
+            </a>
+          </Button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// AWS Utilities Section
+function AwsUtilitiesSection({ resource }: { resource: AwsResource }) {
+  return (
+    <div>
+      <h3 className="font-semibold text-lg mb-1">Utilities</h3>
+      <p className="text-sm text-muted-foreground mb-4">
+        Utilities to support app deployment or configuration.
+      </p>
+      <div className="flex flex-wrap gap-2">
+        {resource.utilities?.consoleUrl && (
+          <Button variant="outline" size="sm" asChild>
+            <a
+              href={resource.utilities.consoleUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              AWS Console
+              <img src="/logos/aws.svg" alt="AWS" className="ml-2 h-4 w-4" />
+            </a>
+          </Button>
+        )}
+        <Button variant="outline" size="sm" asChild>
+          <a
+            href="https://console.aws.amazon.com/cloudshell/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            CloudShell
+            <Terminal className="ml-2 h-4 w-4" />
+          </a>
+        </Button>
+        {resource.references.pricing && (
+          <Button variant="outline" size="sm" asChild>
+            <a
+              href={resource.references.pricing}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Pricing
+              <Calculator className="ml-2 h-4 w-4" />
+            </a>
+          </Button>
+        )}
+        {resource.utilities?.cliCommand && (
+          <div className="w-full mt-2">
+            <h4 className="font-medium text-sm mb-1">CLI Command</h4>
+            <code className="text-xs bg-muted px-2 py-1 rounded block overflow-x-auto">
+              {resource.utilities.cliCommand}
+            </code>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// VPC Endpoints Section (AWS)
+function VpcEndpointsSection({
+  vpcEndpoints,
+}: {
+  vpcEndpoints: VpcEndpointConfig;
+}) {
+  return (
+    <div>
+      <h3 className="font-semibold text-lg mb-1">VPC Endpoints</h3>
+      <p className="text-sm text-muted-foreground mb-4">
+        Details for configuring VPC endpoints.
+      </p>
+      <div className="space-y-3">
+        <div>
+          <h4 className="font-medium text-sm mb-1">Service Name</h4>
+          <Badge variant="secondary" className="font-mono text-xs">
+            {vpcEndpoints.serviceName}
+          </Badge>
+        </div>
+        <div>
+          <h4 className="font-medium text-sm mb-1">Endpoint Type</h4>
+          <Badge variant="secondary" className="font-mono text-xs">
+            {vpcEndpoints.endpointType}
+          </Badge>
+        </div>
+        {vpcEndpoints.privateDnsEnabled !== undefined && (
+          <div>
+            <h4 className="font-medium text-sm mb-1">Private DNS Enabled</h4>
+            <Badge variant="secondary" className="font-mono text-xs">
+              {vpcEndpoints.privateDnsEnabled ? "Yes" : "No"}
+            </Badge>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// Private Endpoints Section (Azure)
 interface PrivateEndpointsSectionProps {
   privateEndpoints: {
     commercial?: PrivateEndpointConfig;
@@ -270,8 +600,10 @@ interface PrivateEndpointsSectionProps {
   };
 }
 
-function PrivateEndpointsSection({ privateEndpoints }: PrivateEndpointsSectionProps) {
-  const availableTabs = [];
+function PrivateEndpointsSection({
+  privateEndpoints,
+}: PrivateEndpointsSectionProps) {
+  const availableTabs: string[] = [];
   if (privateEndpoints.commercial) availableTabs.push("commercial");
   if (privateEndpoints.government) availableTabs.push("government");
   if (privateEndpoints.china) availableTabs.push("china");
@@ -280,10 +612,14 @@ function PrivateEndpointsSection({ privateEndpoints }: PrivateEndpointsSectionPr
 
   const getConfig = (tab: string): PrivateEndpointConfig | undefined => {
     switch (tab) {
-      case "commercial": return privateEndpoints.commercial;
-      case "government": return privateEndpoints.government;
-      case "china": return privateEndpoints.china;
-      default: return undefined;
+      case "commercial":
+        return privateEndpoints.commercial;
+      case "government":
+        return privateEndpoints.government;
+      case "china":
+        return privateEndpoints.china;
+      default:
+        return undefined;
     }
   };
 
@@ -294,9 +630,21 @@ function PrivateEndpointsSection({ privateEndpoints }: PrivateEndpointsSectionPr
     <div className="space-y-3">
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <TabsList className="w-full justify-start">
-          {privateEndpoints.commercial && <TabsTrigger value="commercial" className="text-xs">Commercial</TabsTrigger>}
-          {privateEndpoints.government && <TabsTrigger value="government" className="text-xs">Government</TabsTrigger>}
-          {privateEndpoints.china && <TabsTrigger value="china" className="text-xs">China</TabsTrigger>}
+          {privateEndpoints.commercial && (
+            <TabsTrigger value="commercial" className="text-xs">
+              Commercial
+            </TabsTrigger>
+          )}
+          {privateEndpoints.government && (
+            <TabsTrigger value="government" className="text-xs">
+              Government
+            </TabsTrigger>
+          )}
+          {privateEndpoints.china && (
+            <TabsTrigger value="china" className="text-xs">
+              China
+            </TabsTrigger>
+          )}
         </TabsList>
       </Tabs>
 
@@ -305,7 +653,9 @@ function PrivateEndpointsSection({ privateEndpoints }: PrivateEndpointsSectionPr
           <h4 className="font-medium text-sm mb-1">Sub-Resource Names</h4>
           <div className="flex flex-wrap gap-1">
             {config.subResourceNames.map((name) => (
-              <Badge key={name} variant="secondary" className="font-mono text-xs">{name}</Badge>
+              <Badge key={name} variant="secondary" className="font-mono text-xs">
+                {name}
+              </Badge>
             ))}
           </div>
         </div>
@@ -313,7 +663,9 @@ function PrivateEndpointsSection({ privateEndpoints }: PrivateEndpointsSectionPr
           <h4 className="font-medium text-sm mb-1">Private DNS Zone Names</h4>
           <div className="flex flex-wrap gap-1">
             {config.privateDnsZoneNames.map((name) => (
-              <Badge key={name} variant="secondary" className="font-mono text-xs">{name}</Badge>
+              <Badge key={name} variant="secondary" className="font-mono text-xs">
+                {name}
+              </Badge>
             ))}
           </div>
         </div>
@@ -321,7 +673,9 @@ function PrivateEndpointsSection({ privateEndpoints }: PrivateEndpointsSectionPr
           <h4 className="font-medium text-sm mb-1">Public DNS Zone Forwarders</h4>
           <div className="flex flex-wrap gap-1">
             {config.publicDnsZoneForwarders.map((name) => (
-              <Badge key={name} variant="secondary" className="font-mono text-xs">{name}</Badge>
+              <Badge key={name} variant="secondary" className="font-mono text-xs">
+                {name}
+              </Badge>
             ))}
           </div>
         </div>

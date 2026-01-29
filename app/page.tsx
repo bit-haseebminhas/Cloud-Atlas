@@ -1,30 +1,41 @@
+"use client";
+
+import { useState, useEffect } from "react";
 import { Header } from "@/components/layout/header";
 import { PeriodicTableGrid } from "@/components/periodic-table/grid";
-import { getAllResources } from "@/lib/resources";
+import { CloudProvider } from "@/types/resource";
 
 export default function Home() {
-  const resources = getAllResources();
+  const [cloudProvider, setCloudProvider] = useState<CloudProvider>("azure");
+
+  // Update browser tab title based on selected cloud
+  useEffect(() => {
+    document.title = cloudProvider === "azure"
+      ? "Azure Atlas | BITSUMMIT"
+      : "AWS Atlas | BITSUMMIT";
+  }, [cloudProvider]);
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Header />
+      <Header
+        cloudProvider={cloudProvider}
+        onCloudChange={setCloudProvider}
+      />
       <main className="flex-1 container mx-auto px-2 sm:px-4 py-4 sm:py-8">
         <div className="text-center mb-4 sm:mb-8">
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2 flex items-center justify-center gap-2 sm:gap-3">
-            <img
-              src="/logos/microsoft-azure.svg"
-              alt="Microsoft Azure"
-              className="h-8 w-8 sm:h-10 sm:w-10 md:h-12 md:w-12"
-            />
-            Azure Atlas
+            Cloud Atlas
           </h1>
           <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto px-2">
-            Bringing together core Azure content to supercharge your
-            productivity. Explore naming conventions, code examples, and more.
+            Bringing together core cloud content to supercharge your
+            productivity. Explore naming conventions, code examples, and more for Azure and AWS.
           </p>
         </div>
 
-        <PeriodicTableGrid resources={resources} />
+        <PeriodicTableGrid
+          cloudProvider={cloudProvider}
+          onCloudChange={setCloudProvider}
+        />
       </main>
 
       <footer className="border-t py-4 sm:py-6 text-center text-xs sm:text-sm text-muted-foreground px-4">
@@ -41,7 +52,7 @@ export default function Home() {
             </a>
           </span>
           <span className="hidden sm:inline">|</span>
-          <span>Azure, Cloud & Data Analytics Consulting</span>
+          <span>Azure, AWS & Cloud Consulting</span>
           <span className="hidden sm:inline">|</span>
           <a
             href="https://www.bitsummit.com/contact"

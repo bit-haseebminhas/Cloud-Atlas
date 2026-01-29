@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <defs>
+    <linearGradient id="cfn-grad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#B0084D;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF4F8B;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect fill="url(#cfn-grad)" width="80" height="80" rx="8"/>
+  <path fill="#fff" d="M28 25h24v4H28zm0 8h24v4H28zm0 8h16v4H28zm0 8h20v4H28z"/>
+  <path fill="#fff" d="M60 35l-8 8 8 8v-16z"/>
+</svg>
