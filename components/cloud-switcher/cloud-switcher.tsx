@@ -11,25 +11,24 @@ interface CloudSwitcherProps {
 
 export function CloudSwitcher({ currentCloud, onCloudChange, className }: CloudSwitcherProps) {
   return (
-    <div className={cn("inline-flex items-center gap-1", className)}>
+    <div className={cn("inline-flex rounded-full bg-muted/80 p-1", className)}>
       <button
         onClick={() => onCloudChange("azure")}
         className={cn(
-          "px-3 py-1.5 text-sm font-medium rounded-md transition-all",
+          "px-4 py-1.5 text-sm font-semibold rounded-full transition-all",
           currentCloud === "azure"
-            ? "bg-primary/10 text-primary"
+            ? "bg-[#0078D4] text-white shadow-sm"
             : "text-muted-foreground hover:text-foreground"
         )}
       >
         Azure
       </button>
-      <span className="text-muted-foreground/50">|</span>
       <button
         onClick={() => onCloudChange("aws")}
         className={cn(
-          "px-3 py-1.5 text-sm font-medium rounded-md transition-all",
+          "px-4 py-1.5 text-sm font-semibold rounded-full transition-all",
           currentCloud === "aws"
-            ? "bg-primary/10 text-primary"
+            ? "bg-[#FF9900] text-white shadow-sm"
             : "text-muted-foreground hover:text-foreground"
         )}
       >
