@@ -5,8 +5,27 @@ import { Header } from "@/components/layout/header";
 import { PeriodicTableGrid } from "@/components/periodic-table/grid";
 import { CloudProvider } from "@/types/resource";
 
+function getDefaultCloudFromHostname(): CloudProvider {
+  if (typeof window === "undefined") return "azure";
+
+  const hostname = window.location.hostname.toLowerCase();
+  if (hostname.includes("awsatlas")) return "aws";
+  if (hostname.includes("azureatlas")) return "azure";
+  // cloudatlas.bitsummit.com and others default to azure
+  return "azure";
+}
+
 export default function Home() {
   const [cloudProvider, setCloudProvider] = useState<CloudProvider>("azure");
+  const [isInitialized, setIsInitialized] = useState(false);
+
+  // Set initial cloud provider based on hostname (client-side only)
+  useEffect(() => {
+    if (!isInitialized) {
+      setCloudProvider(getDefaultCloudFromHostname());
+      setIsInitialized(true);
+    }
+  }, [isInitialized]);
 
   // Update browser tab title based on selected cloud
   useEffect(() => {
