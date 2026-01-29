@@ -43,7 +43,30 @@ export default function Home() {
       <main className="flex-1 container mx-auto px-2 sm:px-4 py-4 sm:py-8">
         <div className="text-center mb-4 sm:mb-8">
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2 flex items-center justify-center gap-2 sm:gap-3">
-            Cloud Atlas
+            {cloudProvider === "azure" ? (
+              <>
+                <img
+                  src="/logos/microsoft-azure.svg"
+                  alt="Azure"
+                  className="h-8 sm:h-10 md:h-12 w-auto"
+                />
+                Azure Atlas
+              </>
+            ) : (
+              <>
+                <img
+                  src="/logos/aws.svg"
+                  alt="AWS"
+                  className="h-6 sm:h-8 md:h-10 w-auto block dark:hidden"
+                />
+                <img
+                  src="/logos/aws-white.svg"
+                  alt="AWS"
+                  className="h-6 sm:h-8 md:h-10 w-auto hidden dark:block"
+                />
+                AWS Atlas
+              </>
+            )}
           </h1>
           <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto px-2">
             Bringing together core cloud content to supercharge your
