@@ -3,7 +3,7 @@
 import { Highlight, themes } from "prism-react-renderer";
 import { Copy, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useTheme } from "next-themes";
 
 interface CodeBlockProps {
@@ -13,7 +13,12 @@ interface CodeBlockProps {
 
 export function CodeBlock({ code, language }: CodeBlockProps) {
   const [copied, setCopied] = useState(false);
-  const { theme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+  const { resolvedTheme } = useTheme();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const handleCopy = async () => {
     await navigator.clipboard.writeText(code);
@@ -46,7 +51,7 @@ export function CodeBlock({ code, language }: CodeBlockProps) {
         <span className="sr-only">Copy code</span>
       </Button>
       <Highlight
-        theme={theme === "dark" ? themes.nightOwl : themes.github}
+        theme={!mounted || resolvedTheme === "dark" ? themes.nightOwl : themes.github}
         code={code.trim()}
         language={prismLanguage as any}
       >

@@ -1,54 +1,71 @@
-import { notFound } from "next/navigation";
+import { redirect, notFound } from "next/navigation";
 import { Metadata } from "next";
-import { Header } from "@/components/layout/header";
-import { ResourceDetail } from "@/components/resource-detail/detail-panel";
-import { getResourceBySlug, getAllSlugs } from "@/lib/resources";
+import { getResourceBySlug as getAzureResource, getAllSlugs as getAzureSlugs } from "@/lib/resources";
+import { getResourceBySlug, getAllSlugs } from "@/lib/cloud-resources";
 
 interface ResourcePageProps {
   params: Promise<{ slug: string }>;
 }
 
 export async function generateStaticParams() {
-  const slugs = getAllSlugs();
-  return slugs.map((slug) => ({ slug }));
+  // Generate params for both Azure and AWS resources for backward compatibility
+  const azureSlugs = getAzureSlugs();
+  const awsSlugs = getAllSlugs("aws");
+  const allSlugs = [...new Set([...azureSlugs, ...awsSlugs])];
+  return allSlugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
   params,
 }: ResourcePageProps): Promise<Metadata> {
   const { slug } = await params;
-  const resource = getResourceBySlug(slug);
 
-  if (!resource) {
+  // Check Azure first (existing behavior)
+  const azureResource = getAzureResource(slug);
+  if (azureResource) {
     return {
-      title: "Resource Not Found | Azure Atlas",
+      title: `${azureResource.name} | Cloud Atlas | BITSUMMIT`,
+      description: azureResource.description.substring(0, 160),
+      robots: {
+        index: false,
+        follow: true,
+      },
+    };
+  }
+
+  // Check AWS
+  const awsResource = getResourceBySlug(slug, "aws");
+  if (awsResource) {
+    return {
+      title: `${awsResource.name} | Cloud Atlas | BITSUMMIT`,
+      description: awsResource.description.substring(0, 160),
+      robots: {
+        index: false,
+        follow: true,
+      },
     };
   }
 
   return {
-    title: `${resource.name} | Azure Atlas | BITSUMMIT`,
-    description: resource.description.substring(0, 160),
-    openGraph: {
-      title: `${resource.name} | Azure Atlas`,
-      description: resource.description,
-    },
+    title: "Resource Not Found | Cloud Atlas",
   };
 }
 
 export default async function ResourcePage({ params }: ResourcePageProps) {
   const { slug } = await params;
-  const resource = getResourceBySlug(slug);
 
-  if (!resource) {
-    notFound();
+  // Check Azure first (backward compatibility - most existing links are Azure)
+  const azureResource = getAzureResource(slug);
+  if (azureResource) {
+    redirect(`/azure/${slug}`);
   }
 
-  return (
-    <div className="min-h-screen flex flex-col">
-      <Header />
-      <main className="flex-1">
-        <ResourceDetail resource={resource} />
-      </main>
-    </div>
-  );
+  // Check AWS
+  const awsResource = getResourceBySlug(slug, "aws");
+  if (awsResource) {
+    redirect(`/aws/${slug}`);
+  }
+
+  // Resource not found in either provider
+  notFound();
 }
