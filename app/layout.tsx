@@ -9,19 +9,30 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Azure Atlas | BITSUMMIT",
+  title: "Cloud Atlas | BITSUMMIT",
   description:
-    "Bringing together core Azure content to supercharge your productivity. Explore Azure services, naming conventions, and infrastructure as code examples.",
+    "Your complete guide to Azure and AWS cloud services. Explore 200+ services with naming conventions, Terraform, Bicep, CloudFormation, and CDK code examples.",
   keywords: [
     "Azure",
+    "AWS",
     "Microsoft Azure",
+    "Amazon Web Services",
     "Cloud",
-    "Infrastructure",
+    "Infrastructure as Code",
+    "IaC",
     "Terraform",
     "Bicep",
     "ARM",
+    "CloudFormation",
+    "CDK",
+    "Cloud Architecture",
     "BITSUMMIT",
+    "Cloud Atlas",
     "Azure Atlas",
+    "AWS Atlas",
+    "Cloud Services",
+    "Cloud Resources",
+    "Naming Conventions",
   ],
   authors: [{ name: "BITSUMMIT" }],
   icons: {
@@ -29,12 +40,21 @@ export const metadata: Metadata = {
     apple: "/logos/bitsummit-icon.svg",
   },
   openGraph: {
-    title: "Azure Atlas | BITSUMMIT",
+    title: "Cloud Atlas | BITSUMMIT",
     description:
-      "Bringing together core Azure content to supercharge your productivity.",
-    url: "https://azureatlas.bitsummit.com",
-    siteName: "Azure Atlas",
+      "Your complete guide to Azure and AWS cloud services. Explore 200+ services with naming conventions and infrastructure as code examples.",
+    url: "https://cloudatlas.bitsummit.com",
+    siteName: "Cloud Atlas",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Cloud Atlas | BITSUMMIT",
+    description:
+      "Your complete guide to Azure and AWS cloud services. Explore 200+ services with IaC examples.",
+  },
+  alternates: {
+    canonical: "https://cloudatlas.bitsummit.com",
   },
 };
 
