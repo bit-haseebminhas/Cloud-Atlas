@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cloud Atlas - UI Redesign Wireframe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-primary: #0a0f1a;
+      --bg-secondary: #111827;
+      --bg-card: #1a2332;
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border: #2d3748;
+      --azure: #0078D4;
+      --aws: #FF9900;
+
+      /* Category colors - refined */
+      --cat-general: #4C6EF5;
+      --cat-networking: #F76707;
+      --cat-compute: #E03131;
+      --cat-containers: #D6336C;
+      --cat-databases: #12B886;
+      --cat-storage: #7950F2;
+      --cat-ai: #228BE6;
+      --cat-analytics: #FAB005;
+    }
+
+    body {
+      font-family: 'Space Grotesk', -apple-system, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      background-image: radial-gradient(circle, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: linear-gradient(to bottom, var(--bg-primary) 60%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--cat-compute), var(--cat-storage));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    /* Cloud Switcher */
+    .cloud-switcher {
+      display: flex;
+      background: rgba(255,255,255,0.05);
+      border-radius: 999px;
+      padding: 4px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .cloud-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .cloud-btn.active {
+      color: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .cloud-btn.azure.active {
+      background: var(--azure);
+      box-shadow: 0 4px 20px rgba(0, 120, 212, 0.4);
+    }
+
+    .cloud-btn.aws.active {
+      background: var(--aws);
+      box-shadow: 0 4px 20px rgba(255, 153, 0, 0.4);
+    }
+
+    .cloud-btn:hover:not(.active) {
+      color: var(--text-primary);
+      background: rgba(255,255,255,0.05);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .theme-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(255,255,255,0.1);
+      color: var(--text-primary);
+    }
+
+    /* Main Content */
+    .main {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 2rem;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .page-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, var(--text-primary), var(--text-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .page-subtitle {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .search-container {
+      position: relative;
+      flex: 1;
+      max-width: 400px;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 16px 12px 48px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.03);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 15px;
+      transition: all 0.2s;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--azure);
+      background: rgba(255,255,255,0.05);
+      box-shadow: 0 0 0 4px rgba(0, 120, 212, 0.1);
+    }
+
+    .search-input:focus + .search-icon {
+      color: var(--azure);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .zoom-controls {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 10px;
+      padding: 4px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .zoom-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      background: transparent;
+      border: none;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .zoom-btn:hover {
+      background: rgba(255,255,255,0.1);
+      color: var(--text-primary);
+    }
+
+    .zoom-value {
+      min-width: 50px;
+      text-align: center;
+      font-size: 13px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-muted);
+    }
+
+    .action-btn {
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-weight: 500;
+      font-size: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+
+    .action-btn:hover {
+      background: rgba(255,255,255,0.1);
+      color: var(--text-primary);
+    }
+
+    .action-btn.primary {
+      background: var(--azure);
+      border-color: var(--azure);
+      color: white;
+    }
+
+    .action-btn.primary:hover {
+      background: #0066b8;
+      box-shadow: 0 4px 12px rgba(0, 120, 212, 0.3);
+    }
+
+    /* Grid Container */
+    .grid-container {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .grid-main {
+      flex: 1;
+    }
+
+    /* Category Legend */
+    .category-legend {
+      width: 200px;
+      flex-shrink: 0;
+    }
+
+    .legend-title {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .category-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .category-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .category-pill:hover {
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(255,255,255,0.1);
+    }
+
+    .category-pill.active {
+      border-color: var(--pill-color);
+      box-shadow: 0 0 16px rgba(var(--pill-rgb), 0.2);
+    }
+
+    .category-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    .category-name {
+      flex: 1;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .category-pill.active .category-name {
+      color: var(--text-primary);
+    }
+
+    .category-count {
+      font-size: 11px;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.05);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    /* Resource Grid */
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+      gap: 8px;
+      padding: 1.5rem;
+      background: rgba(255,255,255,0.02);
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    /* Resource Card */
+    .resource-card {
+      position: relative;
+      aspect-ratio: 1;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .resource-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: rgba(255,255,255,0.3);
+    }
+
+    .resource-card:hover {
+      transform: scale(1.15) translateY(-4px);
+      z-index: 10;
+      border-color: rgba(255,255,255,0.3);
+    }
+
+    .resource-card.general { background: linear-gradient(135deg, var(--cat-general), color-mix(in srgb, var(--cat-general) 80%, black)); }
+    .resource-card.general:hover { box-shadow: 0 12px 32px -8px rgba(76, 110, 245, 0.5); }
+
+    .resource-card.networking { background: linear-gradient(135deg, var(--cat-networking), color-mix(in srgb, var(--cat-networking) 80%, black)); }
+    .resource-card.networking:hover { box-shadow: 0 12px 32px -8px rgba(247, 103, 7, 0.5); }
+
+    .resource-card.compute { background: linear-gradient(135deg, var(--cat-compute), color-mix(in srgb, var(--cat-compute) 80%, black)); }
+    .resource-card.compute:hover { box-shadow: 0 12px 32px -8px rgba(224, 49, 49, 0.5); }
+
+    .resource-card.containers { background: linear-gradient(135deg, var(--cat-containers), color-mix(in srgb, var(--cat-containers) 80%, black)); }
+    .resource-card.containers:hover { box-shadow: 0 12px 32px -8px rgba(214, 51, 108, 0.5); }
+
+    .resource-card.databases { background: linear-gradient(135deg, var(--cat-databases), color-mix(in srgb, var(--cat-databases) 80%, black)); }
+    .resource-card.databases:hover { box-shadow: 0 12px 32px -8px rgba(18, 184, 134, 0.5); }
+
+    .resource-card.storage { background: linear-gradient(135deg, var(--cat-storage), color-mix(in srgb, var(--cat-storage) 80%, black)); }
+    .resource-card.storage:hover { box-shadow: 0 12px 32px -8px rgba(121, 80, 242, 0.5); }
+
+    .resource-card.ai { background: linear-gradient(135deg, var(--cat-ai), color-mix(in srgb, var(--cat-ai) 80%, black)); }
+    .resource-card.ai:hover { box-shadow: 0 12px 32px -8px rgba(34, 139, 230, 0.5); }
+
+    .resource-card.analytics { background: linear-gradient(135deg, var(--cat-analytics), color-mix(in srgb, var(--cat-analytics) 80%, black)); }
+    .resource-card.analytics:hover { box-shadow: 0 12px 32px -8px rgba(250, 176, 5, 0.5); }
+
+    .card-content {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      padding: 8px;
+      color: white;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .card-icon {
+      width: 16px;
+      height: 16px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 4px;
+    }
+
+    .card-length {
+      font-size: 9px;
+      font-family: 'JetBrains Mono', monospace;
+      opacity: 0.8;
+    }
+
+    .card-prefix {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .card-name {
+      font-size: 8px;
+      text-align: center;
+      opacity: 0.9;
+      line-height: 1.2;
+      text-transform: lowercase;
+    }
+
+    /* Stagger animation */
+    .resource-card {
+      animation: cardEnter 0.4s ease-out backwards;
+    }
+
+    @keyframes cardEnter {
+      from {
+        opacity: 0;
+        transform: scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .resource-card:nth-child(1) { animation-delay: 0ms; }
+    .resource-card:nth-child(2) { animation-delay: 20ms; }
+    .resource-card:nth-child(3) { animation-delay: 40ms; }
+    .resource-card:nth-child(4) { animation-delay: 60ms; }
+    .resource-card:nth-child(5) { animation-delay: 80ms; }
+    .resource-card:nth-child(6) { animation-delay: 100ms; }
+    .resource-card:nth-child(7) { animation-delay: 120ms; }
+    .resource-card:nth-child(8) { animation-delay: 140ms; }
+    .resource-card:nth-child(9) { animation-delay: 160ms; }
+    .resource-card:nth-child(10) { animation-delay: 180ms; }
+    .resource-card:nth-child(11) { animation-delay: 200ms; }
+    .resource-card:nth-child(12) { animation-delay: 220ms; }
+    .resource-card:nth-child(13) { animation-delay: 240ms; }
+    .resource-card:nth-child(14) { animation-delay: 260ms; }
+    .resource-card:nth-child(15) { animation-delay: 280ms; }
+    .resource-card:nth-child(16) { animation-delay: 300ms; }
+
+    /* Comparison Section */
+    .comparison {
+      margin-top: 4rem;
+      padding: 2rem;
+      background: var(--bg-secondary);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .comparison-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      text-align: center;
+    }
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .comparison-col h3 {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .old-card {
+      width: 80px;
+      height: 80px;
+      background: #3b82f6;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 4px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      padding: 6px;
+      color: white;
+    }
+
+    .old-card .card-prefix {
+      font-size: 16px;
+    }
+
+    .old-card .card-name {
+      font-size: 7px;
+    }
+
+    .new-card {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto;
+    }
+
+    .feature-list {
+      margin-top: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .feature {
+      font-size: 12px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .feature::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--text-muted);
+    }
+
+    .feature.new::before {
+      background: #12B886;
+    }
+
+    .feature.new {
+      color: #12B886;
+    }
+
+    /* Footer note */
+    .footer-note {
+      text-align: center;
+      margin-top: 3rem;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .footer-note a {
+      color: var(--azure);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">
+      <div class="logo-icon">CA</div>
+      <span>Cloud Atlas</span>
+    </div>
+
+    <div class="cloud-switcher">
+      <button class="cloud-btn azure active">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M13.05 4.24L6.56 18.05a.5.5 0 0 0 .45.7h12.54a.5.5 0 0 0 .45-.71L13.5 4.24a.5.5 0 0 0-.9 0zM4.5 18.05L8.53 9.3a.25.25 0 0 0-.22-.38H3.7a.5.5 0 0 0-.45.71l1.03 2.42.22.5v5.5z"/>
+        </svg>
+        Azure
+      </button>
+      <button class="cloud-btn aws">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+        </svg>
+        AWS
+      </button>
+    </div>
+
+    <div class="header-actions">
+      <button class="theme-toggle">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5"/>
+          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Page Header -->
+    <div class="page-header">
+      <h1 class="page-title">Azure Services</h1>
+      <p class="page-subtitle">Explore 180+ Azure cloud services with naming conventions and IaC examples</p>
+    </div>
+
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="search-container">
+        <input type="text" class="search-input" placeholder="Search Azure services...">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <path d="M21 21l-4.35-4.35"/>
+        </svg>
+      </div>
+
+      <div class="toolbar-actions">
+        <button class="action-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
+            <polyline points="16 6 12 2 8 6"/>
+            <line x1="12" y1="2" x2="12" y2="15"/>
+          </svg>
+          Share
+        </button>
+        <button class="action-btn primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          Talk to Expert
+        </button>
+        <div class="zoom-controls">
+          <button class="zoom-btn">−</button>
+          <span class="zoom-value">100%</span>
+          <button class="zoom-btn">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grid Container -->
+    <div class="grid-container">
+      <div class="grid-main">
+        <div class="resource-grid">
+          <!-- Sample cards with different categories -->
+          <div class="resource-card general">
+            <div class="card-content">
+              <div class="card-top">
+                <div class="card-icon"></div>
+                <span class="card-length">1-63</span>
+              </div>
+              <div class="card-prefix">rg</div>
+              <div class="card-name">resource group</div>
+            </div>
+          </div>
+          <div class="resource-card networking">
+            <div class="card-content">
+              <div class="card-top">
+                <div class="card-icon"></div>
+                <span class="card-length">2-64</span>
+              </div>
+              <div class="card-prefix">vnet</div>
+              <div class="card-name">virtual network</div>
+            </div>
+          </div>
+          <div class="resource-card compute">
+            <div class="card-content">
+              <div class="card-top">
+                <div class="card-icon"></div>
+                <span class="card-length">1-64</span>
+              </div>
+              <div class="card-prefix">vm</div>
+              <div class="card-name">virtual machine</div>
+            </div>
+          </div>
+          <div class="resource-card containers">
+            <div class="card-content">
+              <div class="card-top">
+                <div class="card-icon"></div>
+                <span class="card-length">1-63</span>
+              </div>
+              <div class="card-prefix">aks</div>
+              <div class="card-name">kubernetes service</div>
+            </div>
+          </div>
+          <div class="resource-card databases">
+            <div class="card-content">
+              <div class="card-top">
+                <div class="card-icon"></div>
+                <span class="card-length">1-63</span>
+              </div>
+              <div class="card-prefix">sql</div>
+              <div class="card-name">sql database</div>
+            </div>
+          </div>
+          <div class="resource-card storage">
+            <div class="card-content">
+              <div class="card-top">
+                <div class="card-icon"></div>
+                <span class="card-length">3-24</span>
+              </div>
+              <div class="card-prefix">st</div>
+              <div class="card-name">storage account</div>
+            </div>
+          </div>
+          <div class="resource-card ai">
+            <div class="card-content">
+              <div class="card-top">
+                <div class="card-icon"></div>
+                <span class="card-length">2-64</span>
+              </div>
+              <div class="card-prefix">oai</div>
+              <div class="card-name">openai service</div>
+            </div>
+          </div>
+          <div class="resource-card analytics">
+            <div class="card-content">
+              <div class="card-top">
+                <div class="card-icon"></div>
+                <span class="card-length">4-63</span>
+              </div>
+              <div class="card-prefix">log</div>
+              <div class="card-name">log analytics</div>
+            </div>
+          </div>
+          <div class="resource-card general">
+            <div class="card-content">
+              <div class="card-top">
+                <div class="card-icon"></div>
+                <span class="card-length">1-90</span>
+              </div>
+              <div class="card-prefix">sub</div>
+              <div class="card-name">subscription</div>
+            </div>
+          </div>
+          <div class="resource-card networking">
+            <div class="card-content">
+              <div class="card-top">
+                <div class="card-icon"></div>
+                <span class="card-length">1-80</span>
+              </div>
+              <div class="card-prefix">snet</div>
+              <div class="card-name">subnet</div>
+            </div>
+          </div>
+          <div class="resource-card compute">
+            <div class="card-content">
+              <div class="card-top">
+                <div class="card-icon"></div>
+                <span class="card-length">1-40</span>
+              </div>
+              <div class="card-prefix">func</div>
+              <div class="card-name">function app</div>
+            </div>
+          </div>
+          <div class="resource-card containers">
+            <div class="card-content">
+              <div class="card-top">
+                <div class="card-icon"></div>
+                <span class="card-length">5-50</span>
+              </div>
+              <div class="card-prefix">cr</div>
+              <div class="card-name">container registry</div>
+            </div>
+          </div>
+          <div class="resource-card databases">
+            <div class="card-content">
+              <div class="card-top">
+                <div class="card-icon"></div>
+                <span class="card-length">3-44</span>
+              </div>
+              <div class="card-prefix">cosmos</div>
+              <div class="card-name">cosmos db</div>
+            </div>
+          </div>
+          <div class="resource-card storage">
+            <div class="card-content">
+              <div class="card-top">
+                <div class="card-icon"></div>
+                <span class="card-length">3-63</span>
+              </div>
+              <div class="card-prefix">blob</div>
+              <div class="card-name">blob container</div>
+            </div>
+          </div>
+          <div class="resource-card ai">
+            <div class="card-content">
+              <div class="card-top">
+                <div class="card-icon"></div>
+                <span class="card-length">2-64</span>
+              </div>
+              <div class="card-prefix">cog</div>
+              <div class="card-name">cognitive services</div>
+            </div>
+          </div>
+          <div class="resource-card analytics">
+            <div class="card-content">
+              <div class="card-top">
+                <div class="card-icon"></div>
+                <span class="card-length">3-63</span>
+              </div>
+              <div class="card-prefix">appi</div>
+              <div class="card-name">app insights</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Legend -->
+      <div class="category-legend">
+        <div class="legend-title">Categories</div>
+        <div class="category-pills">
+          <div class="category-pill active" style="--pill-color: var(--cat-general); --pill-rgb: 76, 110, 245;">
+            <div class="category-dot" style="background: var(--cat-general);"></div>
+            <span class="category-name">General</span>
+            <span class="category-count">12</span>
+          </div>
+          <div class="category-pill" style="--pill-color: var(--cat-networking);">
+            <div class="category-dot" style="background: var(--cat-networking);"></div>
+            <span class="category-name">Networking</span>
+            <span class="category-count">24</span>
+          </div>
+          <div class="category-pill" style="--pill-color: var(--cat-compute);">
+            <div class="category-dot" style="background: var(--cat-compute);"></div>
+            <span class="category-name">Compute</span>
+            <span class="category-count">18</span>
+          </div>
+          <div class="category-pill" style="--pill-color: var(--cat-containers);">
+            <div class="category-dot" style="background: var(--cat-containers);"></div>
+            <span class="category-name">Containers</span>
+            <span class="category-count">8</span>
+          </div>
+          <div class="category-pill" style="--pill-color: var(--cat-databases);">
+            <div class="category-dot" style="background: var(--cat-databases);"></div>
+            <span class="category-name">Databases</span>
+            <span class="category-count">15</span>
+          </div>
+          <div class="category-pill" style="--pill-color: var(--cat-storage);">
+            <div class="category-dot" style="background: var(--cat-storage);"></div>
+            <span class="category-name">Storage</span>
+            <span class="category-count">10</span>
+          </div>
+          <div class="category-pill" style="--pill-color: var(--cat-ai);">
+            <div class="category-dot" style="background: var(--cat-ai);"></div>
+            <span class="category-name">AI / ML</span>
+            <span class="category-count">14</span>
+          </div>
+          <div class="category-pill" style="--pill-color: var(--cat-analytics);">
+            <div class="category-dot" style="background: var(--cat-analytics);"></div>
+            <span class="category-name">Analytics</span>
+            <span class="category-count">9</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Before/After Comparison -->
+    <div class="comparison">
+      <h2 class="comparison-title">Design Improvements</h2>
+      <div class="comparison-grid">
+        <div class="comparison-col">
+          <h3>Current Design</h3>
+          <div class="old-card">
+            <div class="card-top">
+              <div class="card-icon"></div>
+              <span class="card-length">1-63</span>
+            </div>
+            <div class="card-prefix">rg</div>
+            <div class="card-name">resource group</div>
+          </div>
+          <div class="feature-list">
+            <div class="feature">Flat solid colors</div>
+            <div class="feature">Aggressive 150% hover scale</div>
+            <div class="feature">Basic border</div>
+            <div class="feature">No depth or shadows</div>
+            <div class="feature">Generic Inter font</div>
+          </div>
+        </div>
+        <div class="comparison-col">
+          <h3>Proposed Design</h3>
+          <div class="new-card">
+            <div class="resource-card general" style="animation: none;">
+              <div class="card-content">
+                <div class="card-top">
+                  <div class="card-icon"></div>
+                  <span class="card-length">1-63</span>
+                </div>
+                <div class="card-prefix">rg</div>
+                <div class="card-name">resource group</div>
+              </div>
+            </div>
+          </div>
+          <div class="feature-list">
+            <div class="feature new">Gradient backgrounds</div>
+            <div class="feature new">Smooth 115% scale + lift</div>
+            <div class="feature new">Category-colored glow</div>
+            <div class="feature new">Top accent bar</div>
+            <div class="feature new">Space Grotesk typography</div>
+            <div class="feature new">Stagger load animation</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer-note">
+      Open this file in your browser to preview the proposed UI changes.<br>
+      <a href="wireframe-preview.html">wireframe-preview.html</a>
+    </p>
+  </main>
+
+  <script>
+    // Add interactivity for the cloud switcher demo
+    document.querySelectorAll('.cloud-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        document.querySelectorAll('.cloud-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // Add hover effect demo for category pills
+    document.querySelectorAll('.category-pill').forEach(pill => {
+      pill.addEventListener('click', function() {
+        document.querySelectorAll('.category-pill').forEach(p => p.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

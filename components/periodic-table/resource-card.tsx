@@ -4,7 +4,6 @@ import { CloudResource, getCategoryConfig } from "@/types/resource";
 import { cn } from "@/lib/utils";
 import Image from "next/image";
 import { useState } from "react";
-import { isAzureResource } from "@/lib/cloud-resources";
 
 interface ResourceCardProps {
   resource: CloudResource;
@@ -12,6 +11,7 @@ interface ResourceCardProps {
   size?: number;
   onClick?: () => void;
   isMobile?: boolean;
+  index?: number;
 }
 
 // Helper to get the naming length display
@@ -19,60 +19,108 @@ function getNamingLength(resource: CloudResource): string {
   return resource.naming.length;
 }
 
-export function ResourceCard({ resource, muted = false, size = 72, onClick, isMobile = false }: ResourceCardProps) {
+// Get a slightly darker shade of a color for gradient
+function getDarkerShade(hexColor: string): string {
+  const hex = hexColor.replace('#', '');
+  const r = Math.max(0, parseInt(hex.slice(0, 2), 16) - 30);
+  const g = Math.max(0, parseInt(hex.slice(2, 4), 16) - 30);
+  const b = Math.max(0, parseInt(hex.slice(4, 6), 16) - 30);
+  return `rgb(${r}, ${g}, ${b})`;
+}
+
+export function ResourceCard({
+  resource,
+  muted = false,
+  size = 80,
+  onClick,
+  isMobile = false,
+  index = 0
+}: ResourceCardProps) {
   const category = getCategoryConfig(resource.category);
   const [iconError, setIconError] = useState(false);
 
   // Muted color (gray) for when category filter is active and this card doesn't match
-  const backgroundColor = muted ? "#9ca3af" : category.color;
-  const textColorClass = muted ? "text-gray-600" : category.textClass;
+  const backgroundColor = muted ? "#6b7280" : category.color;
+  const gradientColor = muted ? "#4b5563" : getDarkerShade(category.color);
+  const glowColor = muted ? "rgba(107, 114, 128, 0.3)" : `${category.color}50`;
 
-  // Calculate scale factor based on size
-  const scale = size / 72;
-  const iconSize = Math.round(14 * scale);
-  const prefixSize = Math.round(14 * scale);
-  const nameSize = Math.round(7 * scale);
-  const lengthSize = Math.round(8 * scale);
+  // Calculate scale factor based on size (wireframe uses 80px base)
+  const scale = size / 80;
+  const iconSize = Math.round(16 * scale);
+  const prefixSize = Math.round(18 * scale);
+  const nameSize = Math.round(8 * scale);
+  const lengthSize = Math.round(9 * scale);
+  const accentHeight = Math.round(2 * scale);
+
+  // Stagger animation delay based on index
+  const animationDelay = Math.min(index * 15, 500); // Cap at 500ms
 
   return (
     <button
       onClick={onClick}
       className={cn(
-        "relative flex flex-col rounded transition-all duration-200",
-        // Reduced hover effect on mobile for better touch experience
+        "relative flex flex-col rounded-[10px] overflow-hidden",
+        "transition-all duration-300 cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "cursor-pointer",
+        "border border-black/10 dark:border-white/15",
+        // Refined hover effect - anchored scale with translate (115% like wireframe)
         isMobile
-          ? "active:scale-105 active:shadow-lg active:z-50"
-          : "hover:scale-150 hover:shadow-xl hover:z-50",
-        "cursor-pointer border border-white/10"
+          ? "active:scale-105 active:z-50"
+          : "hover:scale-[1.15] hover:-translate-y-1 hover:z-10 hover:border-black/20 dark:hover:border-white/30",
+        // Animation on mount
+        "animate-card-appear"
       )}
       style={{
-        backgroundColor,
+        background: `linear-gradient(135deg, ${backgroundColor} 0%, ${gradientColor} 100%)`,
         width: `${size}px`,
         height: `${size}px`,
-        padding: `${Math.round(6 * scale)}px`,
+        padding: `${Math.round(8 * scale)}px`,
+        animationDelay: `${animationDelay}ms`,
+        // Glow on hover via CSS variable
+        ["--glow-color" as string]: glowColor,
+        boxShadow: "0 2px 8px -2px rgba(0, 0, 0, 0.2)",
+      }}
+      onMouseEnter={(e) => {
+        if (!isMobile && !muted) {
+          e.currentTarget.style.boxShadow = `0 12px 28px -4px ${glowColor}`;
+        }
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.boxShadow = "0 2px 8px -2px rgba(0, 0, 0, 0.2)";
       }}
     >
+      {/* Top accent bar */}
+      <div
+        className="absolute top-0 left-0 right-0"
+        style={{
+          height: `${accentHeight}px`,
+          background: muted
+            ? "rgba(255, 255, 255, 0.1)"
+            : "rgba(255, 255, 255, 0.25)",
+        }}
+      />
+
       {/* Length constraint - top right */}
       <div
         className={cn(
-          "absolute font-medium",
-          muted ? "text-gray-500" : "text-white opacity-90"
+          "absolute font-mono opacity-80",
+          muted ? "text-gray-500" : "text-white"
         )}
         style={{
-          top: `${Math.round(2 * scale)}px`,
-          right: `${Math.round(4 * scale)}px`,
+          top: `${Math.round(8 * scale)}px`,
+          right: `${Math.round(8 * scale)}px`,
           fontSize: `${lengthSize}px`,
         }}
       >
         {getNamingLength(resource)}
       </div>
 
-      {/* Azure Service Icon - top left */}
+      {/* Service Icon - top left */}
       <div
         className="absolute flex items-center justify-center"
         style={{
-          top: `${Math.round(2 * scale)}px`,
-          left: `${Math.round(4 * scale)}px`,
+          top: `${Math.round(8 * scale)}px`,
+          left: `${Math.round(8 * scale)}px`,
           width: `${iconSize}px`,
           height: `${iconSize}px`,
         }}
@@ -84,8 +132,8 @@ export function ResourceCard({ resource, muted = false, size = 72, onClick, isMo
             width={iconSize}
             height={iconSize}
             className={cn(
-              "object-contain",
-              muted && "opacity-50 grayscale"
+              "object-contain drop-shadow-sm",
+              muted && "opacity-40 grayscale"
             )}
             onError={() => setIconError(true)}
             unoptimized
@@ -93,12 +141,12 @@ export function ResourceCard({ resource, muted = false, size = 72, onClick, isMo
         ) : (
           <div
             className={cn(
-              "rounded-sm",
-              muted ? "bg-gray-400/50" : "bg-white/30"
+              "rounded",
+              muted ? "bg-gray-500/30" : "bg-white/20"
             )}
             style={{
-              width: `${Math.round(12 * scale)}px`,
-              height: `${Math.round(12 * scale)}px`,
+              width: `${iconSize}px`,
+              height: `${iconSize}px`,
             }}
           />
         )}
@@ -107,25 +155,27 @@ export function ResourceCard({ resource, muted = false, size = 72, onClick, isMo
       {/* Prefix - center, large */}
       <div
         className="flex-1 flex items-center justify-center"
-        style={{ marginTop: `${Math.round(8 * scale)}px` }}
       >
         <span
           className={cn(
-            "font-bold leading-none",
-            textColorClass
+            "font-bold leading-none font-display",
+            muted ? "text-gray-300" : "text-white"
           )}
-          style={{ fontSize: `${prefixSize}px` }}
+          style={{
+            fontSize: `${prefixSize}px`,
+            letterSpacing: "-0.02em"
+          }}
         >
           {resource.prefix}
         </span>
       </div>
 
       {/* Name - bottom */}
-      <div style={{ paddingBottom: `${Math.round(2 * scale)}px` }}>
+      <div>
         <p
           className={cn(
-            "font-medium leading-tight line-clamp-2 text-center opacity-90",
-            textColorClass
+            "leading-[1.2] line-clamp-2 text-center",
+            muted ? "text-gray-400/70" : "text-white/90"
           )}
           style={{ fontSize: `${nameSize}px` }}
         >

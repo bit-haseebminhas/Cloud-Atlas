@@ -48,32 +48,13 @@ export default function Home() {
         cloudProvider={cloudProvider}
         onCloudChange={setCloudProvider}
       />
-      <main className="flex-1 container mx-auto px-2 sm:px-4 py-4 sm:py-8">
-        <div className="text-center mb-4 sm:mb-8">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-2 flex items-center justify-center gap-2 sm:gap-3">
-            {cloudProvider === "azure" ? (
-              <>
-                <img
-                  src="/logos/microsoft-azure.svg"
-                  alt="Azure"
-                  className="h-8 sm:h-10 md:h-12 w-auto"
-                />
-                Azure Atlas
-              </>
-            ) : (
-              <>
-                <img
-                  src={mounted && resolvedTheme === "dark" ? "/logos/aws-white.svg" : "/logos/aws.svg"}
-                  alt="AWS"
-                  className="h-6 sm:h-8 md:h-10 w-auto"
-                />
-                AWS Atlas
-              </>
-            )}
+      <main className="flex-1" style={{ width: "100%", padding: "2rem" }}>
+        <div className="text-center mb-6 sm:mb-10">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-3 font-display tracking-tight bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent">
+            {cloudProvider === "azure" ? "Azure Services" : "AWS Services"}
           </h1>
-          <p className="text-sm sm:text-base text-muted-foreground max-w-2xl mx-auto px-2">
-            Bringing together core cloud content to supercharge your
-            productivity. Explore naming conventions, code examples, and more for Azure and AWS.
+          <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto px-2">
+            Explore {cloudProvider === "azure" ? "180+" : "140+"} {cloudProvider === "azure" ? "Azure" : "AWS"} cloud services with naming conventions and IaC examples
           </p>
         </div>
 

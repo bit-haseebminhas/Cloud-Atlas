@@ -1,6 +1,6 @@
 "use client";
 
-import { Share2, Maximize2, ZoomIn, ZoomOut, MessageCircle, MoreHorizontal } from "lucide-react";
+import { Share2, Maximize2, ZoomIn, ZoomOut, MessageCircle, MoreHorizontal, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Category, CloudProvider } from "@/types/resource";
@@ -53,8 +53,8 @@ export function Toolbar({
   };
 
   const searchPlaceholder = cloudProvider === "azure"
-    ? "Search Azure resources..."
-    : "Search AWS resources...";
+    ? "Search Azure services..."
+    : "Search AWS services...";
 
   const expertLabel = cloudProvider === "azure"
     ? "Talk to Azure Expert"
@@ -72,19 +72,31 @@ export function Toolbar({
     window.open('https://www.bitsummit.com/contact', '_blank', 'noopener,noreferrer');
   };
 
+  const handleClearSearch = () => {
+    onSearchChange("");
+  };
+
   return (
     <div className="flex flex-col gap-3 mb-4">
       {/* Mobile: Search */}
       <div className="w-full md:hidden">
-        <div className="relative w-full">
-          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+        <div className="relative w-full group">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground transition-colors group-focus-within:text-primary" />
           <Input
             type="search"
             placeholder={searchPlaceholder}
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="pl-9 w-full"
+            className="pl-9 pr-9 w-full transition-all duration-300 focus:ring-2 focus:ring-primary/20 focus:border-primary"
           />
+          {searchQuery && (
+            <button
+              onClick={handleClearSearch}
+              className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 flex items-center justify-center rounded-full bg-muted hover:bg-muted-foreground/20 transition-colors"
+            >
+              <X className="h-3 w-3 text-muted-foreground" />
+            </button>
+          )}
         </div>
       </div>
 
@@ -117,121 +129,130 @@ export function Toolbar({
           </DropdownMenu>
         </div>
 
-        {/* Mobile zoom controls */}
-        <div className="flex items-center gap-1 border rounded-md px-1">
+        {/* Mobile zoom controls - pill style */}
+        <div className="flex items-center bg-muted/50 rounded-lg p-1 border border-border/50">
           <Button
             variant="ghost"
             size="icon"
-            className="h-8 w-8"
+            className="h-7 w-7 rounded-md hover:bg-background"
             onClick={() => onZoomChange(Math.max(0.5, zoomLevel - 0.1))}
             disabled={zoomLevel <= 0.5}
           >
-            <ZoomOut className="h-4 w-4" />
+            <ZoomOut className="h-3.5 w-3.5" />
           </Button>
-          <span className="text-xs text-muted-foreground w-8 text-center">
+          <span className="text-xs font-medium text-muted-foreground w-9 text-center tabular-nums font-mono">
             {Math.round(zoomLevel * 100)}%
           </span>
           <Button
             variant="ghost"
             size="icon"
-            className="h-8 w-8"
+            className="h-7 w-7 rounded-md hover:bg-background"
             onClick={() => onZoomChange(Math.min(1.5, zoomLevel + 0.1))}
             disabled={zoomLevel >= 1.5}
           >
-            <ZoomIn className="h-4 w-4" />
+            <ZoomIn className="h-3.5 w-3.5" />
           </Button>
         </div>
       </div>
 
-      {/* Desktop: Original layout */}
-      <div className="hidden md:flex items-center gap-3">
-        {/* Left - Share and Talk to Expert */}
-        <TooltipProvider>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button variant="outline" size="sm" onClick={handleShare}>
-                <Share2 className="h-4 w-4 mr-2" />
-                Share
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>Share this page</TooltipContent>
-          </Tooltip>
-
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button variant="outline" size="sm" onClick={handleTalkToExpert}>
-                <MessageCircle className="h-4 w-4 mr-2" />
-                {expertLabel}
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>Contact BITSUMMIT {cloudProvider === "azure" ? "Azure" : "AWS"} experts</TooltipContent>
-          </Tooltip>
-        </TooltipProvider>
-
-        {/* Center - Search */}
-        <div className="flex-1 flex justify-center">
-          <div className="relative w-full max-w-md">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-            <Input
-              type="search"
-              placeholder={searchPlaceholder}
-              value={searchQuery}
-              onChange={(e) => onSearchChange(e.target.value)}
-              className="pl-9 w-full"
-            />
-          </div>
+      {/* Desktop: Wireframe-matching layout */}
+      <div className="hidden md:flex items-center justify-between gap-4" style={{ width: "100%" }}>
+        {/* Left - Search */}
+        <div className="relative flex-1 max-w-md group">
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground transition-colors group-focus-within:text-primary" />
+          <Input
+            type="search"
+            placeholder={searchPlaceholder}
+            value={searchQuery}
+            onChange={(e) => onSearchChange(e.target.value)}
+            className="pl-11 pr-9 h-11 w-full rounded-xl bg-muted/30 border-border/50 transition-all duration-200 focus:ring-2 focus:ring-primary/20 focus:border-primary focus:bg-muted/50"
+          />
+          {searchQuery && (
+            <button
+              onClick={handleClearSearch}
+              className="absolute right-3 top-1/2 -translate-y-1/2 h-5 w-5 flex items-center justify-center rounded-full bg-muted hover:bg-muted-foreground/20 transition-colors"
+              aria-label="Clear search"
+            >
+              <X className="h-3 w-3 text-muted-foreground" />
+            </button>
+          )}
         </div>
 
-        {/* Right - Zoom and Fullscreen */}
-        <TooltipProvider>
-          <div className="flex items-center gap-1 border rounded-md px-1">
+        {/* Right - Actions */}
+        <div className="flex items-center gap-2">
+          <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-8 w-8"
-                  onClick={() => onZoomChange(Math.max(0.5, zoomLevel - 0.1))}
-                  disabled={zoomLevel <= 0.5}
+                  variant="outline"
+                  size="sm"
+                  onClick={handleShare}
+                  className="h-10 px-4 rounded-lg bg-muted/30 border-border/50 hover:bg-muted/50 transition-all duration-200"
                 >
-                  <ZoomOut className="h-4 w-4" />
-                  <span className="sr-only">Zoom out</span>
+                  <Share2 className="h-4 w-4 mr-2" />
+                  Share
                 </Button>
               </TooltipTrigger>
-              <TooltipContent>Zoom out</TooltipContent>
+              <TooltipContent>Share this page</TooltipContent>
             </Tooltip>
-
-            <span className="text-xs text-muted-foreground w-10 text-center">
-              {Math.round(zoomLevel * 100)}%
-            </span>
 
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-8 w-8"
-                  onClick={() => onZoomChange(Math.min(1.5, zoomLevel + 0.1))}
-                  disabled={zoomLevel >= 1.5}
+                  size="sm"
+                  onClick={handleTalkToExpert}
+                  className="h-10 px-4 rounded-lg bg-[#0078D4] hover:bg-[#0066b8] text-white shadow-md hover:shadow-lg transition-all duration-200"
+                  style={{
+                    boxShadow: "0 4px 12px rgba(0, 120, 212, 0.3)"
+                  }}
                 >
-                  <ZoomIn className="h-4 w-4" />
-                  <span className="sr-only">Zoom in</span>
+                  <MessageCircle className="h-4 w-4 mr-2" />
+                  Talk to Expert
                 </Button>
               </TooltipTrigger>
-              <TooltipContent>Zoom in</TooltipContent>
+              <TooltipContent>Contact BITSUMMIT {cloudProvider === "azure" ? "Azure" : "AWS"} experts</TooltipContent>
             </Tooltip>
-          </div>
 
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button variant="outline" size="icon" onClick={handleFullscreen}>
-                <Maximize2 className="h-4 w-4" />
-                <span className="sr-only">Toggle fullscreen</span>
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>Toggle fullscreen</TooltipContent>
-          </Tooltip>
-        </TooltipProvider>
+            {/* Zoom controls */}
+            <div className="flex items-center bg-muted/30 rounded-lg p-1 border border-border/50">
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-9 w-9 rounded-md hover:bg-muted/80"
+                    onClick={() => onZoomChange(Math.max(0.5, zoomLevel - 0.1))}
+                    disabled={zoomLevel <= 0.5}
+                  >
+                    <ZoomOut className="h-4 w-4" />
+                    <span className="sr-only">Zoom out</span>
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>Zoom out</TooltipContent>
+              </Tooltip>
+
+              <span className="text-xs font-medium text-muted-foreground w-12 text-center tabular-nums font-mono">
+                {Math.round(zoomLevel * 100)}%
+              </span>
+
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-9 w-9 rounded-md hover:bg-muted/80"
+                    onClick={() => onZoomChange(Math.min(1.5, zoomLevel + 0.1))}
+                    disabled={zoomLevel >= 1.5}
+                  >
+                    <ZoomIn className="h-4 w-4" />
+                    <span className="sr-only">Zoom in</span>
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>Zoom in</TooltipContent>
+              </Tooltip>
+            </div>
+          </TooltipProvider>
+        </div>
       </div>
     </div>
   );

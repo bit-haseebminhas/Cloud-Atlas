@@ -6,6 +6,7 @@ import { ResourceCard } from "./resource-card";
 import { Toolbar } from "./toolbar";
 import { DetailSheet } from "@/components/resource-detail/detail-sheet";
 import { getAllResources } from "@/lib/cloud-resources";
+import { Search } from "lucide-react";
 
 interface PeriodicTableGridProps {
   cloudProvider: CloudProvider;
@@ -22,6 +23,15 @@ export function PeriodicTableGrid({ cloudProvider, onCloudChange }: PeriodicTabl
 
   // Get resources for the current cloud provider
   const resources = useMemo(() => getAllResources(cloudProvider), [cloudProvider]);
+
+  // Calculate category counts
+  const categoryCounts = useMemo(() => {
+    const counts: Record<string, number> = {};
+    resources.forEach((resource) => {
+      counts[resource.category] = (counts[resource.category] || 0) + 1;
+    });
+    return counts;
+  }, [resources]);
 
   // Clear selection when switching clouds
   useEffect(() => {
@@ -41,8 +51,8 @@ export function PeriodicTableGrid({ cloudProvider, onCloudChange }: PeriodicTabl
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
-  // Calculate card size based on zoom and screen size
-  const baseCardSize = isMobile ? 64 : 72;
+  // Calculate card size based on zoom and screen size (wireframe uses 80px)
+  const baseCardSize = isMobile ? 64 : 80;
   const cardSize = Math.round(baseCardSize * zoomLevel);
 
   // Filter by search query and category (on mobile, category filters completely)
@@ -86,7 +96,7 @@ export function PeriodicTableGrid({ cloudProvider, onCloudChange }: PeriodicTabl
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4" style={{ width: "100%" }}>
       <Toolbar
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
@@ -97,101 +107,141 @@ export function PeriodicTableGrid({ cloudProvider, onCloudChange }: PeriodicTabl
         cloudProvider={cloudProvider}
       />
 
-      {/* Mobile Category Selector - Stacked/Wrapped */}
+      {/* Mobile Category Selector - Pill style */}
       <div className="lg:hidden">
         <div className="flex flex-wrap gap-2">
           <button
             onClick={() => setSelectedCategory(null)}
             className={`
               inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium
-              transition-all duration-200
+              transition-all duration-300
               ${selectedCategory === null
-                ? "bg-primary text-primary-foreground"
-                : "bg-muted hover:bg-muted/80"
+                ? "bg-primary text-primary-foreground shadow-md"
+                : "bg-muted/60 hover:bg-muted text-muted-foreground hover:text-foreground"
               }
             `}
           >
             All
+            <span className="text-[10px] opacity-70">({resources.length})</span>
           </button>
           {CATEGORIES.map((category) => {
             const isSelected = selectedCategory === category.id;
+            const count = categoryCounts[category.id] || 0;
+            if (count === 0) return null;
             return (
               <button
                 key={category.id}
                 onClick={() => handleCategoryClick(category.id)}
                 className={`
                   inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium
-                  transition-all duration-200
+                  transition-all duration-300
                   ${isSelected
-                    ? "text-white"
-                    : "bg-muted hover:bg-muted/80"
+                    ? "text-white shadow-md"
+                    : "bg-muted/60 hover:bg-muted text-muted-foreground hover:text-foreground"
                   }
                 `}
-                style={isSelected ? { backgroundColor: category.color } : {}}
+                style={isSelected ? {
+                  backgroundColor: category.color,
+                  boxShadow: `0 4px 12px ${category.color}40`
+                } : {}}
               >
                 <div
-                  className="w-2.5 h-2.5 rounded-full shrink-0"
+                  className="w-2 h-2 rounded-full shrink-0"
                   style={{ backgroundColor: category.color }}
                 />
                 {category.name}
+                <span className="text-[10px] opacity-70">({count})</span>
               </button>
             );
           })}
         </div>
       </div>
 
-      <div className="flex gap-4" data-grid="azure-atlas">
-        {/* Main Grid */}
-        <div className="flex-1 min-w-0">
-          <div
-            className="grid gap-1"
-            style={{
-              gridTemplateColumns: `repeat(auto-fill, minmax(${cardSize}px, ${cardSize}px))`,
-              justifyContent: isMobile ? "center" : "start",
-            }}
-          >
-            {filteredResources.map((resource) => (
-              <ResourceCard
-                key={resource.id}
-                resource={resource}
-                muted={isResourceMuted(resource)}
-                size={cardSize}
-                onClick={() => setSelectedResource(resource)}
-                isMobile={isMobile}
-              />
-            ))}
-          </div>
-
-          {filteredResources.length === 0 && (
-            <div className="text-center py-12">
-              <p className="text-muted-foreground">
-                No resources found matching your criteria.
-              </p>
+      <div style={{ display: "flex", gap: "2rem" }} data-grid="azure-atlas">
+        {/* Main Grid Container - takes all available space */}
+        <div style={{ flex: 1, minWidth: 0 }}>
+          {/* Grid container with subtle background */}
+          <div className="rounded-2xl bg-black/[0.02] dark:bg-white/[0.02] p-6 border border-black/[0.05] dark:border-white/[0.05]">
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: `repeat(auto-fill, minmax(${cardSize}px, 1fr))`,
+                gap: "8px",
+              }}
+            >
+              {filteredResources.map((resource, index) => (
+                <ResourceCard
+                  key={resource.id}
+                  resource={resource}
+                  muted={isResourceMuted(resource)}
+                  size={cardSize}
+                  onClick={() => setSelectedResource(resource)}
+                  isMobile={isMobile}
+                  index={index}
+                />
+              ))}
             </div>
-          )}
+
+            {filteredResources.length === 0 && (
+              <div className="text-center py-16">
+                <div className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-muted/50 mb-4">
+                  <Search className="w-6 h-6 text-muted-foreground" />
+                </div>
+                <p className="text-muted-foreground font-medium">
+                  No resources found matching your criteria.
+                </p>
+                <p className="text-sm text-muted-foreground/70 mt-1">
+                  Try adjusting your search or filters.
+                </p>
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Category Legend - Right Side (Desktop only) */}
-        <div className="hidden lg:block w-48 shrink-0">
-          <div className="sticky top-4 space-y-1.5">
+        <div className="hidden lg:block" style={{ width: "200px", flexShrink: 0 }}>
+          <div className="sticky top-20 space-y-1.5">
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-[0.1em] mb-4">
+              Categories
+            </p>
             {CATEGORIES.map((category) => {
               const isSelected = selectedCategory === category.id;
               const isAnySelected = selectedCategory !== null;
+              const count = categoryCounts[category.id] || 0;
+              if (count === 0) return null;
+
               return (
                 <button
                   key={category.id}
                   onClick={() => handleCategoryClick(category.id)}
                   className={`
-                    flex items-center gap-2 w-full text-left px-2 py-1 rounded text-sm
-                    transition-all duration-200 hover:bg-muted/50
+                    flex items-center gap-2.5 w-full text-left px-3 py-2 rounded-[10px] text-[13px]
+                    transition-all duration-200 group
+                    bg-black/[0.02] dark:bg-white/[0.02]
+                    ${isSelected
+                      ? "border border-current"
+                      : "border border-transparent hover:bg-black/[0.05] dark:hover:bg-white/[0.05] hover:border-black/10 dark:hover:border-white/10"
+                    }
                     ${isAnySelected && !isSelected ? "opacity-50" : "opacity-100"}
                   `}
+                  style={isSelected ? {
+                    borderColor: category.color,
+                    boxShadow: `0 0 16px ${category.color}33`
+                  } : {}}
                 >
-                  <span className="truncate flex-1 text-right">{category.name}</span>
                   <div
-                    className="w-4 h-4 rounded shrink-0"
+                    className="w-2.5 h-2.5 rounded-full shrink-0"
                     style={{ backgroundColor: category.color }}
                   />
+                  <span className={`
+                    truncate flex-1 font-medium
+                    ${isSelected ? "text-foreground" : "text-muted-foreground"}
+                  `}>
+                    {category.name}
+                  </span>
+                  <span className="text-[11px] font-mono text-muted-foreground bg-black/[0.05] dark:bg-white/[0.05] px-1.5 py-0.5 rounded-md">
+                    {count}
+                  </span>
                 </button>
               );
             })}

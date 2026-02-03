@@ -11,28 +11,57 @@ interface CloudSwitcherProps {
 
 export function CloudSwitcher({ currentCloud, onCloudChange, className }: CloudSwitcherProps) {
   return (
-    <div className={cn("inline-flex rounded-full bg-muted/80 p-1", className)}>
+    <div className={cn(
+      "inline-flex rounded-full bg-muted/60 p-1.5 shadow-inner",
+      className
+    )}>
       <button
         onClick={() => onCloudChange("azure")}
         className={cn(
-          "px-4 py-1.5 text-sm font-semibold rounded-full transition-all",
+          "inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold rounded-full",
+          "transition-all duration-300 ease-out",
+          "min-w-[100px] justify-center",
           currentCloud === "azure"
-            ? "bg-[#0078D4] text-white shadow-sm"
-            : "text-muted-foreground hover:text-foreground"
+            ? "bg-[#0078D4] text-white shadow-lg"
+            : "text-muted-foreground hover:text-foreground hover:bg-muted/80"
         )}
+        style={currentCloud === "azure" ? {
+          boxShadow: "0 4px 14px rgba(0, 120, 212, 0.4)"
+        } : {}}
       >
-        Azure
+        <img
+          src="/logos/microsoft-azure.svg"
+          alt=""
+          className={cn(
+            "h-4 w-4 transition-all duration-300",
+            currentCloud === "azure" ? "brightness-0 invert" : "opacity-60"
+          )}
+        />
+        <span className="font-display tracking-tight">Azure</span>
       </button>
       <button
         onClick={() => onCloudChange("aws")}
         className={cn(
-          "px-4 py-1.5 text-sm font-semibold rounded-full transition-all",
+          "inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold rounded-full",
+          "transition-all duration-300 ease-out",
+          "min-w-[100px] justify-center",
           currentCloud === "aws"
-            ? "bg-[#FF9900] text-white shadow-sm"
-            : "text-muted-foreground hover:text-foreground"
+            ? "bg-[#FF9900] text-white shadow-lg"
+            : "text-muted-foreground hover:text-foreground hover:bg-muted/80"
         )}
+        style={currentCloud === "aws" ? {
+          boxShadow: "0 4px 14px rgba(255, 153, 0, 0.4)"
+        } : {}}
       >
-        AWS
+        <img
+          src="/logos/aws.svg"
+          alt=""
+          className={cn(
+            "h-4 w-4 transition-all duration-300",
+            currentCloud === "aws" ? "brightness-0 invert" : "opacity-60"
+          )}
+        />
+        <span className="font-display tracking-tight">AWS</span>
       </button>
     </div>
   );
