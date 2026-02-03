@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import {
   CloudResource,
   AzureResource,
@@ -22,7 +22,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Separator } from "@/components/ui/separator";
 import { ChatSection } from "./chat-section";
 import { CodeBlock } from "./code-block";
-import { Terminal, Calculator, Info, Code2, Wrench, Shield, Network } from "lucide-react";
+import { Terminal, Calculator, Info, Code2, Wrench, Shield, Network, Tag } from "lucide-react";
 
 interface DetailSheetProps {
   resource: CloudResource | null;
@@ -40,6 +40,23 @@ function getDarkerShade(hexColor: string): string {
 }
 
 export function DetailSheet({ resource, open, onClose }: DetailSheetProps) {
+  const contentRef = useRef<HTMLDivElement>(null);
+
+  // Reset scroll position when sheet opens or resource changes
+  useEffect(() => {
+    if (open) {
+      // Reset immediately and after animation completes (500ms)
+      const resetScroll = () => {
+        if (contentRef.current) {
+          contentRef.current.scrollTop = 0;
+        }
+      };
+      resetScroll();
+      const timer = setTimeout(resetScroll, 50);
+      return () => clearTimeout(timer);
+    }
+  }, [open, resource?.id]);
+
   if (!resource) return null;
 
   const category = getCategoryConfig(resource.category);
@@ -48,36 +65,42 @@ export function DetailSheet({ resource, open, onClose }: DetailSheetProps) {
 
   return (
     <Sheet open={open} onOpenChange={(isOpen) => !isOpen && onClose()}>
-      <SheetContent className="w-full sm:max-w-lg overflow-y-auto gap-0 p-0">
-        {/* Gradient Header */}
-        <div
-          className="p-6 pb-8"
-          style={{
-            background: `linear-gradient(145deg, ${category.color} 0%, ${gradientColor} 100%)`,
-          }}
-        >
-          <SheetHeader className="pb-0">
-            <div className="flex items-start gap-4">
-              <div className="w-14 h-14 rounded-xl flex items-center justify-center shrink-0 bg-white/20 backdrop-blur-sm shadow-lg">
-                <span className="text-xl font-bold text-white font-display">
-                  {resource.prefix.replace("-", "")}
-                </span>
+      <SheetContent className="w-full sm:max-w-lg gap-0 p-0">
+        <div ref={contentRef} className="h-full overflow-y-auto">
+          {/* Gradient Header */}
+          <div
+            className="p-6 pb-8"
+            style={{
+              background: `linear-gradient(145deg, ${category.color} 0%, ${gradientColor} 100%)`,
+            }}
+          >
+            <SheetHeader className="pb-0">
+              <div className="flex items-start gap-4">
+                <div className="w-14 h-14 rounded-xl flex items-center justify-center shrink-0 bg-white/20 backdrop-blur-sm shadow-lg">
+                  <span className="text-xl font-bold text-white font-display">
+                    {resource.prefix.replace("-", "")}
+                  </span>
+                </div>
+                <div className="flex-1 min-w-0">
+                  <SheetTitle className="text-xl text-white font-display">
+                    {resource.name}
+                  </SheetTitle>
+                  <p className="text-sm text-white/80 mt-1 line-clamp-2">
+                    {resource.description}
+                  </p>
+                </div>
               </div>
-              <div className="flex-1 min-w-0">
-                <SheetTitle className="text-xl text-white font-display">
-                  {resource.name}
-                </SheetTitle>
-                <p className="text-sm text-white/80 mt-1 line-clamp-2">
-                  {resource.description}
-                </p>
-              </div>
-            </div>
-          </SheetHeader>
-        </div>
+            </SheetHeader>
+          </div>
 
-        <div className="space-y-6 px-6 py-6">
+          <div className="space-y-6 px-6 py-6">
           {/* General Section */}
           <GeneralSection resource={resource} category={category} />
+
+          <Separator className="opacity-50" />
+
+          {/* Naming Section */}
+          <NamingSection resource={resource} />
 
           <Separator className="opacity-50" />
 
@@ -128,6 +151,7 @@ export function DetailSheet({ resource, open, onClose }: DetailSheetProps) {
 
           {/* Chat Section */}
           <ChatSection resource={resource} />
+        </div>
         </div>
       </SheetContent>
     </Sheet>
@@ -216,6 +240,47 @@ function GeneralSection({
               <AwsReferences resource={resource as AwsResource} />
             )}
           </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Naming Section Component
+function NamingSection({ resource }: { resource: CloudResource }) {
+  return (
+    <div>
+      <SectionHeader
+        icon={<Tag className="h-4 w-4" />}
+        title="Naming"
+        description="The conventions, rules, and restrictions for naming this service."
+      />
+
+      <div className="space-y-4">
+        {/* Naming Convention - styled code box */}
+        <div>
+          <h4 className="font-semibold text-sm mb-2">Naming Convention</h4>
+          <div className="inline-block bg-muted border border-border/50 rounded-lg px-4 py-2.5">
+            <code className="font-mono text-sm">{resource.naming.convention}</code>
+          </div>
+        </div>
+
+        {/* Length */}
+        <div>
+          <h4 className="font-semibold text-sm mb-1">Length</h4>
+          <p className="text-sm text-foreground">{resource.naming.length}</p>
+        </div>
+
+        {/* Valid Characters */}
+        <div>
+          <h4 className="font-semibold text-sm mb-1">Valid Characters</h4>
+          <p className="text-sm text-foreground">{resource.naming.validCharacters}</p>
+        </div>
+
+        {/* Scope */}
+        <div>
+          <h4 className="font-semibold text-sm mb-1">Scope</h4>
+          <p className="text-sm text-foreground">{resource.naming.scope}</p>
         </div>
       </div>
     </div>
