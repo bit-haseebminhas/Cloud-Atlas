@@ -22,12 +22,15 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Cloud Atlas | BITSUMMIT",
   description:
-    "Your complete guide to Azure and AWS cloud services. Explore 200+ services with naming conventions, Terraform, Bicep, CloudFormation, and CDK code examples.",
+    "Your complete guide to Azure, AWS, and GCP cloud services. Explore 400+ services with naming conventions, Terraform, Bicep, CloudFormation, CDK, and Deployment Manager code examples.",
   keywords: [
     "Azure",
     "AWS",
+    "GCP",
     "Microsoft Azure",
     "Amazon Web Services",
+    "Google Cloud Platform",
+    "Google Cloud",
     "Cloud",
     "Infrastructure as Code",
     "IaC",
@@ -36,11 +39,14 @@ export const metadata: Metadata = {
     "ARM",
     "CloudFormation",
     "CDK",
+    "Deployment Manager",
+    "gcloud",
     "Cloud Architecture",
     "BITSUMMIT",
     "Cloud Atlas",
     "Azure Atlas",
     "AWS Atlas",
+    "GCP Atlas",
     "Cloud Services",
     "Cloud Resources",
     "Naming Conventions",
@@ -53,7 +59,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Cloud Atlas | BITSUMMIT",
     description:
-      "Your complete guide to Azure and AWS cloud services. Explore 200+ services with naming conventions and infrastructure as code examples.",
+      "Your complete guide to Azure, AWS, and GCP cloud services. Explore 400+ services with naming conventions and infrastructure as code examples.",
     url: "https://cloudatlas.bitsummit.com",
     siteName: "Cloud Atlas",
     type: "website",
@@ -62,7 +68,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Cloud Atlas | BITSUMMIT",
     description:
-      "Your complete guide to Azure and AWS cloud services. Explore 200+ services with IaC examples.",
+      "Your complete guide to Azure, AWS, and GCP cloud services. Explore 400+ services with IaC examples.",
   },
   alternates: {
     canonical: "https://cloudatlas.bitsummit.com",

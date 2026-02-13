@@ -5,11 +5,12 @@ import {
   CloudResource,
   AzureResource,
   AwsResource,
+  GcpResource,
   getCategoryConfig,
   PrivateEndpointConfig,
   VpcEndpointConfig,
 } from "@/types/resource";
-import { isAzureResource, isAwsResource } from "@/lib/cloud-resources";
+import { isAzureResource, isAwsResource, isGcpResource } from "@/lib/cloud-resources";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -107,6 +108,8 @@ export function DetailSheet({ resource, open, onClose }: DetailSheetProps) {
           {/* Code Section */}
           {isAzure ? (
             <AzureCodeSection resource={resource as AzureResource} />
+          ) : isGcpResource(resource) ? (
+            <GcpCodeSection resource={resource as GcpResource} />
           ) : (
             <AwsCodeSection resource={resource as AwsResource} />
           )}
@@ -116,6 +119,8 @@ export function DetailSheet({ resource, open, onClose }: DetailSheetProps) {
           {/* Utilities Section */}
           {isAzure ? (
             <AzureUtilitiesSection resource={resource as AzureResource} />
+          ) : isGcpResource(resource) ? (
+            <GcpUtilitiesSection resource={resource as GcpResource} />
           ) : (
             <AwsUtilitiesSection resource={resource as AwsResource} />
           )}
@@ -138,7 +143,7 @@ export function DetailSheet({ resource, open, onClose }: DetailSheetProps) {
           )}
 
           {/* VPC Endpoints Section (AWS only) */}
-          {!isAzure && (resource as AwsResource).vpcEndpoints && (
+          {isAwsResource(resource) && (resource as AwsResource).vpcEndpoints && (
             <>
               <Separator className="opacity-50" />
               <VpcEndpointsSection
@@ -200,20 +205,31 @@ function GeneralSection({
       <div className="space-y-4">
         <div>
           <h4 className="font-medium text-sm mb-1.5 text-muted-foreground">
-            {isAzure ? "Namespace and Entity" : "Service Namespace"}
+            {isAzure ? "Namespace and Entity" : isGcpResource(resource) ? "Service ID" : "Service Namespace"}
           </h4>
           <Badge variant="secondary" className="font-mono text-xs">
             {isAzure
               ? (resource as AzureResource).namespace
+              : isGcpResource(resource)
+              ? (resource as GcpResource).serviceId
               : (resource as AwsResource).serviceNamespace}
           </Badge>
         </div>
 
-        {!isAzure && (resource as AwsResource).arnPattern && (
+        {isAwsResource(resource) && (resource as AwsResource).arnPattern && (
           <div>
             <h4 className="font-medium text-sm mb-1.5 text-muted-foreground">ARN Pattern</h4>
             <Badge variant="secondary" className="font-mono text-xs">
               {(resource as AwsResource).arnPattern}
+            </Badge>
+          </div>
+        )}
+
+        {isGcpResource(resource) && (resource as GcpResource).resourcePattern && (
+          <div>
+            <h4 className="font-medium text-sm mb-1.5 text-muted-foreground">Resource Pattern</h4>
+            <Badge variant="secondary" className="font-mono text-xs">
+              {(resource as GcpResource).resourcePattern}
             </Badge>
           </div>
         )}
@@ -236,6 +252,8 @@ function GeneralSection({
           <div className="flex flex-wrap gap-2">
             {isAzure ? (
               <AzureReferences resource={resource as AzureResource} />
+            ) : isGcpResource(resource) ? (
+              <GcpReferences resource={resource as GcpResource} />
             ) : (
               <AwsReferences resource={resource as AwsResource} />
             )}
@@ -653,6 +671,168 @@ function AwsUtilitiesSection({ resource }: { resource: AwsResource }) {
             <h4 className="font-medium text-sm mb-1.5 text-muted-foreground">CLI Command</h4>
             <code className="text-xs bg-muted px-3 py-2 rounded-lg block overflow-x-auto font-mono border border-border/50">
               {resource.utilities.cliCommand}
+            </code>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// GCP References
+function GcpReferences({ resource }: { resource: GcpResource }) {
+  return (
+    <>
+      {resource.references.googleCloudDocs && (
+        <Button variant="outline" size="sm" asChild className="transition-all hover:shadow-md">
+          <a
+            href={resource.references.googleCloudDocs}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="gap-2"
+          >
+            Google Cloud Docs
+            <img src="/logos/google-cloud.svg" alt="GCP" className="h-4 w-4" />
+          </a>
+        </Button>
+      )}
+      {resource.references.pricing && (
+        <Button variant="outline" size="sm" asChild className="transition-all hover:shadow-md">
+          <a
+            href={resource.references.pricing}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="gap-2"
+          >
+            Pricing
+            <img src="/logos/google-cloud.svg" alt="GCP" className="h-4 w-4" />
+          </a>
+        </Button>
+      )}
+    </>
+  );
+}
+
+// GCP Code Section
+function GcpCodeSection({ resource }: { resource: GcpResource }) {
+  return (
+    <div>
+      <SectionHeader
+        icon={<Code2 className="h-4 w-4" />}
+        title="Code"
+        description="Deploy your infrastructure as code."
+      />
+      <Tabs defaultValue="terraform" className="w-full">
+        <TabsList className="mb-3 w-full justify-start bg-muted/50">
+          {resource.code.terraform && (
+            <TabsTrigger value="terraform" className="text-xs data-[state=active]:bg-background data-[state=active]:shadow-sm">
+              Terraform
+            </TabsTrigger>
+          )}
+          {resource.code.deploymentManager && (
+            <TabsTrigger value="deploymentManager" className="text-xs data-[state=active]:bg-background data-[state=active]:shadow-sm">
+              Deployment Manager
+            </TabsTrigger>
+          )}
+        </TabsList>
+
+        {resource.code.terraform && (
+          <TabsContent value="terraform" className="mt-2 space-y-3">
+            {resource.references.terraformDocs && (
+              <Button variant="outline" size="sm" asChild className="transition-all hover:shadow-md">
+                <a
+                  href={resource.references.terraformDocs}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Official Documentation
+                  <img
+                    src="/logos/terraform.svg"
+                    alt="Terraform"
+                    className="ml-2 h-4 w-4"
+                  />
+                </a>
+              </Button>
+            )}
+            <CodeBlock code={resource.code.terraform} language="terraform" />
+          </TabsContent>
+        )}
+
+        {resource.code.deploymentManager && (
+          <TabsContent value="deploymentManager" className="mt-2 space-y-3">
+            {resource.references.deploymentManagerDocs && (
+              <Button variant="outline" size="sm" asChild className="transition-all hover:shadow-md">
+                <a
+                  href={resource.references.deploymentManagerDocs}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Official Documentation
+                  <img
+                    src="/logos/deployment-manager.svg"
+                    alt="Deployment Manager"
+                    className="ml-2 h-4 w-4"
+                  />
+                </a>
+              </Button>
+            )}
+            <CodeBlock code={resource.code.deploymentManager} language="yaml" />
+          </TabsContent>
+        )}
+      </Tabs>
+    </div>
+  );
+}
+
+// GCP Utilities Section
+function GcpUtilitiesSection({ resource }: { resource: GcpResource }) {
+  return (
+    <div>
+      <SectionHeader
+        icon={<Wrench className="h-4 w-4" />}
+        title="Utilities"
+        description="Utilities to support app deployment or configuration."
+      />
+      <div className="flex flex-wrap gap-2">
+        {resource.utilities?.consoleUrl && (
+          <Button variant="outline" size="sm" asChild className="transition-all hover:shadow-md">
+            <a
+              href={resource.utilities.consoleUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Google Cloud Console
+              <img src="/logos/google-cloud.svg" alt="GCP" className="ml-2 h-4 w-4" />
+            </a>
+          </Button>
+        )}
+        <Button variant="outline" size="sm" asChild className="transition-all hover:shadow-md">
+          <a
+            href="https://shell.cloud.google.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Cloud Shell
+            <Terminal className="ml-2 h-4 w-4" />
+          </a>
+        </Button>
+        {resource.references.pricing && (
+          <Button variant="outline" size="sm" asChild className="transition-all hover:shadow-md">
+            <a
+              href={resource.references.pricing}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Pricing
+              <Calculator className="ml-2 h-4 w-4" />
+            </a>
+          </Button>
+        )}
+        {resource.utilities?.gcloudCommand && (
+          <div className="w-full mt-3">
+            <h4 className="font-medium text-sm mb-1.5 text-muted-foreground">gcloud Command</h4>
+            <code className="text-xs bg-muted px-3 py-2 rounded-lg block overflow-x-auto font-mono border border-border/50">
+              {resource.utilities.gcloudCommand}
             </code>
           </div>
         )}

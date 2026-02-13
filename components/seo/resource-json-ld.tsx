@@ -6,11 +6,18 @@ interface ResourceJsonLdProps {
 }
 
 function generateKeywords(resource: CloudResource): string[] {
+  const cloudNames: Record<string, [string, string]> = {
+    azure: ["Azure", "Microsoft Azure"],
+    aws: ["AWS", "Amazon Web Services"],
+    gcp: ["GCP", "Google Cloud Platform"],
+  };
+  const [shortName, fullName] = cloudNames[resource.cloudProvider] || ["Cloud", "Cloud"];
+
   const baseKeywords = [
     resource.name,
     resource.prefix,
-    resource.cloudProvider === "azure" ? "Azure" : "AWS",
-    resource.cloudProvider === "azure" ? "Microsoft Azure" : "Amazon Web Services",
+    shortName,
+    fullName,
     "cloud",
     "infrastructure",
     "cloud service",
@@ -18,6 +25,8 @@ function generateKeywords(resource: CloudResource): string[] {
 
   if (resource.cloudProvider === "azure") {
     baseKeywords.push("Terraform", "Bicep", "ARM template", "Azure Resource Manager");
+  } else if (resource.cloudProvider === "gcp") {
+    baseKeywords.push("Terraform", "Deployment Manager", "gcloud", "Google Cloud");
   } else {
     baseKeywords.push("Terraform", "CloudFormation", "CDK", "AWS CDK");
   }
@@ -29,9 +38,12 @@ function generateKeywords(resource: CloudResource): string[] {
 }
 
 export function ResourceJsonLd({ resource, url }: ResourceJsonLdProps) {
-  const cloudProviderName = resource.cloudProvider === "azure"
-    ? "Microsoft Azure"
-    : "Amazon Web Services";
+  const cloudProviderNames: Record<string, string> = {
+    azure: "Microsoft Azure",
+    aws: "Amazon Web Services",
+    gcp: "Google Cloud Platform",
+  };
+  const cloudProviderName = cloudProviderNames[resource.cloudProvider] || "Cloud";
 
   const jsonLd = {
     "@context": "https://schema.org",

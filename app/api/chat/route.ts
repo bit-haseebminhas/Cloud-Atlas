@@ -11,6 +11,7 @@ interface ResourceContext {
   description: string;
   namespace?: string; // Azure namespace
   serviceNamespace?: string; // AWS service namespace
+  serviceId?: string; // GCP service ID
   category: string;
   cloudProvider: CloudProvider;
   naming: {
@@ -44,6 +45,8 @@ export async function POST(request: NextRequest) {
 
     const systemPrompt = resource.cloudProvider === "azure"
       ? getAzureSystemPrompt(resource)
+      : resource.cloudProvider === "gcp"
+      ? getGcpSystemPrompt(resource)
       : getAwsSystemPrompt(resource);
 
     const stream = await anthropic.messages.stream({
@@ -112,4 +115,19 @@ Context about this AWS service:
 - Scope: ${resource.naming.scope}
 
 Provide helpful, accurate information about this AWS service. Keep responses concise but informative. Include AWS CLI commands, best practices, or Terraform/CloudFormation/CDK examples when relevant. Format your responses with markdown for better readability.`;
+}
+
+function getGcpSystemPrompt(resource: ResourceContext): string {
+  return `You are a Google Cloud Platform expert assistant helping users understand ${resource.name}.
+
+Context about this GCP service:
+- Description: ${resource.description}
+- Service ID: ${resource.serviceId || "N/A"}
+- Category: ${resource.category}
+- Naming convention: ${resource.naming.convention}
+- Name length: ${resource.naming.length}
+- Valid characters: ${resource.naming.validCharacters}
+- Scope: ${resource.naming.scope}
+
+Provide helpful, accurate information about this GCP service. Keep responses concise but informative. Include gcloud CLI commands, best practices, or Terraform/Deployment Manager examples when relevant. Format your responses with markdown for better readability.`;
 }

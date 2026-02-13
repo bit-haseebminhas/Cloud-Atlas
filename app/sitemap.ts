@@ -34,5 +34,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
-  return [...staticPages, ...azureResources, ...awsResources];
+  // GCP resource pages
+  const gcpResources: MetadataRoute.Sitemap = getAllResources("gcp").map(
+    (resource) => ({
+      url: `${baseUrl}/gcp/${resource.id}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })
+  );
+
+  return [...staticPages, ...azureResources, ...awsResources, ...gcpResources];
 }

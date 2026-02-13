@@ -1,5 +1,5 @@
 // Cloud Provider Types
-export type CloudProvider = "azure" | "aws";
+export type CloudProvider = "azure" | "aws" | "gcp";
 
 export type Category =
   | "general"
@@ -88,6 +88,26 @@ export interface AwsUtilities {
   cliCommand?: string;
 }
 
+// GCP-specific references
+export interface GcpReferences {
+  googleCloudDocs?: string;
+  pricing?: string;
+  terraformDocs?: string;
+  deploymentManagerDocs?: string;
+}
+
+// GCP-specific code examples
+export interface GcpCodeExamples {
+  terraform?: string;
+  deploymentManager?: string;
+}
+
+// GCP utilities
+export interface GcpUtilities {
+  consoleUrl?: string;
+  gcloudCommand?: string;
+}
+
 // Base resource interface (shared fields)
 export interface BaseResource {
   id: string;
@@ -122,8 +142,19 @@ export interface AwsResource extends BaseResource {
   vpcEndpoints?: VpcEndpointConfig;
 }
 
+// GCP Resource
+export interface GcpResource extends BaseResource {
+  cloudProvider: "gcp";
+  serviceId: string; // e.g., "compute.googleapis.com"
+  resourcePattern?: string; // e.g., "projects/{project}/zones/{zone}/instances/{instance}"
+  naming: NamingInfo;
+  references: GcpReferences;
+  code: GcpCodeExamples;
+  utilities?: GcpUtilities;
+}
+
 // Union type for any cloud resource
-export type CloudResource = AzureResource | AwsResource;
+export type CloudResource = AzureResource | AwsResource | GcpResource;
 
 // Legacy type alias for backward compatibility
 export type References = AzureReferences;

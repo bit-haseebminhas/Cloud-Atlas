@@ -1,6 +1,7 @@
-import { AzureResource, AwsResource, CloudResource, CloudProvider, Category } from "@/types/resource";
+import { AzureResource, AwsResource, GcpResource, CloudResource, CloudProvider, Category } from "@/types/resource";
 import azureResourcesData from "@/data/resources.json";
 import awsResourcesData from "@/data/aws-resources.json";
+import gcpResourcesData from "@/data/gcp-resources.json";
 
 // Category order for consistent grid display
 const categoryOrder: Category[] = [
@@ -40,11 +41,15 @@ const azureResources: AzureResource[] = (azureResourcesData as Omit<AzureResourc
 }));
 
 const awsResources: AwsResource[] = sortByCategory(awsResourcesData as AwsResource[]);
+const gcpResources: GcpResource[] = sortByCategory(gcpResourcesData as GcpResource[]);
 
 // Get all resources for a specific cloud provider
 export function getAllResources(cloudProvider: CloudProvider): CloudResource[] {
   if (cloudProvider === "azure") {
     return azureResources;
+  }
+  if (cloudProvider === "gcp") {
+    return gcpResources;
   }
   return awsResources;
 }
@@ -116,4 +121,8 @@ export function isAzureResource(resource: CloudResource): resource is AzureResou
 
 export function isAwsResource(resource: CloudResource): resource is AwsResource {
   return resource.cloudProvider === "aws";
+}
+
+export function isGcpResource(resource: CloudResource): resource is GcpResource {
+  return resource.cloudProvider === "gcp";
 }

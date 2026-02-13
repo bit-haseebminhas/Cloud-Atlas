@@ -1,0 +1,3679 @@
+[
+  {
+    "id": "resource-manager",
+    "name": "Resource Manager",
+    "prefix": "rm-",
+    "category": "general",
+    "icon": "/gcp-icons/resource-manager.svg",
+    "description": "Google Cloud Resource Manager enables you to programmatically manage your GCP resource containers such as organizations, folders, and projects.",
+    "cloudProvider": "gcp",
+    "serviceId": "cloudresourcemanager.googleapis.com",
+    "resourcePattern": "projects/{project}",
+    "naming": {
+      "convention": "rm-{workload}-{environment}",
+      "length": "6-30",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "global"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/resource-manager/docs",
+      "pricing": "https://cloud.google.com/resource-manager/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/google_project",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_project\" \"main\" {\n  name       = \"rm-${var.environment}\"\n  project_id = \"rm-${var.environment}\"\n  org_id     = var.org_id\n}",
+      "deploymentManager": "resources:\n- name: my-project\n  type: cloudresourcemanager.v1.project\n  properties:\n    name: rm-production\n    projectId: rm-production\n    parent:\n      type: organization\n      id: \"123456789\""
+    },
+    "suggestedQuestions": [
+      "What is Resource Manager?",
+      "How do I organize projects in GCP?",
+      "How do I set IAM policies on projects?",
+      "What are resource hierarchy best practices?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/cloud-resource-manager",
+      "gcloudCommand": "gcloud projects list"
+    }
+  },
+  {
+    "id": "billing-account",
+    "name": "Billing Account",
+    "prefix": "ba-",
+    "category": "general",
+    "icon": "/gcp-icons/billing-account.svg",
+    "description": "Google Cloud Billing allows you to manage billing accounts, view costs, and set budgets for your GCP resources.",
+    "cloudProvider": "gcp",
+    "serviceId": "cloudbilling.googleapis.com",
+    "resourcePattern": "billingAccounts/{billing_account}",
+    "naming": {
+      "convention": "ba-{workload}-{environment}",
+      "length": "1-30",
+      "validCharacters": "Letters, numbers, hyphens",
+      "scope": "organization"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/billing/docs",
+      "pricing": "https://cloud.google.com/billing/docs/how-to/manage-billing-account",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/billing_budget",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_billing_budget\" \"main\" {\n  billing_account = var.billing_account\n  display_name    = \"ba-${var.environment}\"\n\n  budget_filter {\n    projects = [\"projects/${var.project_id}\"]\n  }\n\n  amount {\n    specified_amount {\n      currency_code = \"USD\"\n      units         = \"1000\"\n    }\n  }\n}",
+      "deploymentManager": "resources:\n- name: budget\n  type: billingbudgets.v1.budget\n  properties:\n    billingAccount: billingAccounts/XXXXXX-XXXXXX-XXXXXX\n    displayName: ba-production\n    amount:\n      specifiedAmount:\n        currencyCode: USD\n        units: \"1000\""
+    },
+    "suggestedQuestions": [
+      "How do I set up billing alerts?",
+      "How do I view cost breakdown?",
+      "How do I export billing data to BigQuery?",
+      "What are billing best practices?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/billing",
+      "gcloudCommand": "gcloud billing accounts list"
+    }
+  },
+  {
+    "id": "cloud-shell",
+    "name": "Cloud Shell",
+    "prefix": "cs-",
+    "category": "general",
+    "icon": "/gcp-icons/cloud-shell.svg",
+    "description": "Google Cloud Shell provides a browser-based command-line environment with built-in tools for managing your GCP resources.",
+    "cloudProvider": "gcp",
+    "serviceId": "cloudshell.googleapis.com",
+    "naming": {
+      "convention": "cs-{workload}",
+      "length": "1-63",
+      "validCharacters": "Letters, numbers, hyphens",
+      "scope": "user"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/shell/docs",
+      "pricing": "https://cloud.google.com/shell/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "# Cloud Shell is a managed environment\n# No Terraform resource needed\n# Access via console.cloud.google.com",
+      "deploymentManager": "# Cloud Shell is a managed environment\n# No Deployment Manager resource needed"
+    },
+    "suggestedQuestions": [
+      "What tools come pre-installed in Cloud Shell?",
+      "How much storage does Cloud Shell provide?",
+      "Can I customize my Cloud Shell environment?",
+      "How do I use Cloud Shell Editor?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/cloudshell",
+      "gcloudCommand": "gcloud cloud-shell ssh"
+    }
+  },
+  {
+    "id": "organization",
+    "name": "Organization",
+    "prefix": "org-",
+    "category": "general",
+    "icon": "/gcp-icons/organization.svg",
+    "description": "Google Cloud Organization represents the root node of the GCP resource hierarchy, providing centralized control over all resources.",
+    "cloudProvider": "gcp",
+    "serviceId": "cloudresourcemanager.googleapis.com",
+    "resourcePattern": "organizations/{organization}",
+    "naming": {
+      "convention": "org-{company}",
+      "length": "1-255",
+      "validCharacters": "Letters, numbers, hyphens, periods",
+      "scope": "global"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/resource-manager/docs/creating-managing-organization",
+      "pricing": "https://cloud.google.com/resource-manager/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/google_organization_policy",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_organization_policy\" \"main\" {\n  org_id     = var.org_id\n  constraint = \"constraints/compute.disableSerialPortAccess\"\n\n  boolean_policy {\n    enforced = true\n  }\n}",
+      "deploymentManager": "resources:\n- name: org-policy\n  type: cloudresourcemanager.v1.organization\n  properties:\n    organizationId: \"123456789\""
+    },
+    "suggestedQuestions": [
+      "What is a GCP Organization?",
+      "How do I set organization-level policies?",
+      "What is the resource hierarchy?",
+      "How do I manage organization IAM?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/iam-admin/settings",
+      "gcloudCommand": "gcloud organizations list"
+    }
+  },
+  {
+    "id": "vpc",
+    "name": "VPC Network",
+    "prefix": "vpc-",
+    "category": "networking",
+    "icon": "/gcp-icons/vpc.svg",
+    "description": "Google Cloud VPC provides networking functionality to Compute Engine instances, GKE clusters, and serverless workloads.",
+    "cloudProvider": "gcp",
+    "serviceId": "compute.googleapis.com",
+    "resourcePattern": "projects/{project}/global/networks/{network}",
+    "naming": {
+      "convention": "vpc-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/vpc/docs",
+      "pricing": "https://cloud.google.com/vpc/network-pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_network",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_compute_network\" \"main\" {\n  name                    = \"vpc-${var.environment}\"\n  auto_create_subnetworks = false\n}",
+      "deploymentManager": "resources:\n- name: vpc-production\n  type: compute.v1.network\n  properties:\n    autoCreateSubnetworks: false"
+    },
+    "suggestedQuestions": [
+      "What is a VPC Network?",
+      "How do I create subnets?",
+      "What are VPC peering options?",
+      "How do I configure firewall rules?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/networking/networks",
+      "gcloudCommand": "gcloud compute networks list"
+    }
+  },
+  {
+    "id": "cloud-load-balancing",
+    "name": "Cloud Load Balancing",
+    "prefix": "lb-",
+    "category": "networking",
+    "icon": "/gcp-icons/cloud-load-balancing.svg",
+    "description": "Google Cloud Load Balancing distributes user traffic across multiple instances of your applications.",
+    "cloudProvider": "gcp",
+    "serviceId": "compute.googleapis.com",
+    "resourcePattern": "projects/{project}/global/forwardingRules/{rule}",
+    "naming": {
+      "convention": "lb-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/load-balancing/docs",
+      "pricing": "https://cloud.google.com/load-balancing/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_global_forwarding_rule",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_compute_global_forwarding_rule\" \"main\" {\n  name       = \"lb-${var.environment}\"\n  target     = google_compute_target_http_proxy.main.id\n  port_range = \"80\"\n}",
+      "deploymentManager": "resources:\n- name: lb-production\n  type: compute.v1.globalForwardingRule\n  properties:\n    target: $(ref.http-proxy.selfLink)\n    portRange: \"80\""
+    },
+    "suggestedQuestions": [
+      "What types of load balancers are available?",
+      "How do I set up SSL termination?",
+      "What is the difference between global and regional LB?",
+      "How do I configure health checks?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/net-services/loadbalancing",
+      "gcloudCommand": "gcloud compute forwarding-rules list"
+    }
+  },
+  {
+    "id": "cloud-dns",
+    "name": "Cloud DNS",
+    "prefix": "dns-",
+    "category": "networking",
+    "icon": "/gcp-icons/cloud-dns.svg",
+    "description": "Google Cloud DNS is a scalable, reliable, and managed authoritative DNS service.",
+    "cloudProvider": "gcp",
+    "serviceId": "dns.googleapis.com",
+    "resourcePattern": "projects/{project}/managedZones/{zone}",
+    "naming": {
+      "convention": "dns-{domain}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/dns/docs",
+      "pricing": "https://cloud.google.com/dns/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/dns_managed_zone",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_dns_managed_zone\" \"main\" {\n  name     = \"dns-${var.environment}\"\n  dns_name = \"${var.domain}.\"\n}",
+      "deploymentManager": "resources:\n- name: dns-production\n  type: dns.v1.managedZone\n  properties:\n    dnsName: example.com.\n    description: Production DNS zone"
+    },
+    "suggestedQuestions": [
+      "How do I create a DNS zone?",
+      "How do I add DNS records?",
+      "What is DNSSEC?",
+      "How do I configure private DNS?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/net-services/dns",
+      "gcloudCommand": "gcloud dns managed-zones list"
+    }
+  },
+  {
+    "id": "cloud-cdn",
+    "name": "Cloud CDN",
+    "prefix": "cdn-",
+    "category": "networking",
+    "icon": "/gcp-icons/cloud-cdn.svg",
+    "description": "Google Cloud CDN accelerates content delivery by caching content at the edge of Google network.",
+    "cloudProvider": "gcp",
+    "serviceId": "compute.googleapis.com",
+    "resourcePattern": "projects/{project}/global/backendServices/{service}",
+    "naming": {
+      "convention": "cdn-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/cdn/docs",
+      "pricing": "https://cloud.google.com/cdn/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_backend_service",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_compute_backend_service\" \"main\" {\n  name        = \"cdn-${var.environment}\"\n  enable_cdn  = true\n\n  cdn_policy {\n    cache_mode = \"CACHE_ALL_STATIC\"\n  }\n}",
+      "deploymentManager": "resources:\n- name: cdn-backend\n  type: compute.v1.backendService\n  properties:\n    enableCDN: true\n    cdnPolicy:\n      cacheMode: CACHE_ALL_STATIC"
+    },
+    "suggestedQuestions": [
+      "How does Cloud CDN work?",
+      "How do I invalidate cache?",
+      "What content types are cached?",
+      "How do I configure cache keys?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/net-services/cdn",
+      "gcloudCommand": "gcloud compute backend-services list"
+    }
+  },
+  {
+    "id": "cloud-armor",
+    "name": "Cloud Armor",
+    "prefix": "ca-",
+    "category": "networking",
+    "icon": "/gcp-icons/cloud-armor.svg",
+    "description": "Google Cloud Armor provides DDoS protection and WAF for applications and services hosted on Google Cloud.",
+    "cloudProvider": "gcp",
+    "serviceId": "compute.googleapis.com",
+    "resourcePattern": "projects/{project}/global/securityPolicies/{policy}",
+    "naming": {
+      "convention": "ca-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/armor/docs",
+      "pricing": "https://cloud.google.com/armor/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_security_policy",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_compute_security_policy\" \"main\" {\n  name = \"ca-${var.environment}\"\n\n  rule {\n    action   = \"deny(403)\"\n    priority = \"2147483647\"\n    match {\n      versioned_expr = \"SRC_IPS_V1\"\n      config {\n        src_ip_ranges = [\"*\"]\n      }\n    }\n  }\n}",
+      "deploymentManager": "resources:\n- name: security-policy\n  type: compute.v1.securityPolicy\n  properties:\n    rules:\n    - action: deny(403)\n      priority: 2147483647\n      match:\n        versionedExpr: SRC_IPS_V1\n        config:\n          srcIpRanges: [\"*\"]"
+    },
+    "suggestedQuestions": [
+      "What is Cloud Armor?",
+      "How do I create WAF rules?",
+      "How does DDoS protection work?",
+      "How do I use Adaptive Protection?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/net-security/securitypolicies",
+      "gcloudCommand": "gcloud compute security-policies list"
+    }
+  },
+  {
+    "id": "cloud-nat",
+    "name": "Cloud NAT",
+    "prefix": "nat-",
+    "category": "networking",
+    "icon": "/gcp-icons/cloud-nat.svg",
+    "description": "Google Cloud NAT lets certain resources without external IP addresses create outbound connections to the internet.",
+    "cloudProvider": "gcp",
+    "serviceId": "compute.googleapis.com",
+    "resourcePattern": "projects/{project}/regions/{region}/routers/{router}",
+    "naming": {
+      "convention": "nat-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "region"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/nat/docs",
+      "pricing": "https://cloud.google.com/nat/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_router_nat",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_compute_router_nat\" \"main\" {\n  name                               = \"nat-${var.environment}\"\n  router                             = google_compute_router.main.name\n  region                             = var.region\n  nat_ip_allocate_option             = \"AUTO_ONLY\"\n  source_subnetwork_ip_ranges_to_nat = \"ALL_SUBNETWORKS_ALL_IP_RANGES\"\n}",
+      "deploymentManager": "resources:\n- name: nat-gateway\n  type: compute.v1.router\n  properties:\n    region: us-central1\n    nats:\n    - name: nat-production\n      natIpAllocateOption: AUTO_ONLY\n      sourceSubnetworkIpRangesToNat: ALL_SUBNETWORKS_ALL_IP_RANGES"
+    },
+    "suggestedQuestions": [
+      "What is Cloud NAT?",
+      "How do I configure Cloud NAT?",
+      "What is the difference between manual and auto NAT?",
+      "How do I monitor NAT usage?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/net-services/nat",
+      "gcloudCommand": "gcloud compute routers nats list --router=ROUTER --region=REGION"
+    }
+  },
+  {
+    "id": "cloud-interconnect",
+    "name": "Cloud Interconnect",
+    "prefix": "ic-",
+    "category": "networking",
+    "icon": "/gcp-icons/cloud-interconnect.svg",
+    "description": "Google Cloud Interconnect extends your on-premises network to Google Cloud through a highly available, low-latency connection.",
+    "cloudProvider": "gcp",
+    "serviceId": "compute.googleapis.com",
+    "resourcePattern": "projects/{project}/global/interconnects/{interconnect}",
+    "naming": {
+      "convention": "ic-{location}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/network-connectivity/docs/interconnect",
+      "pricing": "https://cloud.google.com/network-connectivity/docs/interconnect/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_interconnect_attachment",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_compute_interconnect_attachment\" \"main\" {\n  name                     = \"ic-${var.environment}\"\n  interconnect             = var.interconnect\n  router                   = google_compute_router.main.id\n  type                     = \"DEDICATED\"\n  bandwidth                = \"BPS_1G\"\n}",
+      "deploymentManager": "resources:\n- name: interconnect-attachment\n  type: compute.v1.interconnectAttachment\n  properties:\n    interconnect: projects/myproject/global/interconnects/my-interconnect\n    router: $(ref.router.selfLink)\n    type: DEDICATED"
+    },
+    "suggestedQuestions": [
+      "What is Cloud Interconnect?",
+      "What is the difference between Dedicated and Partner?",
+      "How much bandwidth is available?",
+      "How do I set up redundancy?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/hybrid/interconnects",
+      "gcloudCommand": "gcloud compute interconnects list"
+    }
+  },
+  {
+    "id": "cloud-vpn",
+    "name": "Cloud VPN",
+    "prefix": "vpn-",
+    "category": "networking",
+    "icon": "/gcp-icons/cloud-vpn.svg",
+    "description": "Google Cloud VPN securely connects your on-premises network to your Google Cloud VPC through an IPsec tunnel.",
+    "cloudProvider": "gcp",
+    "serviceId": "compute.googleapis.com",
+    "resourcePattern": "projects/{project}/regions/{region}/vpnGateways/{gateway}",
+    "naming": {
+      "convention": "vpn-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "region"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/network-connectivity/docs/vpn",
+      "pricing": "https://cloud.google.com/network-connectivity/docs/vpn/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_ha_vpn_gateway",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_compute_ha_vpn_gateway\" \"main\" {\n  name    = \"vpn-${var.environment}\"\n  region  = var.region\n  network = google_compute_network.main.id\n}",
+      "deploymentManager": "resources:\n- name: vpn-gateway\n  type: compute.v1.targetVpnGateway\n  properties:\n    region: us-central1\n    network: $(ref.vpc-network.selfLink)"
+    },
+    "suggestedQuestions": [
+      "What is Cloud VPN?",
+      "How do I set up HA VPN?",
+      "What is the difference between Classic and HA VPN?",
+      "How do I configure BGP routing?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/hybrid/vpn",
+      "gcloudCommand": "gcloud compute vpn-gateways list"
+    }
+  },
+  {
+    "id": "network-connectivity-center",
+    "name": "Network Connectivity Center",
+    "prefix": "ncc-",
+    "category": "networking",
+    "icon": "/gcp-icons/network-connectivity-center.svg",
+    "description": "Network Connectivity Center provides a hub-and-spoke model for connecting multiple networks.",
+    "cloudProvider": "gcp",
+    "serviceId": "networkconnectivity.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/global/hubs/{hub}",
+    "naming": {
+      "convention": "ncc-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/network-connectivity/docs/network-connectivity-center",
+      "pricing": "https://cloud.google.com/network-connectivity/docs/network-connectivity-center/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/network_connectivity_hub",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_network_connectivity_hub\" \"main\" {\n  name = \"ncc-${var.environment}\"\n}",
+      "deploymentManager": "resources:\n- name: ncc-hub\n  type: networkconnectivity.v1.hub\n  properties:\n    name: ncc-production"
+    },
+    "suggestedQuestions": [
+      "What is Network Connectivity Center?",
+      "How does the hub-and-spoke model work?",
+      "How do I connect hybrid networks?",
+      "What are the supported spoke types?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/networking/connectivity",
+      "gcloudCommand": "gcloud network-connectivity hubs list"
+    }
+  },
+  {
+    "id": "private-service-connect",
+    "name": "Private Service Connect",
+    "prefix": "psc-",
+    "category": "networking",
+    "icon": "/gcp-icons/private-service-connect.svg",
+    "description": "Private Service Connect enables private connectivity to Google APIs and services from your VPC network.",
+    "cloudProvider": "gcp",
+    "serviceId": "compute.googleapis.com",
+    "resourcePattern": "projects/{project}/regions/{region}/serviceAttachments/{attachment}",
+    "naming": {
+      "convention": "psc-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "region"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/vpc/docs/private-service-connect",
+      "pricing": "https://cloud.google.com/vpc/network-pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_service_attachment",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_compute_forwarding_rule\" \"main\" {\n  name                  = \"psc-${var.environment}\"\n  region                = var.region\n  target                = \"all-apis\"\n  network               = google_compute_network.main.id\n  load_balancing_scheme  = \"\"\n}",
+      "deploymentManager": "resources:\n- name: psc-endpoint\n  type: compute.v1.forwardingRule\n  properties:\n    region: us-central1\n    target: all-apis\n    network: $(ref.vpc.selfLink)"
+    },
+    "suggestedQuestions": [
+      "What is Private Service Connect?",
+      "How do I connect to Google APIs privately?",
+      "What services support PSC?",
+      "How do I publish services with PSC?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/net-services/psc",
+      "gcloudCommand": "gcloud compute forwarding-rules list"
+    }
+  },
+  {
+    "id": "cloud-router",
+    "name": "Cloud Router",
+    "prefix": "cr-",
+    "category": "networking",
+    "icon": "/gcp-icons/cloud-router.svg",
+    "description": "Google Cloud Router enables dynamic route exchange using BGP between your VPC and on-premises networks.",
+    "cloudProvider": "gcp",
+    "serviceId": "compute.googleapis.com",
+    "resourcePattern": "projects/{project}/regions/{region}/routers/{router}",
+    "naming": {
+      "convention": "cr-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "region"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/network-connectivity/docs/router",
+      "pricing": "https://cloud.google.com/network-connectivity/docs/router/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_router",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_compute_router\" \"main\" {\n  name    = \"cr-${var.environment}\"\n  region  = var.region\n  network = google_compute_network.main.id\n\n  bgp {\n    asn = 64514\n  }\n}",
+      "deploymentManager": "resources:\n- name: cloud-router\n  type: compute.v1.router\n  properties:\n    region: us-central1\n    network: $(ref.vpc.selfLink)\n    bgp:\n      asn: 64514"
+    },
+    "suggestedQuestions": [
+      "What is Cloud Router?",
+      "How does BGP routing work?",
+      "How do I configure custom route advertisements?",
+      "How do I set up redundant routers?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/hybrid/routers",
+      "gcloudCommand": "gcloud compute routers list"
+    }
+  },
+  {
+    "id": "traffic-director",
+    "name": "Traffic Director",
+    "prefix": "td-",
+    "category": "networking",
+    "icon": "/gcp-icons/traffic-director.svg",
+    "description": "Traffic Director is a fully managed traffic control plane for service mesh, providing global load balancing for service-to-service communication.",
+    "cloudProvider": "gcp",
+    "serviceId": "trafficdirector.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/global/meshes/{mesh}",
+    "naming": {
+      "convention": "td-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/traffic-director/docs",
+      "pricing": "https://cloud.google.com/traffic-director/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/network_services_mesh",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_network_services_mesh\" \"main\" {\n  name = \"td-${var.environment}\"\n}",
+      "deploymentManager": "resources:\n- name: traffic-mesh\n  type: networkservices.v1.mesh\n  properties:\n    name: td-production"
+    },
+    "suggestedQuestions": [
+      "What is Traffic Director?",
+      "How does service mesh work?",
+      "How do I configure traffic routing?",
+      "What is the difference between Traffic Director and Envoy?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/net-services/traffic-director",
+      "gcloudCommand": "gcloud network-services meshes list"
+    }
+  },
+  {
+    "id": "compute-engine",
+    "name": "Compute Engine",
+    "prefix": "gce-",
+    "category": "compute-web",
+    "icon": "/gcp-icons/compute-engine.svg",
+    "description": "Google Compute Engine provides scalable, high-performance virtual machines running in Google's data centers and worldwide fiber network.",
+    "cloudProvider": "gcp",
+    "serviceId": "compute.googleapis.com",
+    "resourcePattern": "projects/{project}/zones/{zone}/instances/{instance}",
+    "naming": {
+      "convention": "gce-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/compute/docs",
+      "pricing": "https://cloud.google.com/compute/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_instance",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_compute_instance\" \"main\" {\n  name         = \"gce-${var.environment}\"\n  machine_type = \"e2-medium\"\n  zone         = var.zone\n\n  boot_disk {\n    initialize_params {\n      image = \"debian-cloud/debian-11\"\n    }\n  }\n\n  network_interface {\n    network = \"default\"\n  }\n}",
+      "deploymentManager": "resources:\n- name: gce-instance\n  type: compute.v1.instance\n  properties:\n    zone: us-central1-a\n    machineType: zones/us-central1-a/machineTypes/e2-medium\n    disks:\n    - deviceName: boot\n      type: PERSISTENT\n      boot: true\n      autoDelete: true\n      initializeParams:\n        sourceImage: projects/debian-cloud/global/images/family/debian-11\n    networkInterfaces:\n    - network: global/networks/default"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Compute Engine?",
+      "How do I get started with Compute Engine?",
+      "Can you show me how to deploy Compute Engine with Terraform?",
+      "What is the pricing model for Compute Engine?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/compute/instances",
+      "gcloudCommand": "gcloud compute instances list"
+    }
+  },
+  {
+    "id": "app-engine",
+    "name": "App Engine",
+    "prefix": "gae-",
+    "category": "compute-web",
+    "icon": "/gcp-icons/app-engine.svg",
+    "description": "Google App Engine is a fully managed serverless platform for developing and hosting web applications at scale.",
+    "cloudProvider": "gcp",
+    "serviceId": "appengine.googleapis.com",
+    "resourcePattern": "apps/{app}/services/{service}/versions/{version}",
+    "naming": {
+      "convention": "gae-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/appengine/docs",
+      "pricing": "https://cloud.google.com/appengine/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/app_engine_application",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_app_engine_application\" \"main\" {\n  project     = var.project_id\n  location_id = var.region\n}",
+      "deploymentManager": "resources:\n- name: app-engine\n  type: appengine.v1.app\n  properties:\n    id: my-project\n    locationId: us-central"
+    },
+    "suggestedQuestions": [
+      "What are the key features of App Engine?",
+      "How do I get started with App Engine?",
+      "Can you show me how to deploy App Engine with Terraform?",
+      "What is the pricing model for App Engine?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/appengine",
+      "gcloudCommand": "gcloud app services list"
+    }
+  },
+  {
+    "id": "cloud-functions",
+    "name": "Cloud Functions",
+    "prefix": "gcf-",
+    "category": "compute-web",
+    "icon": "/gcp-icons/cloud-functions.svg",
+    "description": "Google Cloud Functions is a lightweight serverless compute platform for creating single-purpose functions that respond to events.",
+    "cloudProvider": "gcp",
+    "serviceId": "cloudfunctions.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/{location}/functions/{function}",
+    "naming": {
+      "convention": "gcf-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/functions/docs",
+      "pricing": "https://cloud.google.com/functions/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/cloudfunctions2_function",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_cloudfunctions2_function\" \"main\" {\n  name     = \"gcf-${var.environment}\"\n  location = var.region\n\n  build_config {\n    runtime     = \"nodejs18\"\n    entry_point = \"helloHttp\"\n    source {\n      storage_source {\n        bucket = google_storage_bucket.main.name\n        object = google_storage_bucket_object.main.name\n      }\n    }\n  }\n\n  service_config {\n    max_instance_count = 1\n    available_memory   = \"256M\"\n    timeout_seconds    = 60\n  }\n}",
+      "deploymentManager": "resources:\n- name: cloud-function\n  type: cloudfunctions.v1.function\n  properties:\n    location: us-central1\n    runtime: nodejs18\n    entryPoint: helloHttp\n    sourceArchiveUrl: gs://bucket/source.zip"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Cloud Functions?",
+      "How do I get started with Cloud Functions?",
+      "Can you show me how to deploy Cloud Functions with Terraform?",
+      "What is the pricing model for Cloud Functions?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/functions",
+      "gcloudCommand": "gcloud functions list"
+    }
+  },
+  {
+    "id": "cloud-run",
+    "name": "Cloud Run",
+    "prefix": "run-",
+    "category": "compute-web",
+    "icon": "/gcp-icons/cloud-run.svg",
+    "description": "Google Cloud Run is a managed compute platform that lets you run containers directly on top of Google's scalable infrastructure.",
+    "cloudProvider": "gcp",
+    "serviceId": "run.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/{location}/services/{service}",
+    "naming": {
+      "convention": "run-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/run/docs",
+      "pricing": "https://cloud.google.com/run/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/cloud_run_v2_service",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_cloud_run_v2_service\" \"main\" {\n  name     = \"run-${var.environment}\"\n  location = var.region\n\n  template {\n    containers {\n      image = \"gcr.io/${var.project_id}/my-app:latest\"\n    }\n  }\n}",
+      "deploymentManager": "resources:\n- name: cloud-run-service\n  type: run.v1.service\n  properties:\n    apiVersion: serving.knative.dev/v1\n    kind: Service\n    metadata:\n      name: run-production\n    spec:\n      template:\n        spec:\n          containers:\n          - image: gcr.io/my-project/my-app:latest"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Cloud Run?",
+      "How do I get started with Cloud Run?",
+      "Can you show me how to deploy Cloud Run with Terraform?",
+      "What is the pricing model for Cloud Run?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/run",
+      "gcloudCommand": "gcloud run services list"
+    }
+  },
+  {
+    "id": "bare-metal-solution",
+    "name": "Bare Metal Solution",
+    "prefix": "bms-",
+    "category": "compute-web",
+    "icon": "/gcp-icons/bare-metal-solution.svg",
+    "description": "Bare Metal Solution provides dedicated hardware for specialized workloads with Google Cloud integration.",
+    "cloudProvider": "gcp",
+    "serviceId": "baremetalsolution.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/{location}/instances/{instance}",
+    "naming": {
+      "convention": "bms-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/bare-metal-solution/docs",
+      "pricing": "https://cloud.google.com/bare-metal-solution/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "# Bare Metal Solution is provisioned through\n# Google Cloud console or support\n# No direct Terraform resource available",
+      "deploymentManager": "# Bare Metal Solution requires manual provisioning\n# Contact Google Cloud sales"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Bare Metal Solution?",
+      "How do I get started with Bare Metal Solution?",
+      "Can you show me how to deploy Bare Metal Solution with Terraform?",
+      "What is the pricing model for Bare Metal Solution?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/baremetalsolution",
+      "gcloudCommand": "gcloud bms instances list"
+    }
+  },
+  {
+    "id": "cloud-gpus",
+    "name": "Cloud GPUs",
+    "prefix": "gpu-",
+    "category": "compute-web",
+    "icon": "/gcp-icons/cloud-gpus.svg",
+    "description": "Google Cloud GPUs provide high-performance GPU accelerators for machine learning training and inference workloads.",
+    "cloudProvider": "gcp",
+    "serviceId": "compute.googleapis.com",
+    "resourcePattern": "projects/{project}/zones/{zone}/acceleratorTypes/{type}",
+    "naming": {
+      "convention": "gpu-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/cloud-gpus/docs",
+      "pricing": "https://cloud.google.com/cloud-gpus/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_instance",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_compute_instance\" \"gpu\" {\n  name         = \"gpu-${var.environment}\"\n  machine_type = \"n1-standard-4\"\n  zone         = var.zone\n\n  guest_accelerator {\n    type  = \"nvidia-tesla-t4\"\n    count = 1\n  }\n\n  scheduling {\n    on_host_maintenance = \"TERMINATE\"\n  }\n\n  boot_disk {\n    initialize_params {\n      image = \"deeplearning-platform-release/tf-latest-gpu\"\n    }\n  }\n\n  network_interface {\n    network = \"default\"\n  }\n}",
+      "deploymentManager": "resources:\n- name: gpu-instance\n  type: compute.v1.instance\n  properties:\n    zone: us-central1-a\n    machineType: zones/us-central1-a/machineTypes/n1-standard-4\n    guestAccelerators:\n    - acceleratorType: nvidia-tesla-t4\n      acceleratorCount: 1\n    scheduling:\n      onHostMaintenance: TERMINATE"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Cloud GPUs?",
+      "How do I get started with Cloud GPUs?",
+      "Can you show me how to deploy Cloud GPUs with Terraform?",
+      "What is the pricing model for Cloud GPUs?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/compute/instances",
+      "gcloudCommand": "gcloud compute accelerator-types list"
+    }
+  },
+  {
+    "id": "spot-vms",
+    "name": "Spot VMs",
+    "prefix": "spot-",
+    "category": "compute-web",
+    "icon": "/gcp-icons/spot-vms.svg",
+    "description": "Google Cloud Spot VMs are highly affordable compute instances suitable for fault-tolerant batch jobs and workloads.",
+    "cloudProvider": "gcp",
+    "serviceId": "compute.googleapis.com",
+    "resourcePattern": "projects/{project}/zones/{zone}/instances/{instance}",
+    "naming": {
+      "convention": "spot-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/spot-vms/docs",
+      "pricing": "https://cloud.google.com/spot-vms/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_instance",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_compute_instance\" \"spot\" {\n  name         = \"spot-${var.environment}\"\n  machine_type = \"e2-medium\"\n  zone         = var.zone\n\n  scheduling {\n    preemptible                 = true\n    automatic_restart           = false\n    provisioning_model          = \"SPOT\"\n    instance_termination_action = \"STOP\"\n  }\n\n  boot_disk {\n    initialize_params {\n      image = \"debian-cloud/debian-11\"\n    }\n  }\n\n  network_interface {\n    network = \"default\"\n  }\n}",
+      "deploymentManager": "resources:\n- name: spot-instance\n  type: compute.v1.instance\n  properties:\n    zone: us-central1-a\n    machineType: zones/us-central1-a/machineTypes/e2-medium\n    scheduling:\n      preemptible: true\n      automaticRestart: false"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Spot VMs?",
+      "How do I get started with Spot VMs?",
+      "Can you show me how to deploy Spot VMs with Terraform?",
+      "What is the pricing model for Spot VMs?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/compute/instances",
+      "gcloudCommand": "gcloud compute instances list"
+    }
+  },
+  {
+    "id": "gke",
+    "name": "Google Kubernetes Engine",
+    "prefix": "gke-",
+    "category": "containers",
+    "icon": "/gcp-icons/gke.svg",
+    "description": "Google Kubernetes Engine provides a managed environment for deploying, managing, and scaling containerized applications using Kubernetes.",
+    "cloudProvider": "gcp",
+    "serviceId": "container.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/{location}/clusters/{cluster}",
+    "naming": {
+      "convention": "gke-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/kubernetes-engine/docs",
+      "pricing": "https://cloud.google.com/kubernetes-engine/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/container_cluster",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_container_cluster\" \"main\" {\n  name     = \"gke-${var.environment}\"\n  location = var.region\n\n  initial_node_count = 3\n\n  node_config {\n    machine_type = \"e2-medium\"\n  }\n}",
+      "deploymentManager": "resources:\n- name: gke-cluster\n  type: container.v1.cluster\n  properties:\n    zone: us-central1-a\n    cluster:\n      name: gke-production\n      initialNodeCount: 3\n      nodeConfig:\n        machineType: e2-medium"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Google Kubernetes Engine?",
+      "How do I get started with Google Kubernetes Engine?",
+      "Can you show me how to deploy Google Kubernetes Engine with Terraform?",
+      "What is the pricing model for Google Kubernetes Engine?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/kubernetes",
+      "gcloudCommand": "gcloud container clusters list"
+    }
+  },
+  {
+    "id": "cloud-build",
+    "name": "Cloud Build",
+    "prefix": "cb-",
+    "category": "containers",
+    "icon": "/gcp-icons/cloud-build.svg",
+    "description": "Google Cloud Build is a service that executes your builds on Google Cloud infrastructure for CI/CD pipelines.",
+    "cloudProvider": "gcp",
+    "serviceId": "cloudbuild.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/{location}/builds/{build}",
+    "naming": {
+      "convention": "cb-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/build/docs",
+      "pricing": "https://cloud.google.com/build/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/cloudbuild_trigger",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_cloudbuild_trigger\" \"main\" {\n  name     = \"cb-${var.environment}\"\n  location = var.region\n\n  github {\n    owner = var.github_owner\n    name  = var.github_repo\n    push {\n      branch = \"^main$\"\n    }\n  }\n\n  filename = \"cloudbuild.yaml\"\n}",
+      "deploymentManager": "resources:\n- name: build-trigger\n  type: cloudbuild.v1.trigger\n  properties:\n    triggerTemplate:\n      projectId: my-project\n      repoName: my-repo\n      branchName: main\n    filename: cloudbuild.yaml"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Cloud Build?",
+      "How do I get started with Cloud Build?",
+      "Can you show me how to deploy Cloud Build with Terraform?",
+      "What is the pricing model for Cloud Build?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/cloud-build",
+      "gcloudCommand": "gcloud builds list"
+    }
+  },
+  {
+    "id": "artifact-registry",
+    "name": "Artifact Registry",
+    "prefix": "ar-",
+    "category": "containers",
+    "icon": "/gcp-icons/artifact-registry.svg",
+    "description": "Google Artifact Registry is a fully managed service for storing, managing, and securing container images and language packages.",
+    "cloudProvider": "gcp",
+    "serviceId": "artifactregistry.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/{location}/repositories/{repository}",
+    "naming": {
+      "convention": "ar-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/artifact-registry/docs",
+      "pricing": "https://cloud.google.com/artifact-registry/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/artifact_registry_repository",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_artifact_registry_repository\" \"main\" {\n  location      = var.region\n  repository_id = \"ar-${var.environment}\"\n  format        = \"DOCKER\"\n}",
+      "deploymentManager": "resources:\n- name: artifact-repo\n  type: artifactregistry.v1.repository\n  properties:\n    location: us-central1\n    repositoryId: ar-production\n    format: DOCKER"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Artifact Registry?",
+      "How do I get started with Artifact Registry?",
+      "Can you show me how to deploy Artifact Registry with Terraform?",
+      "What is the pricing model for Artifact Registry?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/artifacts",
+      "gcloudCommand": "gcloud artifacts repositories list"
+    }
+  },
+  {
+    "id": "container-registry",
+    "name": "Container Registry",
+    "prefix": "gcr-",
+    "category": "containers",
+    "icon": "/gcp-icons/container-registry.svg",
+    "description": "Google Container Registry provides a private Docker image storage on Google Cloud (legacy, replaced by Artifact Registry).",
+    "cloudProvider": "gcp",
+    "serviceId": "containerregistry.googleapis.com",
+    "naming": {
+      "convention": "gcr-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/container-registry/docs",
+      "pricing": "https://cloud.google.com/container-registry/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/container_registry",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_container_registry\" \"main\" {\n  project  = var.project_id\n  location = \"US\"\n}",
+      "deploymentManager": "# Container Registry is automatically provisioned\n# when you push your first image to gcr.io"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Container Registry?",
+      "How do I get started with Container Registry?",
+      "Can you show me how to deploy Container Registry with Terraform?",
+      "What is the pricing model for Container Registry?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/gcr",
+      "gcloudCommand": "gcloud container images list"
+    }
+  },
+  {
+    "id": "anthos",
+    "name": "Anthos",
+    "prefix": "ant-",
+    "category": "containers",
+    "icon": "/gcp-icons/anthos.svg",
+    "description": "Google Anthos is a managed application platform that extends Google Cloud services to your existing infrastructure.",
+    "cloudProvider": "gcp",
+    "serviceId": "anthos.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/{location}/memberships/{membership}",
+    "naming": {
+      "convention": "ant-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/anthos/docs",
+      "pricing": "https://cloud.google.com/anthos/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/gke_hub_membership",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_gke_hub_membership\" \"main\" {\n  membership_id = \"ant-${var.environment}\"\n\n  endpoint {\n    gke_cluster {\n      resource_link = google_container_cluster.main.id\n    }\n  }\n}",
+      "deploymentManager": "resources:\n- name: anthos-membership\n  type: gkehub.v1.membership\n  properties:\n    membershipId: ant-production"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Anthos?",
+      "How do I get started with Anthos?",
+      "Can you show me how to deploy Anthos with Terraform?",
+      "What is the pricing model for Anthos?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/anthos",
+      "gcloudCommand": "gcloud container fleet memberships list"
+    }
+  },
+  {
+    "id": "cloud-sql",
+    "name": "Cloud SQL",
+    "prefix": "sql-",
+    "category": "databases",
+    "icon": "/gcp-icons/cloud-sql.svg",
+    "description": "Google Cloud SQL is a fully managed relational database service for MySQL, PostgreSQL, and SQL Server.",
+    "cloudProvider": "gcp",
+    "serviceId": "sqladmin.googleapis.com",
+    "resourcePattern": "projects/{project}/instances/{instance}",
+    "naming": {
+      "convention": "sql-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/sql/docs",
+      "pricing": "https://cloud.google.com/sql/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/sql_database_instance",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_sql_database_instance\" \"main\" {\n  name             = \"sql-${var.environment}\"\n  database_version = \"POSTGRES_15\"\n  region           = var.region\n\n  settings {\n    tier = \"db-f1-micro\"\n  }\n\n  deletion_protection = false\n}",
+      "deploymentManager": "resources:\n- name: sql-instance\n  type: sqladmin.v1beta4.instance\n  properties:\n    databaseVersion: POSTGRES_15\n    region: us-central1\n    settings:\n      tier: db-f1-micro"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Cloud SQL?",
+      "How do I get started with Cloud SQL?",
+      "Can you show me how to deploy Cloud SQL with Terraform?",
+      "What is the pricing model for Cloud SQL?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/sql",
+      "gcloudCommand": "gcloud sql instances list"
+    }
+  },
+  {
+    "id": "cloud-spanner",
+    "name": "Cloud Spanner",
+    "prefix": "spn-",
+    "category": "databases",
+    "icon": "/gcp-icons/cloud-spanner.svg",
+    "description": "Google Cloud Spanner is a fully managed, mission-critical relational database with unlimited scale and strong consistency.",
+    "cloudProvider": "gcp",
+    "serviceId": "spanner.googleapis.com",
+    "resourcePattern": "projects/{project}/instances/{instance}",
+    "naming": {
+      "convention": "spn-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/spanner/docs",
+      "pricing": "https://cloud.google.com/spanner/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/spanner_instance",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_spanner_instance\" \"main\" {\n  name         = \"spn-${var.environment}\"\n  config       = \"regional-us-central1\"\n  display_name = \"spn-${var.environment}\"\n  num_nodes    = 1\n}",
+      "deploymentManager": "resources:\n- name: spanner-instance\n  type: spanner.v1.instance\n  properties:\n    instanceId: spn-production\n    config: projects/my-project/instanceConfigs/regional-us-central1\n    nodeCount: 1"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Cloud Spanner?",
+      "How do I get started with Cloud Spanner?",
+      "Can you show me how to deploy Cloud Spanner with Terraform?",
+      "What is the pricing model for Cloud Spanner?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/spanner",
+      "gcloudCommand": "gcloud spanner instances list"
+    }
+  },
+  {
+    "id": "firestore",
+    "name": "Firestore",
+    "prefix": "fs-",
+    "category": "databases",
+    "icon": "/gcp-icons/firestore.svg",
+    "description": "Google Cloud Firestore is a flexible, scalable NoSQL cloud database for mobile, web, and server development.",
+    "cloudProvider": "gcp",
+    "serviceId": "firestore.googleapis.com",
+    "resourcePattern": "projects/{project}/databases/{database}",
+    "naming": {
+      "convention": "fs-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/firestore/docs",
+      "pricing": "https://cloud.google.com/firestore/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/firestore_database",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_firestore_database\" \"main\" {\n  project     = var.project_id\n  name        = \"(default)\"\n  location_id = var.region\n  type        = \"FIRESTORE_NATIVE\"\n}",
+      "deploymentManager": "resources:\n- name: firestore-db\n  type: firestore.v1.database\n  properties:\n    databaseId: (default)\n    locationId: us-central\n    type: FIRESTORE_NATIVE"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Firestore?",
+      "How do I get started with Firestore?",
+      "Can you show me how to deploy Firestore with Terraform?",
+      "What is the pricing model for Firestore?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/firestore",
+      "gcloudCommand": "gcloud firestore databases list"
+    }
+  },
+  {
+    "id": "bigtable",
+    "name": "Bigtable",
+    "prefix": "bt-",
+    "category": "databases",
+    "icon": "/gcp-icons/bigtable.svg",
+    "description": "Google Cloud Bigtable is a fully managed, scalable NoSQL database for large analytical and operational workloads.",
+    "cloudProvider": "gcp",
+    "serviceId": "bigtableadmin.googleapis.com",
+    "resourcePattern": "projects/{project}/instances/{instance}",
+    "naming": {
+      "convention": "bt-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/bigtable/docs",
+      "pricing": "https://cloud.google.com/bigtable/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigtable_instance",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_bigtable_instance\" \"main\" {\n  name = \"bt-${var.environment}\"\n\n  cluster {\n    cluster_id   = \"bt-${var.environment}-c1\"\n    num_nodes    = 1\n    storage_type = \"SSD\"\n  }\n}",
+      "deploymentManager": "resources:\n- name: bigtable-instance\n  type: bigtableadmin.v2.instance\n  properties:\n    instanceId: bt-production\n    clusters:\n      bt-production-c1:\n        defaultStorageType: SSD\n        serveNodes: 1"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Bigtable?",
+      "How do I get started with Bigtable?",
+      "Can you show me how to deploy Bigtable with Terraform?",
+      "What is the pricing model for Bigtable?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/bigtable",
+      "gcloudCommand": "gcloud bigtable instances list"
+    }
+  },
+  {
+    "id": "memorystore",
+    "name": "Memorystore",
+    "prefix": "ms-",
+    "category": "databases",
+    "icon": "/gcp-icons/memorystore.svg",
+    "description": "Google Cloud Memorystore provides a fully managed in-memory data store service for Redis and Memcached.",
+    "cloudProvider": "gcp",
+    "serviceId": "redis.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/{location}/instances/{instance}",
+    "naming": {
+      "convention": "ms-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/memorystore/docs",
+      "pricing": "https://cloud.google.com/memorystore/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/redis_instance",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_redis_instance\" \"main\" {\n  name           = \"ms-${var.environment}\"\n  memory_size_gb = 1\n  region         = var.region\n}",
+      "deploymentManager": "resources:\n- name: redis-instance\n  type: redis.v1.instance\n  properties:\n    instanceId: ms-production\n    region: us-central1\n    memorySizeGb: 1"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Memorystore?",
+      "How do I get started with Memorystore?",
+      "Can you show me how to deploy Memorystore with Terraform?",
+      "What is the pricing model for Memorystore?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/memorystore",
+      "gcloudCommand": "gcloud redis instances list --region=REGION"
+    }
+  },
+  {
+    "id": "alloydb",
+    "name": "AlloyDB",
+    "prefix": "adb-",
+    "category": "databases",
+    "icon": "/gcp-icons/alloydb.svg",
+    "description": "Google AlloyDB is a fully managed PostgreSQL-compatible database for demanding enterprise workloads.",
+    "cloudProvider": "gcp",
+    "serviceId": "alloydb.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/{location}/clusters/{cluster}",
+    "naming": {
+      "convention": "adb-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/alloydb/docs",
+      "pricing": "https://cloud.google.com/alloydb/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/alloydb_cluster",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_alloydb_cluster\" \"main\" {\n  cluster_id = \"adb-${var.environment}\"\n  location   = var.region\n\n  network_config {\n    network = google_compute_network.main.id\n  }\n}",
+      "deploymentManager": "resources:\n- name: alloydb-cluster\n  type: alloydb.v1.cluster\n  properties:\n    clusterId: adb-production\n    location: us-central1"
+    },
+    "suggestedQuestions": [
+      "What are the key features of AlloyDB?",
+      "How do I get started with AlloyDB?",
+      "Can you show me how to deploy AlloyDB with Terraform?",
+      "What is the pricing model for AlloyDB?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/alloydb",
+      "gcloudCommand": "gcloud alloydb clusters list --region=REGION"
+    }
+  },
+  {
+    "id": "cloud-storage",
+    "name": "Cloud Storage",
+    "prefix": "gcs-",
+    "category": "storage",
+    "icon": "/gcp-icons/cloud-storage.svg",
+    "description": "Google Cloud Storage provides unified object storage for developers and enterprises with global edge caching.",
+    "cloudProvider": "gcp",
+    "serviceId": "storage.googleapis.com",
+    "resourcePattern": "projects/_/buckets/{bucket}",
+    "naming": {
+      "convention": "gcs-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/storage/docs",
+      "pricing": "https://cloud.google.com/storage/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/storage_bucket",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_storage_bucket\" \"main\" {\n  name          = \"gcs-${var.project}-${var.environment}\"\n  location      = var.region\n  force_destroy = false\n\n  uniform_bucket_level_access = true\n}",
+      "deploymentManager": "resources:\n- name: storage-bucket\n  type: storage.v1.bucket\n  properties:\n    name: gcs-my-project-production\n    location: US\n    iamConfiguration:\n      uniformBucketLevelAccess:\n        enabled: true"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Cloud Storage?",
+      "How do I get started with Cloud Storage?",
+      "Can you show me how to deploy Cloud Storage with Terraform?",
+      "What is the pricing model for Cloud Storage?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/storage",
+      "gcloudCommand": "gcloud storage ls"
+    }
+  },
+  {
+    "id": "persistent-disk",
+    "name": "Persistent Disk",
+    "prefix": "pd-",
+    "category": "storage",
+    "icon": "/gcp-icons/persistent-disk.svg",
+    "description": "Google Persistent Disk provides reliable, high-performance block storage for VM instances.",
+    "cloudProvider": "gcp",
+    "serviceId": "compute.googleapis.com",
+    "resourcePattern": "projects/{project}/zones/{zone}/disks/{disk}",
+    "naming": {
+      "convention": "pd-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/persistent-disk/docs",
+      "pricing": "https://cloud.google.com/persistent-disk/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_disk",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_compute_disk\" \"main\" {\n  name = \"pd-${var.environment}\"\n  type = \"pd-ssd\"\n  zone = var.zone\n  size = 100\n}",
+      "deploymentManager": "resources:\n- name: persistent-disk\n  type: compute.v1.disk\n  properties:\n    zone: us-central1-a\n    type: pd-ssd\n    sizeGb: 100"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Persistent Disk?",
+      "How do I get started with Persistent Disk?",
+      "Can you show me how to deploy Persistent Disk with Terraform?",
+      "What is the pricing model for Persistent Disk?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/compute/disks",
+      "gcloudCommand": "gcloud compute disks list"
+    }
+  },
+  {
+    "id": "filestore",
+    "name": "Filestore",
+    "prefix": "fst-",
+    "category": "storage",
+    "icon": "/gcp-icons/filestore.svg",
+    "description": "Google Cloud Filestore provides fully managed NFS file servers on Google Cloud for applications requiring a filesystem interface.",
+    "cloudProvider": "gcp",
+    "serviceId": "file.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/{location}/instances/{instance}",
+    "naming": {
+      "convention": "fst-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/filestore/docs",
+      "pricing": "https://cloud.google.com/filestore/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/filestore_instance",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_filestore_instance\" \"main\" {\n  name     = \"fst-${var.environment}\"\n  location = var.zone\n  tier     = \"BASIC_HDD\"\n\n  file_shares {\n    capacity_gb = 1024\n    name        = \"share\"\n  }\n\n  networks {\n    network = \"default\"\n    modes   = [\"MODE_IPV4\"]\n  }\n}",
+      "deploymentManager": "resources:\n- name: filestore-instance\n  type: file.v1beta1.instance\n  properties:\n    location: us-central1-a\n    tier: BASIC_HDD\n    fileShares:\n    - name: share\n      capacityGb: 1024\n    networks:\n    - network: default\n      modes: [MODE_IPV4]"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Filestore?",
+      "How do I get started with Filestore?",
+      "Can you show me how to deploy Filestore with Terraform?",
+      "What is the pricing model for Filestore?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/filestore",
+      "gcloudCommand": "gcloud filestore instances list"
+    }
+  },
+  {
+    "id": "netapp-volumes",
+    "name": "NetApp Volumes",
+    "prefix": "nav-",
+    "category": "storage",
+    "icon": "/gcp-icons/netapp-volumes.svg",
+    "description": "Google Cloud NetApp Volumes provides fully managed file storage powered by NetApp for enterprise workloads.",
+    "cloudProvider": "gcp",
+    "serviceId": "netapp.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/{location}/volumes/{volume}",
+    "naming": {
+      "convention": "nav-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/netapp-volumes/docs",
+      "pricing": "https://cloud.google.com/netapp-volumes/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/netapp_volume",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_netapp_volume\" \"main\" {\n  name         = \"nav-${var.environment}\"\n  location     = var.region\n  capacity_gib = 1024\n  share_name   = \"share\"\n  storage_pool = google_netapp_storage_pool.main.name\n  protocols    = [\"NFSV3\"]\n}",
+      "deploymentManager": "resources:\n- name: netapp-volume\n  type: netapp.v1.volume\n  properties:\n    location: us-central1\n    capacityGib: 1024\n    shareName: share"
+    },
+    "suggestedQuestions": [
+      "What are the key features of NetApp Volumes?",
+      "How do I get started with NetApp Volumes?",
+      "Can you show me how to deploy NetApp Volumes with Terraform?",
+      "What is the pricing model for NetApp Volumes?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/netapp",
+      "gcloudCommand": "gcloud netapp volumes list --location=LOCATION"
+    }
+  },
+  {
+    "id": "vertex-ai",
+    "name": "Vertex AI",
+    "prefix": "vai-",
+    "category": "ai-ml",
+    "icon": "/gcp-icons/vertex-ai.svg",
+    "description": "Google Vertex AI is a unified ML platform for building, deploying, and scaling ML models with pre-trained and custom tooling.",
+    "cloudProvider": "gcp",
+    "serviceId": "aiplatform.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/{location}/endpoints/{endpoint}",
+    "naming": {
+      "convention": "vai-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/vertex-ai/docs",
+      "pricing": "https://cloud.google.com/vertex-ai/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/vertex_ai_endpoint",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_vertex_ai_endpoint\" \"main\" {\n  name         = \"vai-${var.environment}\"\n  display_name = \"vai-${var.environment}\"\n  location     = var.region\n}",
+      "deploymentManager": "resources:\n- name: vertex-endpoint\n  type: aiplatform.v1.endpoint\n  properties:\n    displayName: vai-production\n    region: us-central1"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Vertex AI?",
+      "How do I get started with Vertex AI?",
+      "Can you show me how to deploy Vertex AI with Terraform?",
+      "What is the pricing model for Vertex AI?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/vertex-ai",
+      "gcloudCommand": "gcloud ai endpoints list --region=REGION"
+    }
+  },
+  {
+    "id": "automl",
+    "name": "AutoML",
+    "prefix": "aml-",
+    "category": "ai-ml",
+    "icon": "/gcp-icons/automl.svg",
+    "description": "Google AutoML enables developers to train high-quality custom machine learning models with minimal ML expertise.",
+    "cloudProvider": "gcp",
+    "serviceId": "automl.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/{location}/models/{model}",
+    "naming": {
+      "convention": "aml-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/automl/docs",
+      "pricing": "https://cloud.google.com/automl/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/vertex_ai_dataset",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_vertex_ai_dataset\" \"main\" {\n  display_name          = \"aml-${var.environment}\"\n  metadata_schema_uri   = \"gs://google-cloud-aiplatform/schema/dataset/metadata/image_1.0.0.yaml\"\n  region                = var.region\n}",
+      "deploymentManager": "resources:\n- name: automl-dataset\n  type: automl.v1.dataset\n  properties:\n    displayName: aml-production"
+    },
+    "suggestedQuestions": [
+      "What are the key features of AutoML?",
+      "How do I get started with AutoML?",
+      "Can you show me how to deploy AutoML with Terraform?",
+      "What is the pricing model for AutoML?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/vertex-ai/datasets",
+      "gcloudCommand": "gcloud ai models list --region=REGION"
+    }
+  },
+  {
+    "id": "cloud-vision-ai",
+    "name": "Cloud Vision AI",
+    "prefix": "vis-",
+    "category": "ai-ml",
+    "icon": "/gcp-icons/cloud-vision-ai.svg",
+    "description": "Google Cloud Vision AI enables developers to integrate vision detection features including image labeling, face detection, and OCR.",
+    "cloudProvider": "gcp",
+    "serviceId": "vision.googleapis.com",
+    "naming": {
+      "convention": "vis-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/cloud-vision-ai/docs",
+      "pricing": "https://cloud.google.com/cloud-vision-ai/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "# Cloud Vision AI is an API service\n# Use it via REST API or client libraries\n# gcloud ml vision detect-text IMAGE_PATH",
+      "deploymentManager": "# Cloud Vision AI is accessed via API\n# No Deployment Manager resource needed"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Cloud Vision AI?",
+      "How do I get started with Cloud Vision AI?",
+      "Can you show me how to deploy Cloud Vision AI with Terraform?",
+      "What is the pricing model for Cloud Vision AI?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/vision",
+      "gcloudCommand": "gcloud ml vision detect-labels IMAGE_PATH"
+    }
+  },
+  {
+    "id": "cloud-natural-language",
+    "name": "Cloud Natural Language",
+    "prefix": "nlp-",
+    "category": "ai-ml",
+    "icon": "/gcp-icons/cloud-natural-language.svg",
+    "description": "Google Cloud Natural Language API reveals the structure and meaning of text using powerful pre-trained ML models.",
+    "cloudProvider": "gcp",
+    "serviceId": "language.googleapis.com",
+    "naming": {
+      "convention": "nlp-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/cloud-natural-language/docs",
+      "pricing": "https://cloud.google.com/cloud-natural-language/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "# Cloud Natural Language is an API service\n# Use it via REST API or client libraries",
+      "deploymentManager": "# Cloud Natural Language is accessed via API\n# No Deployment Manager resource needed"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Cloud Natural Language?",
+      "How do I get started with Cloud Natural Language?",
+      "Can you show me how to deploy Cloud Natural Language with Terraform?",
+      "What is the pricing model for Cloud Natural Language?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/natural-language",
+      "gcloudCommand": "gcloud ml language analyze-entities --content=\"TEXT\""
+    }
+  },
+  {
+    "id": "dialogflow",
+    "name": "Dialogflow",
+    "prefix": "df-",
+    "category": "ai-ml",
+    "icon": "/gcp-icons/dialogflow.svg",
+    "description": "Google Dialogflow provides a natural language understanding platform for building conversational interfaces.",
+    "cloudProvider": "gcp",
+    "serviceId": "dialogflow.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/{location}/agents/{agent}",
+    "naming": {
+      "convention": "df-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/dialogflow/docs",
+      "pricing": "https://cloud.google.com/dialogflow/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/dialogflow_cx_agent",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_dialogflow_cx_agent\" \"main\" {\n  display_name          = \"df-${var.environment}\"\n  location              = var.region\n  default_language_code = \"en\"\n  time_zone             = \"America/New_York\"\n}",
+      "deploymentManager": "resources:\n- name: dialogflow-agent\n  type: dialogflow.v2.agent\n  properties:\n    displayName: df-production\n    defaultLanguageCode: en\n    timeZone: America/New_York"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Dialogflow?",
+      "How do I get started with Dialogflow?",
+      "Can you show me how to deploy Dialogflow with Terraform?",
+      "What is the pricing model for Dialogflow?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/dialogflow",
+      "gcloudCommand": "gcloud dialogflow agents list"
+    }
+  },
+  {
+    "id": "cloud-tpu",
+    "name": "Cloud TPU",
+    "prefix": "tpu-",
+    "category": "ai-ml",
+    "icon": "/gcp-icons/cloud-tpu.svg",
+    "description": "Google Cloud TPU provides custom-designed ML accelerators optimized for training and inference of large ML models.",
+    "cloudProvider": "gcp",
+    "serviceId": "tpu.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/{location}/nodes/{node}",
+    "naming": {
+      "convention": "tpu-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/cloud-tpu/docs",
+      "pricing": "https://cloud.google.com/cloud-tpu/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/tpu_node",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_tpu_node\" \"main\" {\n  name               = \"tpu-${var.environment}\"\n  zone               = var.zone\n  accelerator_type   = \"v3-8\"\n  tensorflow_version = \"2.12.0\"\n  cidr_block         = \"10.0.0.0/29\"\n}",
+      "deploymentManager": "resources:\n- name: tpu-node\n  type: tpu.v1.node\n  properties:\n    zone: us-central1-b\n    acceleratorType: v3-8\n    tensorflowVersion: \"2.12.0\"\n    cidrBlock: 10.0.0.0/29"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Cloud TPU?",
+      "How do I get started with Cloud TPU?",
+      "Can you show me how to deploy Cloud TPU with Terraform?",
+      "What is the pricing model for Cloud TPU?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/compute/tpus",
+      "gcloudCommand": "gcloud compute tpus list --zone=ZONE"
+    }
+  },
+  {
+    "id": "document-ai",
+    "name": "Document AI",
+    "prefix": "dai-",
+    "category": "ai-ml",
+    "icon": "/gcp-icons/document-ai.svg",
+    "description": "Google Document AI uses machine learning to automatically classify, extract, and enrich data from documents.",
+    "cloudProvider": "gcp",
+    "serviceId": "documentai.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/{location}/processors/{processor}",
+    "naming": {
+      "convention": "dai-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/document-ai/docs",
+      "pricing": "https://cloud.google.com/document-ai/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/document_ai_processor",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_document_ai_processor\" \"main\" {\n  location     = var.region\n  display_name = \"dai-${var.environment}\"\n  type         = \"FORM_PARSER_PROCESSOR\"\n}",
+      "deploymentManager": "resources:\n- name: document-processor\n  type: documentai.v1.processor\n  properties:\n    location: us\n    displayName: dai-production\n    type: FORM_PARSER_PROCESSOR"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Document AI?",
+      "How do I get started with Document AI?",
+      "Can you show me how to deploy Document AI with Terraform?",
+      "What is the pricing model for Document AI?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/ai/document-ai",
+      "gcloudCommand": "gcloud ai document-processors list --location=LOCATION"
+    }
+  },
+  {
+    "id": "speech-to-text",
+    "name": "Speech-to-Text",
+    "prefix": "stt-",
+    "category": "ai-ml",
+    "icon": "/gcp-icons/speech-to-text.svg",
+    "description": "Google Cloud Speech-to-Text converts audio to text using powerful neural network models.",
+    "cloudProvider": "gcp",
+    "serviceId": "speech.googleapis.com",
+    "naming": {
+      "convention": "stt-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/speech-to-text/docs",
+      "pricing": "https://cloud.google.com/speech-to-text/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "# Speech-to-Text is an API service\n# Use it via REST API or client libraries",
+      "deploymentManager": "# Speech-to-Text is accessed via API\n# No Deployment Manager resource needed"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Speech-to-Text?",
+      "How do I get started with Speech-to-Text?",
+      "Can you show me how to deploy Speech-to-Text with Terraform?",
+      "What is the pricing model for Speech-to-Text?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/speech",
+      "gcloudCommand": "gcloud ml speech recognize AUDIO_FILE --language-code=en-US"
+    }
+  },
+  {
+    "id": "translation-ai",
+    "name": "Translation AI",
+    "prefix": "trn-",
+    "category": "ai-ml",
+    "icon": "/gcp-icons/translation-ai.svg",
+    "description": "Google Cloud Translation AI provides dynamic translation between languages using pre-trained or custom models.",
+    "cloudProvider": "gcp",
+    "serviceId": "translate.googleapis.com",
+    "naming": {
+      "convention": "trn-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/translation-ai/docs",
+      "pricing": "https://cloud.google.com/translation-ai/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "# Translation AI is an API service\n# Use it via REST API or client libraries",
+      "deploymentManager": "# Translation AI is accessed via API\n# No Deployment Manager resource needed"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Translation AI?",
+      "How do I get started with Translation AI?",
+      "Can you show me how to deploy Translation AI with Terraform?",
+      "What is the pricing model for Translation AI?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/translation",
+      "gcloudCommand": "gcloud ml translate translate-text --content=\"Hello\" --target-language=es"
+    }
+  },
+  {
+    "id": "text-to-speech",
+    "name": "Text-to-Speech",
+    "prefix": "tts-",
+    "category": "ai-ml",
+    "icon": "/gcp-icons/text-to-speech.svg",
+    "description": "Google Cloud Text-to-Speech converts text into natural-sounding speech using WaveNet and standard voices.",
+    "cloudProvider": "gcp",
+    "serviceId": "texttospeech.googleapis.com",
+    "naming": {
+      "convention": "tts-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/text-to-speech/docs",
+      "pricing": "https://cloud.google.com/text-to-speech/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "# Text-to-Speech is an API service\n# Use it via REST API or client libraries",
+      "deploymentManager": "# Text-to-Speech is accessed via API\n# No Deployment Manager resource needed"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Text-to-Speech?",
+      "How do I get started with Text-to-Speech?",
+      "Can you show me how to deploy Text-to-Speech with Terraform?",
+      "What is the pricing model for Text-to-Speech?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/text-to-speech",
+      "gcloudCommand": "gcloud ml text-to-speech synthesize \"Hello\" --voice=en-US-Standard-A"
+    }
+  },
+  {
+    "id": "video-ai",
+    "name": "Video AI",
+    "prefix": "vid-",
+    "category": "ai-ml",
+    "icon": "/gcp-icons/video-ai.svg",
+    "description": "Google Cloud Video AI enables powerful content discovery and engaging video experiences using ML models.",
+    "cloudProvider": "gcp",
+    "serviceId": "videointelligence.googleapis.com",
+    "naming": {
+      "convention": "vid-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/video-ai/docs",
+      "pricing": "https://cloud.google.com/video-ai/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "# Video AI is an API service\n# Use it via REST API or client libraries",
+      "deploymentManager": "# Video AI is accessed via API\n# No Deployment Manager resource needed"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Video AI?",
+      "How do I get started with Video AI?",
+      "Can you show me how to deploy Video AI with Terraform?",
+      "What is the pricing model for Video AI?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/video-intelligence",
+      "gcloudCommand": "gcloud ml video detect-labels VIDEO_URI"
+    }
+  },
+  {
+    "id": "recommendations-ai",
+    "name": "Recommendations AI",
+    "prefix": "rec-",
+    "category": "ai-ml",
+    "icon": "/gcp-icons/recommendations-ai.svg",
+    "description": "Google Recommendations AI delivers personalized product recommendations at scale.",
+    "cloudProvider": "gcp",
+    "serviceId": "recommendationengine.googleapis.com",
+    "naming": {
+      "convention": "rec-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/recommendations-ai/docs",
+      "pricing": "https://cloud.google.com/recommendations-ai/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "# Recommendations AI is accessed via\n# Vertex AI Recommendations endpoint",
+      "deploymentManager": "# Recommendations AI is accessed via API\n# No Deployment Manager resource needed"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Recommendations AI?",
+      "How do I get started with Recommendations AI?",
+      "Can you show me how to deploy Recommendations AI with Terraform?",
+      "What is the pricing model for Recommendations AI?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/ai/recommendations",
+      "gcloudCommand": "gcloud ai models list --region=REGION"
+    }
+  },
+  {
+    "id": "bigquery",
+    "name": "BigQuery",
+    "prefix": "bq-",
+    "category": "analytics-iot",
+    "icon": "/gcp-icons/bigquery.svg",
+    "description": "Google BigQuery is a fully managed, serverless data warehouse that enables scalable analysis over petabytes of data.",
+    "cloudProvider": "gcp",
+    "serviceId": "bigquery.googleapis.com",
+    "resourcePattern": "projects/{project}/datasets/{dataset}",
+    "naming": {
+      "convention": "bq-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/bigquery/docs",
+      "pricing": "https://cloud.google.com/bigquery/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_dataset",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_bigquery_dataset\" \"main\" {\n  dataset_id = \"bq_${var.environment}\"\n  location   = var.region\n}",
+      "deploymentManager": "resources:\n- name: bq-dataset\n  type: bigquery.v2.dataset\n  properties:\n    datasetReference:\n      datasetId: bq_production\n    location: US"
+    },
+    "suggestedQuestions": [
+      "What are the key features of BigQuery?",
+      "How do I get started with BigQuery?",
+      "Can you show me how to deploy BigQuery with Terraform?",
+      "What is the pricing model for BigQuery?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/bigquery",
+      "gcloudCommand": "bq ls"
+    }
+  },
+  {
+    "id": "dataflow",
+    "name": "Dataflow",
+    "prefix": "df-",
+    "category": "analytics-iot",
+    "icon": "/gcp-icons/dataflow.svg",
+    "description": "Google Cloud Dataflow is a fully managed streaming analytics service for real-time and batch data processing.",
+    "cloudProvider": "gcp",
+    "serviceId": "dataflow.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/{location}/jobs/{job}",
+    "naming": {
+      "convention": "df-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/dataflow/docs",
+      "pricing": "https://cloud.google.com/dataflow/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/dataflow_job",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_dataflow_job\" \"main\" {\n  name              = \"df-${var.environment}\"\n  template_gcs_path = \"gs://dataflow-templates/latest/Word_Count\"\n  temp_gcs_location = \"gs://${var.bucket}/tmp\"\n}",
+      "deploymentManager": "resources:\n- name: dataflow-job\n  type: dataflow.v1b3.job\n  properties:\n    projectId: my-project\n    location: us-central1"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Dataflow?",
+      "How do I get started with Dataflow?",
+      "Can you show me how to deploy Dataflow with Terraform?",
+      "What is the pricing model for Dataflow?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/dataflow",
+      "gcloudCommand": "gcloud dataflow jobs list --region=REGION"
+    }
+  },
+  {
+    "id": "dataproc",
+    "name": "Dataproc",
+    "prefix": "dp-",
+    "category": "analytics-iot",
+    "icon": "/gcp-icons/dataproc.svg",
+    "description": "Google Cloud Dataproc is a fully managed service for running Apache Spark and Apache Hadoop clusters.",
+    "cloudProvider": "gcp",
+    "serviceId": "dataproc.googleapis.com",
+    "resourcePattern": "projects/{project}/regions/{region}/clusters/{cluster}",
+    "naming": {
+      "convention": "dp-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/dataproc/docs",
+      "pricing": "https://cloud.google.com/dataproc/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/dataproc_cluster",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_dataproc_cluster\" \"main\" {\n  name   = \"dp-${var.environment}\"\n  region = var.region\n\n  cluster_config {\n    master_config {\n      num_instances = 1\n      machine_type  = \"e2-medium\"\n    }\n    worker_config {\n      num_instances = 2\n      machine_type  = \"e2-medium\"\n    }\n  }\n}",
+      "deploymentManager": "resources:\n- name: dataproc-cluster\n  type: dataproc.v1.cluster\n  properties:\n    clusterName: dp-production\n    region: us-central1\n    config:\n      masterConfig:\n        numInstances: 1\n        machineTypeUri: e2-medium\n      workerConfig:\n        numInstances: 2\n        machineTypeUri: e2-medium"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Dataproc?",
+      "How do I get started with Dataproc?",
+      "Can you show me how to deploy Dataproc with Terraform?",
+      "What is the pricing model for Dataproc?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/dataproc",
+      "gcloudCommand": "gcloud dataproc clusters list --region=REGION"
+    }
+  },
+  {
+    "id": "pub-sub",
+    "name": "Pub/Sub",
+    "prefix": "ps-",
+    "category": "analytics-iot",
+    "icon": "/gcp-icons/pub-sub.svg",
+    "description": "Google Cloud Pub/Sub is a messaging and ingestion service for event-driven systems and streaming analytics.",
+    "cloudProvider": "gcp",
+    "serviceId": "pubsub.googleapis.com",
+    "resourcePattern": "projects/{project}/topics/{topic}",
+    "naming": {
+      "convention": "ps-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/pubsub/docs",
+      "pricing": "https://cloud.google.com/pubsub/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/pubsub_topic",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_pubsub_topic\" \"main\" {\n  name = \"ps-${var.environment}\"\n}",
+      "deploymentManager": "resources:\n- name: pubsub-topic\n  type: pubsub.v1.topic\n  properties:\n    topic: ps-production"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Pub/Sub?",
+      "How do I get started with Pub/Sub?",
+      "Can you show me how to deploy Pub/Sub with Terraform?",
+      "What is the pricing model for Pub/Sub?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/cloudpubsub",
+      "gcloudCommand": "gcloud pubsub topics list"
+    }
+  },
+  {
+    "id": "looker",
+    "name": "Looker",
+    "prefix": "lkr-",
+    "category": "analytics-iot",
+    "icon": "/gcp-icons/looker.svg",
+    "description": "Google Looker is an enterprise platform for business intelligence, data applications, and embedded analytics.",
+    "cloudProvider": "gcp",
+    "serviceId": "looker.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/{location}/instances/{instance}",
+    "naming": {
+      "convention": "lkr-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/looker/docs",
+      "pricing": "https://cloud.google.com/looker/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/looker_instance",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_looker_instance\" \"main\" {\n  name     = \"lkr-${var.environment}\"\n  location = var.region\n  platform_edition = \"LOOKER_CORE_STANDARD\"\n}",
+      "deploymentManager": "# Looker instances are managed via Console\n# or Terraform provider"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Looker?",
+      "How do I get started with Looker?",
+      "Can you show me how to deploy Looker with Terraform?",
+      "What is the pricing model for Looker?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/looker",
+      "gcloudCommand": "gcloud looker instances list --location=LOCATION"
+    }
+  },
+  {
+    "id": "data-catalog",
+    "name": "Data Catalog",
+    "prefix": "dc-",
+    "category": "analytics-iot",
+    "icon": "/gcp-icons/data-catalog.svg",
+    "description": "Google Data Catalog is a fully managed metadata management service for discovering and managing data.",
+    "cloudProvider": "gcp",
+    "serviceId": "datacatalog.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/{location}/entryGroups/{group}",
+    "naming": {
+      "convention": "dc-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/data-catalog/docs",
+      "pricing": "https://cloud.google.com/data-catalog/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/data_catalog_entry_group",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_data_catalog_entry_group\" \"main\" {\n  entry_group_id = \"dc_${var.environment}\"\n  location       = var.region\n}",
+      "deploymentManager": "resources:\n- name: data-catalog-group\n  type: datacatalog.v1.entryGroup\n  properties:\n    entryGroupId: dc_production\n    location: us-central1"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Data Catalog?",
+      "How do I get started with Data Catalog?",
+      "Can you show me how to deploy Data Catalog with Terraform?",
+      "What is the pricing model for Data Catalog?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/datacatalog",
+      "gcloudCommand": "gcloud data-catalog entries list --entry-group=GROUP --location=LOCATION"
+    }
+  },
+  {
+    "id": "datastream",
+    "name": "Datastream",
+    "prefix": "ds-",
+    "category": "analytics-iot",
+    "icon": "/gcp-icons/datastream.svg",
+    "description": "Google Datastream is a serverless change data capture and replication service.",
+    "cloudProvider": "gcp",
+    "serviceId": "datastream.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/{location}/streams/{stream}",
+    "naming": {
+      "convention": "ds-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/datastream/docs",
+      "pricing": "https://cloud.google.com/datastream/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/datastream_stream",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_datastream_stream\" \"main\" {\n  display_name = \"ds-${var.environment}\"\n  location     = var.region\n  stream_id    = \"ds-${var.environment}\"\n\n  desired_state = \"RUNNING\"\n\n  source_config {\n    source_connection_profile = google_datastream_connection_profile.source.id\n  }\n\n  destination_config {\n    destination_connection_profile = google_datastream_connection_profile.dest.id\n  }\n\n  backfill_none {}\n}",
+      "deploymentManager": "# Datastream is configured via Console or Terraform"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Datastream?",
+      "How do I get started with Datastream?",
+      "Can you show me how to deploy Datastream with Terraform?",
+      "What is the pricing model for Datastream?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/datastream",
+      "gcloudCommand": "gcloud datastream streams list --location=LOCATION"
+    }
+  },
+  {
+    "id": "data-fusion",
+    "name": "Data Fusion",
+    "prefix": "dfu-",
+    "category": "analytics-iot",
+    "icon": "/gcp-icons/data-fusion.svg",
+    "description": "Google Cloud Data Fusion is a fully managed data integration service for building and managing ETL/ELT data pipelines.",
+    "cloudProvider": "gcp",
+    "serviceId": "datafusion.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/{location}/instances/{instance}",
+    "naming": {
+      "convention": "dfu-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/data-fusion/docs",
+      "pricing": "https://cloud.google.com/data-fusion/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/data_fusion_instance",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_data_fusion_instance\" \"main\" {\n  name   = \"dfu-${var.environment}\"\n  region = var.region\n  type   = \"BASIC\"\n}",
+      "deploymentManager": "resources:\n- name: data-fusion-instance\n  type: datafusion.v1beta1.instance\n  properties:\n    instanceId: dfu-production\n    region: us-central1\n    type: BASIC"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Data Fusion?",
+      "How do I get started with Data Fusion?",
+      "Can you show me how to deploy Data Fusion with Terraform?",
+      "What is the pricing model for Data Fusion?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/data-fusion",
+      "gcloudCommand": "gcloud data-fusion instances list --location=LOCATION"
+    }
+  },
+  {
+    "id": "composer",
+    "name": "Cloud Composer",
+    "prefix": "cmp-",
+    "category": "analytics-iot",
+    "icon": "/gcp-icons/composer.svg",
+    "description": "Google Cloud Composer is a fully managed workflow orchestration service built on Apache Airflow.",
+    "cloudProvider": "gcp",
+    "serviceId": "composer.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/{location}/environments/{environment}",
+    "naming": {
+      "convention": "cmp-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/composer/docs",
+      "pricing": "https://cloud.google.com/composer/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/composer_environment",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_composer_environment\" \"main\" {\n  name   = \"cmp-${var.environment}\"\n  region = var.region\n}",
+      "deploymentManager": "resources:\n- name: composer-env\n  type: composer.v1.environment\n  properties:\n    name: cmp-production\n    location: us-central1"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Cloud Composer?",
+      "How do I get started with Cloud Composer?",
+      "Can you show me how to deploy Cloud Composer with Terraform?",
+      "What is the pricing model for Cloud Composer?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/composer",
+      "gcloudCommand": "gcloud composer environments list --locations=LOCATION"
+    }
+  },
+  {
+    "id": "chrome-enterprise-premium",
+    "name": "Chrome Enterprise Premium",
+    "prefix": "cep-",
+    "category": "virtual-desktop",
+    "icon": "/gcp-icons/chrome-enterprise-premium.svg",
+    "description": "Chrome Enterprise Premium provides secure access to applications with zero trust capabilities and threat protection.",
+    "cloudProvider": "gcp",
+    "serviceId": "beyondcorp.googleapis.com",
+    "naming": {
+      "convention": "cep-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/chrome-enterprise-premium/docs",
+      "pricing": "https://cloud.google.com/chrome-enterprise-premium/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "# Chrome Enterprise Premium is configured\n# through Google Admin Console\n# and IAP settings",
+      "deploymentManager": "# Chrome Enterprise Premium is a managed service\n# No Deployment Manager resource needed"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Chrome Enterprise Premium?",
+      "How do I get started with Chrome Enterprise Premium?",
+      "Can you show me how to deploy Chrome Enterprise Premium with Terraform?",
+      "What is the pricing model for Chrome Enterprise Premium?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/security/iap",
+      "gcloudCommand": "gcloud iap web get-iam-policy"
+    }
+  },
+  {
+    "id": "cloud-source-repositories",
+    "name": "Cloud Source Repositories",
+    "prefix": "csr-",
+    "category": "dev-tools",
+    "icon": "/gcp-icons/cloud-source-repositories.svg",
+    "description": "Google Cloud Source Repositories provides fully managed private Git repositories hosted on Google Cloud.",
+    "cloudProvider": "gcp",
+    "serviceId": "sourcerepo.googleapis.com",
+    "resourcePattern": "projects/{project}/repos/{repo}",
+    "naming": {
+      "convention": "csr-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/cloud-source-repositories/docs",
+      "pricing": "https://cloud.google.com/cloud-source-repositories/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/sourcerepo_repository",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_sourcerepo_repository\" \"main\" {\n  name = \"csr-${var.environment}\"\n}",
+      "deploymentManager": "resources:\n- name: source-repo\n  type: sourcerepo.v1.repo\n  properties:\n    name: csr-production"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Cloud Source Repositories?",
+      "How do I get started with Cloud Source Repositories?",
+      "Can you show me how to deploy Cloud Source Repositories with Terraform?",
+      "What is the pricing model for Cloud Source Repositories?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/source-repositories",
+      "gcloudCommand": "gcloud source repos list"
+    }
+  },
+  {
+    "id": "cloud-trace",
+    "name": "Cloud Trace",
+    "prefix": "ct-",
+    "category": "dev-tools",
+    "icon": "/gcp-icons/cloud-trace.svg",
+    "description": "Google Cloud Trace is a distributed tracing system for collecting latency data from applications.",
+    "cloudProvider": "gcp",
+    "serviceId": "cloudtrace.googleapis.com",
+    "naming": {
+      "convention": "ct-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/cloud-trace/docs",
+      "pricing": "https://cloud.google.com/cloud-trace/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "# Cloud Trace is automatically enabled\n# Use client libraries to instrument your app",
+      "deploymentManager": "# Cloud Trace is a managed service\n# No Deployment Manager resource needed"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Cloud Trace?",
+      "How do I get started with Cloud Trace?",
+      "Can you show me how to deploy Cloud Trace with Terraform?",
+      "What is the pricing model for Cloud Trace?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/traces",
+      "gcloudCommand": "gcloud trace sinks list"
+    }
+  },
+  {
+    "id": "cloud-profiler",
+    "name": "Cloud Profiler",
+    "prefix": "cp-",
+    "category": "dev-tools",
+    "icon": "/gcp-icons/cloud-profiler.svg",
+    "description": "Google Cloud Profiler continuously gathers CPU usage and memory-allocation information from production applications.",
+    "cloudProvider": "gcp",
+    "serviceId": "cloudprofiler.googleapis.com",
+    "naming": {
+      "convention": "cp-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/cloud-profiler/docs",
+      "pricing": "https://cloud.google.com/cloud-profiler/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "# Cloud Profiler is automatically enabled\n# Use agent libraries to profile your app",
+      "deploymentManager": "# Cloud Profiler is a managed service\n# No Deployment Manager resource needed"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Cloud Profiler?",
+      "How do I get started with Cloud Profiler?",
+      "Can you show me how to deploy Cloud Profiler with Terraform?",
+      "What is the pricing model for Cloud Profiler?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/profiler",
+      "gcloudCommand": "gcloud services enable cloudprofiler.googleapis.com"
+    }
+  },
+  {
+    "id": "error-reporting",
+    "name": "Error Reporting",
+    "prefix": "er-",
+    "category": "dev-tools",
+    "icon": "/gcp-icons/error-reporting.svg",
+    "description": "Google Cloud Error Reporting counts, analyzes, and aggregates errors in your running cloud services.",
+    "cloudProvider": "gcp",
+    "serviceId": "clouderrorreporting.googleapis.com",
+    "naming": {
+      "convention": "er-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/error-reporting/docs",
+      "pricing": "https://cloud.google.com/error-reporting/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "# Error Reporting is automatically enabled\n# Errors from Cloud Logging are grouped",
+      "deploymentManager": "# Error Reporting is a managed service\n# No Deployment Manager resource needed"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Error Reporting?",
+      "How do I get started with Error Reporting?",
+      "Can you show me how to deploy Error Reporting with Terraform?",
+      "What is the pricing model for Error Reporting?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/errors",
+      "gcloudCommand": "gcloud beta error-reporting events list"
+    }
+  },
+  {
+    "id": "cloud-debugger",
+    "name": "Cloud Debugger",
+    "prefix": "cd-",
+    "category": "dev-tools",
+    "icon": "/gcp-icons/cloud-debugger.svg",
+    "description": "Google Cloud Debugger lets you inspect the state of a running application in real time without stopping or slowing it down.",
+    "cloudProvider": "gcp",
+    "serviceId": "clouddebugger.googleapis.com",
+    "naming": {
+      "convention": "cd-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/cloud-debugger/docs",
+      "pricing": "https://cloud.google.com/cloud-debugger/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "# Cloud Debugger is enabled via the console\n# Use Snapshot Debugger agent in your app",
+      "deploymentManager": "# Cloud Debugger is a managed service\n# No Deployment Manager resource needed"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Cloud Debugger?",
+      "How do I get started with Cloud Debugger?",
+      "Can you show me how to deploy Cloud Debugger with Terraform?",
+      "What is the pricing model for Cloud Debugger?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/debug",
+      "gcloudCommand": "gcloud debug snapshots list"
+    }
+  },
+  {
+    "id": "cloud-workstations",
+    "name": "Cloud Workstations",
+    "prefix": "cw-",
+    "category": "dev-tools",
+    "icon": "/gcp-icons/cloud-workstations.svg",
+    "description": "Google Cloud Workstations provides managed and secure cloud-based development environments.",
+    "cloudProvider": "gcp",
+    "serviceId": "workstations.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/{location}/workstationClusters/{cluster}",
+    "naming": {
+      "convention": "cw-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/cloud-workstations/docs",
+      "pricing": "https://cloud.google.com/cloud-workstations/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/workstations_workstation_cluster",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_workstations_workstation_cluster\" \"main\" {\n  workstation_cluster_id = \"cw-${var.environment}\"\n  network                = google_compute_network.main.id\n  subnetwork             = google_compute_subnetwork.main.id\n  location               = var.region\n}",
+      "deploymentManager": "resources:\n- name: workstation-cluster\n  type: workstations.v1.workstationCluster\n  properties:\n    workstationClusterId: cw-production\n    location: us-central1"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Cloud Workstations?",
+      "How do I get started with Cloud Workstations?",
+      "Can you show me how to deploy Cloud Workstations with Terraform?",
+      "What is the pricing model for Cloud Workstations?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/workstations",
+      "gcloudCommand": "gcloud workstations clusters list --region=REGION"
+    }
+  },
+  {
+    "id": "apigee",
+    "name": "Apigee",
+    "prefix": "api-",
+    "category": "integration",
+    "icon": "/gcp-icons/apigee.svg",
+    "description": "Google Apigee is a full-lifecycle API management platform for designing, securing, and scaling APIs.",
+    "cloudProvider": "gcp",
+    "serviceId": "apigee.googleapis.com",
+    "resourcePattern": "organizations/{org}/environments/{env}",
+    "naming": {
+      "convention": "api-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/apigee/docs",
+      "pricing": "https://cloud.google.com/apigee/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/apigee_organization",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_apigee_organization\" \"main\" {\n  analytics_region   = var.region\n  project_id         = var.project_id\n  authorized_network = google_compute_network.main.id\n}",
+      "deploymentManager": "# Apigee is configured via Apigee Console\n# or Terraform provider"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Apigee?",
+      "How do I get started with Apigee?",
+      "Can you show me how to deploy Apigee with Terraform?",
+      "What is the pricing model for Apigee?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/apigee",
+      "gcloudCommand": "gcloud apigee organizations list"
+    }
+  },
+  {
+    "id": "cloud-tasks",
+    "name": "Cloud Tasks",
+    "prefix": "ctk-",
+    "category": "integration",
+    "icon": "/gcp-icons/cloud-tasks.svg",
+    "description": "Google Cloud Tasks is a fully managed service for managing the execution of large numbers of distributed tasks.",
+    "cloudProvider": "gcp",
+    "serviceId": "cloudtasks.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/{location}/queues/{queue}",
+    "naming": {
+      "convention": "ctk-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/tasks/docs",
+      "pricing": "https://cloud.google.com/tasks/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/cloud_tasks_queue",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_cloud_tasks_queue\" \"main\" {\n  name     = \"ctk-${var.environment}\"\n  location = var.region\n}",
+      "deploymentManager": "resources:\n- name: task-queue\n  type: cloudtasks.v2.queue\n  properties:\n    name: ctk-production\n    location: us-central1"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Cloud Tasks?",
+      "How do I get started with Cloud Tasks?",
+      "Can you show me how to deploy Cloud Tasks with Terraform?",
+      "What is the pricing model for Cloud Tasks?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/cloudtasks",
+      "gcloudCommand": "gcloud tasks queues list --location=LOCATION"
+    }
+  },
+  {
+    "id": "cloud-scheduler",
+    "name": "Cloud Scheduler",
+    "prefix": "csc-",
+    "category": "integration",
+    "icon": "/gcp-icons/cloud-scheduler.svg",
+    "description": "Google Cloud Scheduler is a fully managed enterprise-grade cron job scheduler.",
+    "cloudProvider": "gcp",
+    "serviceId": "cloudscheduler.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/{location}/jobs/{job}",
+    "naming": {
+      "convention": "csc-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/scheduler/docs",
+      "pricing": "https://cloud.google.com/scheduler/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/cloud_scheduler_job",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_cloud_scheduler_job\" \"main\" {\n  name     = \"csc-${var.environment}\"\n  region   = var.region\n  schedule = \"*/5 * * * *\"\n\n  http_target {\n    http_method = \"POST\"\n    uri         = var.target_url\n  }\n}",
+      "deploymentManager": "resources:\n- name: scheduler-job\n  type: cloudscheduler.v1.job\n  properties:\n    name: csc-production\n    location: us-central1\n    schedule: \"*/5 * * * *\"\n    httpTarget:\n      httpMethod: POST\n      uri: https://example.com/endpoint"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Cloud Scheduler?",
+      "How do I get started with Cloud Scheduler?",
+      "Can you show me how to deploy Cloud Scheduler with Terraform?",
+      "What is the pricing model for Cloud Scheduler?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/cloudscheduler",
+      "gcloudCommand": "gcloud scheduler jobs list --location=LOCATION"
+    }
+  },
+  {
+    "id": "eventarc",
+    "name": "Eventarc",
+    "prefix": "ea-",
+    "category": "integration",
+    "icon": "/gcp-icons/eventarc.svg",
+    "description": "Google Eventarc enables you to build event-driven architectures by routing events from Google services and SaaS to Cloud Run.",
+    "cloudProvider": "gcp",
+    "serviceId": "eventarc.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/{location}/triggers/{trigger}",
+    "naming": {
+      "convention": "ea-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/eventarc/docs",
+      "pricing": "https://cloud.google.com/eventarc/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/eventarc_trigger",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_eventarc_trigger\" \"main\" {\n  name     = \"ea-${var.environment}\"\n  location = var.region\n\n  matching_criteria {\n    attribute = \"type\"\n    value     = \"google.cloud.storage.object.v1.finalized\"\n  }\n\n  destination {\n    cloud_run_service {\n      service = google_cloud_run_v2_service.main.name\n      region  = var.region\n    }\n  }\n}",
+      "deploymentManager": "resources:\n- name: eventarc-trigger\n  type: eventarc.v1.trigger\n  properties:\n    triggerId: ea-production\n    location: us-central1"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Eventarc?",
+      "How do I get started with Eventarc?",
+      "Can you show me how to deploy Eventarc with Terraform?",
+      "What is the pricing model for Eventarc?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/eventarc",
+      "gcloudCommand": "gcloud eventarc triggers list --location=LOCATION"
+    }
+  },
+  {
+    "id": "workflows",
+    "name": "Workflows",
+    "prefix": "wf-",
+    "category": "integration",
+    "icon": "/gcp-icons/workflows.svg",
+    "description": "Google Cloud Workflows orchestrates and automates Google Cloud and HTTP-based API services with serverless workflows.",
+    "cloudProvider": "gcp",
+    "serviceId": "workflows.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/{location}/workflows/{workflow}",
+    "naming": {
+      "convention": "wf-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/workflows/docs",
+      "pricing": "https://cloud.google.com/workflows/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/workflows_workflow",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_workflows_workflow\" \"main\" {\n  name            = \"wf-${var.environment}\"\n  region          = var.region\n  source_contents = <<-EOF\n  - step1:\n      call: http.get\n      args:\n        url: https://example.com\n      result: response\n  EOF\n}",
+      "deploymentManager": "resources:\n- name: workflow\n  type: workflows.v1.workflow\n  properties:\n    workflowId: wf-production\n    location: us-central1"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Workflows?",
+      "How do I get started with Workflows?",
+      "Can you show me how to deploy Workflows with Terraform?",
+      "What is the pricing model for Workflows?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/workflows",
+      "gcloudCommand": "gcloud workflows list --location=LOCATION"
+    }
+  },
+  {
+    "id": "service-directory",
+    "name": "Service Directory",
+    "prefix": "sd-",
+    "category": "integration",
+    "icon": "/gcp-icons/service-directory.svg",
+    "description": "Google Service Directory is a managed service that provides a single place to publish, discover, and connect services.",
+    "cloudProvider": "gcp",
+    "serviceId": "servicedirectory.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/{location}/namespaces/{namespace}",
+    "naming": {
+      "convention": "sd-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/service-directory/docs",
+      "pricing": "https://cloud.google.com/service-directory/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/service_directory_namespace",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_service_directory_namespace\" \"main\" {\n  namespace_id = \"sd-${var.environment}\"\n  location     = var.region\n}",
+      "deploymentManager": "resources:\n- name: service-namespace\n  type: servicedirectory.v1.namespace\n  properties:\n    namespaceId: sd-production\n    location: us-central1"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Service Directory?",
+      "How do I get started with Service Directory?",
+      "Can you show me how to deploy Service Directory with Terraform?",
+      "What is the pricing model for Service Directory?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/service-directory",
+      "gcloudCommand": "gcloud service-directory namespaces list --location=LOCATION"
+    }
+  },
+  {
+    "id": "cloud-endpoints",
+    "name": "Cloud Endpoints",
+    "prefix": "ep-",
+    "category": "integration",
+    "icon": "/gcp-icons/cloud-endpoints.svg",
+    "description": "Google Cloud Endpoints helps you develop, deploy, protect, and monitor APIs running on Google Cloud.",
+    "cloudProvider": "gcp",
+    "serviceId": "endpoints.googleapis.com",
+    "naming": {
+      "convention": "ep-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/cloud-endpoints/docs",
+      "pricing": "https://cloud.google.com/cloud-endpoints/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/endpoints_service",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_endpoints_service\" \"main\" {\n  service_name   = \"ep-${var.environment}.endpoints.${var.project_id}.cloud.goog\"\n  openapi_config = file(\"openapi.yaml\")\n}",
+      "deploymentManager": "# Cloud Endpoints is configured via\n# OpenAPI spec deployment"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Cloud Endpoints?",
+      "How do I get started with Cloud Endpoints?",
+      "Can you show me how to deploy Cloud Endpoints with Terraform?",
+      "What is the pricing model for Cloud Endpoints?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/endpoints",
+      "gcloudCommand": "gcloud endpoints services list"
+    }
+  },
+  {
+    "id": "migrate-for-compute-engine",
+    "name": "Migrate for Compute Engine",
+    "prefix": "mce-",
+    "category": "migration",
+    "icon": "/gcp-icons/migrate-for-compute-engine.svg",
+    "description": "Migrate for Compute Engine enables you to migrate VMs from on-premises or other clouds to Google Compute Engine.",
+    "cloudProvider": "gcp",
+    "serviceId": "vmmigration.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/{location}/sources/{source}",
+    "naming": {
+      "convention": "mce-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/migrate-for-compute-engine/docs",
+      "pricing": "https://cloud.google.com/migrate-for-compute-engine/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_vm_migration_source\" \"main\" {\n  location  = var.region\n  source_id = \"mce-${var.environment}\"\n  vmware {\n    vcenter_ip = var.vcenter_ip\n  }\n}",
+      "deploymentManager": "# Migrate for CE is managed via Console"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Migrate for Compute Engine?",
+      "How do I get started with Migrate for Compute Engine?",
+      "Can you show me how to deploy Migrate for Compute Engine with Terraform?",
+      "What is the pricing model for Migrate for Compute Engine?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/migrate",
+      "gcloudCommand": "gcloud migration vms sources list --location=LOCATION"
+    }
+  },
+  {
+    "id": "database-migration-service",
+    "name": "Database Migration Service",
+    "prefix": "dms-",
+    "category": "migration",
+    "icon": "/gcp-icons/database-migration-service.svg",
+    "description": "Google Database Migration Service makes it easy to migrate databases to Google Cloud.",
+    "cloudProvider": "gcp",
+    "serviceId": "datamigration.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/{location}/migrationJobs/{job}",
+    "naming": {
+      "convention": "dms-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/database-migration-service/docs",
+      "pricing": "https://cloud.google.com/database-migration-service/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/database_migration_service_connection_profile",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_database_migration_service_connection_profile\" \"main\" {\n  location              = var.region\n  connection_profile_id = \"dms-${var.environment}\"\n  display_name          = \"dms-${var.environment}\"\n\n  cloudsql {\n    settings {\n      database_version = \"MYSQL_8_0\"\n      tier             = \"db-f1-micro\"\n      source_id        = \"source-id\"\n    }\n  }\n}",
+      "deploymentManager": "# Database Migration Service is configured via Console"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Database Migration Service?",
+      "How do I get started with Database Migration Service?",
+      "Can you show me how to deploy Database Migration Service with Terraform?",
+      "What is the pricing model for Database Migration Service?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/dbmigration",
+      "gcloudCommand": "gcloud database-migration migration-jobs list --region=REGION"
+    }
+  },
+  {
+    "id": "transfer-service",
+    "name": "Transfer Service",
+    "prefix": "sts-",
+    "category": "migration",
+    "icon": "/gcp-icons/transfer-service.svg",
+    "description": "Google Storage Transfer Service enables you to transfer data from online and on-premises sources to Cloud Storage.",
+    "cloudProvider": "gcp",
+    "serviceId": "storagetransfer.googleapis.com",
+    "resourcePattern": "transferJobs/{job}",
+    "naming": {
+      "convention": "sts-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/transfer-service/docs",
+      "pricing": "https://cloud.google.com/transfer-service/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/storage_transfer_job",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_storage_transfer_job\" \"main\" {\n  description = \"sts-${var.environment}\"\n\n  transfer_spec {\n    gcs_data_source {\n      bucket_name = var.source_bucket\n    }\n    gcs_data_sink {\n      bucket_name = var.dest_bucket\n    }\n  }\n\n  schedule {\n    schedule_start_date {\n      year  = 2024\n      month = 1\n      day   = 1\n    }\n  }\n}",
+      "deploymentManager": "# Transfer Service is configured via Console or API"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Transfer Service?",
+      "How do I get started with Transfer Service?",
+      "Can you show me how to deploy Transfer Service with Terraform?",
+      "What is the pricing model for Transfer Service?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/transfer",
+      "gcloudCommand": "gcloud transfer jobs list"
+    }
+  },
+  {
+    "id": "bigquery-data-transfer",
+    "name": "BigQuery Data Transfer",
+    "prefix": "bdt-",
+    "category": "migration",
+    "icon": "/gcp-icons/bigquery-data-transfer.svg",
+    "description": "BigQuery Data Transfer Service automates data movement into BigQuery from SaaS applications.",
+    "cloudProvider": "gcp",
+    "serviceId": "bigquerydatatransfer.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/{location}/transferConfigs/{config}",
+    "naming": {
+      "convention": "bdt-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/bigquery-data-transfer/docs",
+      "pricing": "https://cloud.google.com/bigquery-data-transfer/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/bigquery_data_transfer_config",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_bigquery_data_transfer_config\" \"main\" {\n  display_name   = \"bdt-${var.environment}\"\n  location       = var.region\n  data_source_id = \"google_cloud_storage\"\n  schedule       = \"every 24 hours\"\n\n  destination_dataset_id = google_bigquery_dataset.main.dataset_id\n\n  params = {\n    data_path_template = \"gs://${var.bucket}/*.csv\"\n  }\n}",
+      "deploymentManager": "# BigQuery Data Transfer is configured via Console"
+    },
+    "suggestedQuestions": [
+      "What are the key features of BigQuery Data Transfer?",
+      "How do I get started with BigQuery Data Transfer?",
+      "Can you show me how to deploy BigQuery Data Transfer with Terraform?",
+      "What is the pricing model for BigQuery Data Transfer?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/bigquery/transfers",
+      "gcloudCommand": "gcloud transfer jobs list"
+    }
+  },
+  {
+    "id": "storage-transfer-service",
+    "name": "Storage Transfer Service",
+    "prefix": "stx-",
+    "category": "migration",
+    "icon": "/gcp-icons/storage-transfer-service.svg",
+    "description": "Storage Transfer Service enables high-performance data transfers to Google Cloud Storage.",
+    "cloudProvider": "gcp",
+    "serviceId": "storagetransfer.googleapis.com",
+    "resourcePattern": "transferJobs/{job}",
+    "naming": {
+      "convention": "stx-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/storage-transfer-service/docs",
+      "pricing": "https://cloud.google.com/storage-transfer-service/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/storage_transfer_job",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_storage_transfer_job\" \"s3_to_gcs\" {\n  description = \"stx-${var.environment}\"\n\n  transfer_spec {\n    aws_s3_data_source {\n      bucket_name = var.s3_bucket\n      aws_access_key {\n        access_key_id     = var.aws_access_key\n        secret_access_key = var.aws_secret_key\n      }\n    }\n    gcs_data_sink {\n      bucket_name = var.gcs_bucket\n    }\n  }\n}",
+      "deploymentManager": "# Storage Transfer Service is configured via Console"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Storage Transfer Service?",
+      "How do I get started with Storage Transfer Service?",
+      "Can you show me how to deploy Storage Transfer Service with Terraform?",
+      "What is the pricing model for Storage Transfer Service?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/transfer",
+      "gcloudCommand": "gcloud transfer jobs list"
+    }
+  },
+  {
+    "id": "cloud-monitoring",
+    "name": "Cloud Monitoring",
+    "prefix": "mon-",
+    "category": "management",
+    "icon": "/gcp-icons/cloud-monitoring.svg",
+    "description": "Google Cloud Monitoring provides visibility into the performance, availability, and health of your applications and infrastructure.",
+    "cloudProvider": "gcp",
+    "serviceId": "monitoring.googleapis.com",
+    "resourcePattern": "projects/{project}/alertPolicies/{policy}",
+    "naming": {
+      "convention": "mon-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/monitoring/docs",
+      "pricing": "https://cloud.google.com/monitoring/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/monitoring_alert_policy",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_monitoring_alert_policy\" \"main\" {\n  display_name = \"mon-${var.environment}\"\n  combiner     = \"OR\"\n\n  conditions {\n    display_name = \"CPU utilization\"\n    condition_threshold {\n      filter          = \"metric.type=\\\"compute.googleapis.com/instance/cpu/utilization\\\"\"\n      duration        = \"60s\"\n      comparison      = \"COMPARISON_GT\"\n      threshold_value = 0.8\n    }\n  }\n}",
+      "deploymentManager": "resources:\n- name: alert-policy\n  type: monitoring.v3.alertPolicy\n  properties:\n    displayName: mon-production\n    combiner: OR"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Cloud Monitoring?",
+      "How do I get started with Cloud Monitoring?",
+      "Can you show me how to deploy Cloud Monitoring with Terraform?",
+      "What is the pricing model for Cloud Monitoring?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/monitoring",
+      "gcloudCommand": "gcloud monitoring dashboards list"
+    }
+  },
+  {
+    "id": "cloud-logging",
+    "name": "Cloud Logging",
+    "prefix": "log-",
+    "category": "management",
+    "icon": "/gcp-icons/cloud-logging.svg",
+    "description": "Google Cloud Logging allows you to store, search, analyze, monitor, and alert on logging data and events.",
+    "cloudProvider": "gcp",
+    "serviceId": "logging.googleapis.com",
+    "resourcePattern": "projects/{project}/sinks/{sink}",
+    "naming": {
+      "convention": "log-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/logging/docs",
+      "pricing": "https://cloud.google.com/logging/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/logging_project_sink",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_logging_project_sink\" \"main\" {\n  name        = \"log-${var.environment}\"\n  destination = \"storage.googleapis.com/${google_storage_bucket.main.name}\"\n  filter      = \"severity >= ERROR\"\n}",
+      "deploymentManager": "resources:\n- name: logging-sink\n  type: logging.v2.sink\n  properties:\n    name: log-production\n    destination: storage.googleapis.com/my-bucket\n    filter: severity >= ERROR"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Cloud Logging?",
+      "How do I get started with Cloud Logging?",
+      "Can you show me how to deploy Cloud Logging with Terraform?",
+      "What is the pricing model for Cloud Logging?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/logs",
+      "gcloudCommand": "gcloud logging sinks list"
+    }
+  },
+  {
+    "id": "cloud-asset-inventory",
+    "name": "Cloud Asset Inventory",
+    "prefix": "cai-",
+    "category": "management",
+    "icon": "/gcp-icons/cloud-asset-inventory.svg",
+    "description": "Google Cloud Asset Inventory provides inventory services for all Google Cloud resources and policies.",
+    "cloudProvider": "gcp",
+    "serviceId": "cloudasset.googleapis.com",
+    "naming": {
+      "convention": "cai-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/cloud-asset-inventory/docs",
+      "pricing": "https://cloud.google.com/cloud-asset-inventory/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "# Cloud Asset Inventory is an API service\n# Use gcloud to export or search assets",
+      "deploymentManager": "# Cloud Asset Inventory is accessed via API"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Cloud Asset Inventory?",
+      "How do I get started with Cloud Asset Inventory?",
+      "Can you show me how to deploy Cloud Asset Inventory with Terraform?",
+      "What is the pricing model for Cloud Asset Inventory?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/asset-inventory",
+      "gcloudCommand": "gcloud asset search-all-resources --scope=projects/PROJECT_ID"
+    }
+  },
+  {
+    "id": "deployment-manager",
+    "name": "Deployment Manager",
+    "prefix": "dm-",
+    "category": "management",
+    "icon": "/gcp-icons/deployment-manager.svg",
+    "description": "Google Cloud Deployment Manager is an infrastructure deployment service that automates creation and management of GCP resources.",
+    "cloudProvider": "gcp",
+    "serviceId": "deploymentmanager.googleapis.com",
+    "resourcePattern": "projects/{project}/global/deployments/{deployment}",
+    "naming": {
+      "convention": "dm-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/deployment-manager/docs",
+      "pricing": "https://cloud.google.com/deployment-manager/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "# Deployment Manager is GCP-native IaC\n# Consider using Terraform instead\n# gcloud deployment-manager deployments create DEPLOYMENT --config config.yaml",
+      "deploymentManager": "resources:\n- name: example-deployment\n  type: compute.v1.instance\n  properties:\n    zone: us-central1-a\n    machineType: zones/us-central1-a/machineTypes/e2-micro"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Deployment Manager?",
+      "How do I get started with Deployment Manager?",
+      "Can you show me how to deploy Deployment Manager with Terraform?",
+      "What is the pricing model for Deployment Manager?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/dm",
+      "gcloudCommand": "gcloud deployment-manager deployments list"
+    }
+  },
+  {
+    "id": "config-connector",
+    "name": "Config Connector",
+    "prefix": "kcc-",
+    "category": "management",
+    "icon": "/gcp-icons/config-connector.svg",
+    "description": "Google Config Connector is a Kubernetes add-on that allows you to manage Google Cloud resources through Kubernetes.",
+    "cloudProvider": "gcp",
+    "serviceId": "krmapihosting.googleapis.com",
+    "naming": {
+      "convention": "kcc-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/config-connector/docs",
+      "pricing": "https://cloud.google.com/config-connector/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "# Config Connector is installed as a\n# Kubernetes add-on in GKE\nresource \"google_gke_hub_feature\" \"configmanagement\" {\n  name     = \"configmanagement\"\n  location = \"global\"\n}",
+      "deploymentManager": "# Config Connector uses Kubernetes manifests\n# to manage GCP resources"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Config Connector?",
+      "How do I get started with Config Connector?",
+      "Can you show me how to deploy Config Connector with Terraform?",
+      "What is the pricing model for Config Connector?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/kubernetes/config",
+      "gcloudCommand": "gcloud container fleet config-management status"
+    }
+  },
+  {
+    "id": "cloud-console",
+    "name": "Cloud Console",
+    "prefix": "con-",
+    "category": "management",
+    "icon": "/gcp-icons/cloud-console.svg",
+    "description": "Google Cloud Console is the web-based UI for managing Google Cloud resources, monitoring, and administration.",
+    "cloudProvider": "gcp",
+    "serviceId": "cloudconsole.googleapis.com",
+    "naming": {
+      "convention": "con-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/cloud-console/docs",
+      "pricing": "https://cloud.google.com/cloud-console/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "# Cloud Console is a web application\n# No infrastructure to deploy",
+      "deploymentManager": "# Cloud Console is accessed via browser\n# at console.cloud.google.com"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Cloud Console?",
+      "How do I get started with Cloud Console?",
+      "Can you show me how to deploy Cloud Console with Terraform?",
+      "What is the pricing model for Cloud Console?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com",
+      "gcloudCommand": "gcloud info"
+    }
+  },
+  {
+    "id": "service-usage",
+    "name": "Service Usage",
+    "prefix": "su-",
+    "category": "management",
+    "icon": "/gcp-icons/service-usage.svg",
+    "description": "Google Service Usage enables you to enable, disable, and manage APIs and services in your Google Cloud project.",
+    "cloudProvider": "gcp",
+    "serviceId": "serviceusage.googleapis.com",
+    "resourcePattern": "projects/{project}/services/{service}",
+    "naming": {
+      "convention": "su-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/service-usage/docs",
+      "pricing": "https://cloud.google.com/service-usage/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/google_project_service",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_project_service\" \"main\" {\n  project = var.project_id\n  service = \"compute.googleapis.com\"\n}",
+      "deploymentManager": "resources:\n- name: enable-service\n  type: serviceusage.v1.service\n  properties:\n    serviceName: compute.googleapis.com"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Service Usage?",
+      "How do I get started with Service Usage?",
+      "Can you show me how to deploy Service Usage with Terraform?",
+      "What is the pricing model for Service Usage?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/apis",
+      "gcloudCommand": "gcloud services list --enabled"
+    }
+  },
+  {
+    "id": "operations-suite",
+    "name": "Operations Suite",
+    "prefix": "ops-",
+    "category": "management",
+    "icon": "/gcp-icons/operations-suite.svg",
+    "description": "Google Cloud Operations Suite provides integrated monitoring, logging, and diagnostics for applications on Google Cloud.",
+    "cloudProvider": "gcp",
+    "serviceId": "monitoring.googleapis.com",
+    "naming": {
+      "convention": "ops-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/operations-suite/docs",
+      "pricing": "https://cloud.google.com/operations-suite/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/monitoring_dashboard",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_monitoring_dashboard\" \"main\" {\n  dashboard_json = jsonencode({\n    displayName = \"ops-${var.environment}\"\n    gridLayout = {\n      widgets = []\n    }\n  })\n}",
+      "deploymentManager": "# Operations Suite combines Monitoring,\n# Logging, Error Reporting, and Trace"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Operations Suite?",
+      "How do I get started with Operations Suite?",
+      "Can you show me how to deploy Operations Suite with Terraform?",
+      "What is the pricing model for Operations Suite?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/monitoring",
+      "gcloudCommand": "gcloud monitoring dashboards list"
+    }
+  },
+  {
+    "id": "iam",
+    "name": "IAM",
+    "prefix": "iam-",
+    "category": "security",
+    "icon": "/gcp-icons/iam.svg",
+    "description": "Google Cloud IAM lets you manage access control by defining who has what access to which resources.",
+    "cloudProvider": "gcp",
+    "serviceId": "iam.googleapis.com",
+    "resourcePattern": "projects/{project}/serviceAccounts/{email}",
+    "naming": {
+      "convention": "iam-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/iam/docs",
+      "pricing": "https://cloud.google.com/iam/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/google_service_account",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_service_account\" \"main\" {\n  account_id   = \"iam-${var.environment}\"\n  display_name = \"Service Account\"\n}",
+      "deploymentManager": "resources:\n- name: service-account\n  type: iam.v1.serviceAccount\n  properties:\n    accountId: iam-production\n    displayName: Service Account"
+    },
+    "suggestedQuestions": [
+      "What are the key features of IAM?",
+      "How do I get started with IAM?",
+      "Can you show me how to deploy IAM with Terraform?",
+      "What is the pricing model for IAM?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/iam-admin",
+      "gcloudCommand": "gcloud iam service-accounts list"
+    }
+  },
+  {
+    "id": "cloud-kms",
+    "name": "Cloud KMS",
+    "prefix": "kms-",
+    "category": "security",
+    "icon": "/gcp-icons/cloud-kms.svg",
+    "description": "Google Cloud KMS allows you to create, import, and manage cryptographic keys and perform encryption operations.",
+    "cloudProvider": "gcp",
+    "serviceId": "cloudkms.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/{location}/keyRings/{keyRing}",
+    "naming": {
+      "convention": "kms-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/kms/docs",
+      "pricing": "https://cloud.google.com/kms/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/kms_key_ring",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_kms_key_ring\" \"main\" {\n  name     = \"kms-${var.environment}\"\n  location = var.region\n}\n\nresource \"google_kms_crypto_key\" \"main\" {\n  name     = \"key-${var.environment}\"\n  key_ring = google_kms_key_ring.main.id\n}",
+      "deploymentManager": "resources:\n- name: key-ring\n  type: cloudkms.v1.keyRing\n  properties:\n    parent: projects/my-project/locations/us-central1\n    keyRingId: kms-production"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Cloud KMS?",
+      "How do I get started with Cloud KMS?",
+      "Can you show me how to deploy Cloud KMS with Terraform?",
+      "What is the pricing model for Cloud KMS?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/security/kms",
+      "gcloudCommand": "gcloud kms keyrings list --location=LOCATION"
+    }
+  },
+  {
+    "id": "secret-manager",
+    "name": "Secret Manager",
+    "prefix": "sm-",
+    "category": "security",
+    "icon": "/gcp-icons/secret-manager.svg",
+    "description": "Google Secret Manager provides a secure and convenient way to store API keys, passwords, certificates, and other sensitive data.",
+    "cloudProvider": "gcp",
+    "serviceId": "secretmanager.googleapis.com",
+    "resourcePattern": "projects/{project}/secrets/{secret}",
+    "naming": {
+      "convention": "sm-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/secret-manager/docs",
+      "pricing": "https://cloud.google.com/secret-manager/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/secret_manager_secret",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_secret_manager_secret\" \"main\" {\n  secret_id = \"sm-${var.environment}\"\n\n  replication {\n    auto {}\n  }\n}",
+      "deploymentManager": "resources:\n- name: secret\n  type: secretmanager.v1.secret\n  properties:\n    secretId: sm-production\n    replication:\n      automatic: {}"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Secret Manager?",
+      "How do I get started with Secret Manager?",
+      "Can you show me how to deploy Secret Manager with Terraform?",
+      "What is the pricing model for Secret Manager?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/security/secret-manager",
+      "gcloudCommand": "gcloud secrets list"
+    }
+  },
+  {
+    "id": "security-command-center",
+    "name": "Security Command Center",
+    "prefix": "scc-",
+    "category": "security",
+    "icon": "/gcp-icons/security-command-center.svg",
+    "description": "Google Security Command Center is a comprehensive security and risk management platform for Google Cloud.",
+    "cloudProvider": "gcp",
+    "serviceId": "securitycenter.googleapis.com",
+    "resourcePattern": "organizations/{org}/sources/{source}",
+    "naming": {
+      "convention": "scc-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/security-command-center/docs",
+      "pricing": "https://cloud.google.com/security-command-center/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/scc_notification_config",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_scc_notification_config\" \"main\" {\n  config_id    = \"scc-${var.environment}\"\n  organization = var.org_id\n  description  = \"SCC notifications\"\n  pubsub_topic = google_pubsub_topic.main.id\n\n  streaming_config {\n    filter = \"category = \\\"OPEN_FIREWALL\\\"\"\n  }\n}",
+      "deploymentManager": "# Security Command Center is configured\n# via Console for the organization"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Security Command Center?",
+      "How do I get started with Security Command Center?",
+      "Can you show me how to deploy Security Command Center with Terraform?",
+      "What is the pricing model for Security Command Center?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/security/command-center",
+      "gcloudCommand": "gcloud scc findings list ORGANIZATION_ID"
+    }
+  },
+  {
+    "id": "certificate-authority-service",
+    "name": "Certificate Authority Service",
+    "prefix": "cas-",
+    "category": "security",
+    "icon": "/gcp-icons/certificate-authority-service.svg",
+    "description": "Google Certificate Authority Service enables you to deploy and manage private certificate authorities.",
+    "cloudProvider": "gcp",
+    "serviceId": "privateca.googleapis.com",
+    "resourcePattern": "projects/{project}/locations/{location}/caPools/{pool}",
+    "naming": {
+      "convention": "cas-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/certificate-authority-service/docs",
+      "pricing": "https://cloud.google.com/certificate-authority-service/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/privateca_ca_pool",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_privateca_ca_pool\" \"main\" {\n  name     = \"cas-${var.environment}\"\n  location = var.region\n  tier     = \"ENTERPRISE\"\n}",
+      "deploymentManager": "resources:\n- name: ca-pool\n  type: privateca.v1.caPool\n  properties:\n    caPoolId: cas-production\n    location: us-central1\n    tier: ENTERPRISE"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Certificate Authority Service?",
+      "How do I get started with Certificate Authority Service?",
+      "Can you show me how to deploy Certificate Authority Service with Terraform?",
+      "What is the pricing model for Certificate Authority Service?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/security/cas",
+      "gcloudCommand": "gcloud privateca pools list --location=LOCATION"
+    }
+  },
+  {
+    "id": "binary-authorization",
+    "name": "Binary Authorization",
+    "prefix": "ba-",
+    "category": "security",
+    "icon": "/gcp-icons/binary-authorization.svg",
+    "description": "Google Binary Authorization ensures only trusted container images are deployed on GKE.",
+    "cloudProvider": "gcp",
+    "serviceId": "binaryauthorization.googleapis.com",
+    "resourcePattern": "projects/{project}/policy",
+    "naming": {
+      "convention": "ba-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/binary-authorization/docs",
+      "pricing": "https://cloud.google.com/binary-authorization/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/binary_authorization_policy",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_binary_authorization_policy\" \"main\" {\n  default_admission_rule {\n    evaluation_mode  = \"ALWAYS_DENY\"\n    enforcement_mode = \"ENFORCED_BLOCK_AND_AUDIT_LOG\"\n  }\n}",
+      "deploymentManager": "# Binary Authorization is configured via\n# Console or gcloud"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Binary Authorization?",
+      "How do I get started with Binary Authorization?",
+      "Can you show me how to deploy Binary Authorization with Terraform?",
+      "What is the pricing model for Binary Authorization?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/security/binary-authorization",
+      "gcloudCommand": "gcloud container binauthz policy export"
+    }
+  },
+  {
+    "id": "vpc-service-controls",
+    "name": "VPC Service Controls",
+    "prefix": "vsc-",
+    "category": "security",
+    "icon": "/gcp-icons/vpc-service-controls.svg",
+    "description": "VPC Service Controls creates a security perimeter around Google Cloud resources to mitigate data exfiltration risks.",
+    "cloudProvider": "gcp",
+    "serviceId": "accesscontextmanager.googleapis.com",
+    "resourcePattern": "accessPolicies/{policy}/servicePerimeters/{perimeter}",
+    "naming": {
+      "convention": "vsc-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/vpc-service-controls/docs",
+      "pricing": "https://cloud.google.com/vpc-service-controls/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/access_context_manager_service_perimeter",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_access_context_manager_service_perimeter\" \"main\" {\n  parent = \"accessPolicies/${var.access_policy}\"\n  name   = \"accessPolicies/${var.access_policy}/servicePerimeters/vsc_${var.environment}\"\n  title  = \"vsc-${var.environment}\"\n\n  status {\n    restricted_services = [\"storage.googleapis.com\"]\n  }\n}",
+      "deploymentManager": "# VPC Service Controls are configured via\n# Access Context Manager"
+    },
+    "suggestedQuestions": [
+      "What are the key features of VPC Service Controls?",
+      "How do I get started with VPC Service Controls?",
+      "Can you show me how to deploy VPC Service Controls with Terraform?",
+      "What is the pricing model for VPC Service Controls?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/security/service-perimeter",
+      "gcloudCommand": "gcloud access-context-manager perimeters list --policy=POLICY_ID"
+    }
+  },
+  {
+    "id": "identity-aware-proxy",
+    "name": "Identity-Aware Proxy",
+    "prefix": "iap-",
+    "category": "security",
+    "icon": "/gcp-icons/identity-aware-proxy.svg",
+    "description": "Google Identity-Aware Proxy controls access to cloud applications and VMs running on Google Cloud.",
+    "cloudProvider": "gcp",
+    "serviceId": "iap.googleapis.com",
+    "naming": {
+      "convention": "iap-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/identity-aware-proxy/docs",
+      "pricing": "https://cloud.google.com/identity-aware-proxy/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/iap_web_iam",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_iap_web_iam_member\" \"main\" {\n  project = var.project_id\n  role    = \"roles/iap.httpsResourceAccessor\"\n  member  = \"user:${var.user_email}\"\n}",
+      "deploymentManager": "# IAP is configured via Console\n# or IAM policy bindings"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Identity-Aware Proxy?",
+      "How do I get started with Identity-Aware Proxy?",
+      "Can you show me how to deploy Identity-Aware Proxy with Terraform?",
+      "What is the pricing model for Identity-Aware Proxy?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/security/iap",
+      "gcloudCommand": "gcloud iap web get-iam-policy"
+    }
+  },
+  {
+    "id": "access-context-manager",
+    "name": "Access Context Manager",
+    "prefix": "acm-",
+    "category": "security",
+    "icon": "/gcp-icons/access-context-manager.svg",
+    "description": "Google Access Context Manager allows admins to define fine-grained, attribute-based access control for projects and resources.",
+    "cloudProvider": "gcp",
+    "serviceId": "accesscontextmanager.googleapis.com",
+    "resourcePattern": "accessPolicies/{policy}/accessLevels/{level}",
+    "naming": {
+      "convention": "acm-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/access-context-manager/docs",
+      "pricing": "https://cloud.google.com/access-context-manager/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/access_context_manager_access_level",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_access_context_manager_access_level\" \"main\" {\n  parent = \"accessPolicies/${var.access_policy}\"\n  name   = \"accessPolicies/${var.access_policy}/accessLevels/acm_${var.environment}\"\n  title  = \"acm-${var.environment}\"\n\n  basic {\n    conditions {\n      ip_subnetworks = [var.corp_cidr]\n    }\n  }\n}",
+      "deploymentManager": "# Access Context Manager is configured\n# via gcloud or Terraform"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Access Context Manager?",
+      "How do I get started with Access Context Manager?",
+      "Can you show me how to deploy Access Context Manager with Terraform?",
+      "What is the pricing model for Access Context Manager?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/security/access-level",
+      "gcloudCommand": "gcloud access-context-manager levels list --policy=POLICY_ID"
+    }
+  },
+  {
+    "id": "web-security-scanner",
+    "name": "Web Security Scanner",
+    "prefix": "wss-",
+    "category": "security",
+    "icon": "/gcp-icons/web-security-scanner.svg",
+    "description": "Google Web Security Scanner identifies security vulnerabilities in your App Engine, GKE, and Compute Engine web applications.",
+    "cloudProvider": "gcp",
+    "serviceId": "websecurityscanner.googleapis.com",
+    "resourcePattern": "projects/{project}/scanConfigs/{config}",
+    "naming": {
+      "convention": "wss-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/web-security-scanner/docs",
+      "pricing": "https://cloud.google.com/web-security-scanner/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "# Web Security Scanner is configured via Console\n# or the API",
+      "deploymentManager": "# Web Security Scanner is accessed via\n# Console or API"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Web Security Scanner?",
+      "How do I get started with Web Security Scanner?",
+      "Can you show me how to deploy Web Security Scanner with Terraform?",
+      "What is the pricing model for Web Security Scanner?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/security/web-scanner",
+      "gcloudCommand": "gcloud alpha web-security-scanner scan-configs list"
+    }
+  },
+  {
+    "id": "assured-workloads",
+    "name": "Assured Workloads",
+    "prefix": "aw-",
+    "category": "security",
+    "icon": "/gcp-icons/assured-workloads.svg",
+    "description": "Google Assured Workloads helps you apply security controls to your Google Cloud environment for regulatory compliance.",
+    "cloudProvider": "gcp",
+    "serviceId": "assuredworkloads.googleapis.com",
+    "resourcePattern": "organizations/{org}/locations/{location}/workloads/{workload}",
+    "naming": {
+      "convention": "aw-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/assured-workloads/docs",
+      "pricing": "https://cloud.google.com/assured-workloads/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/assured_workloads_workload",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "resource \"google_assured_workloads_workload\" \"main\" {\n  compliance_regime = \"FEDRAMP_MODERATE\"\n  display_name      = \"aw-${var.environment}\"\n  location          = var.region\n  organization      = var.org_id\n}",
+      "deploymentManager": "# Assured Workloads is configured via Console"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Assured Workloads?",
+      "How do I get started with Assured Workloads?",
+      "Can you show me how to deploy Assured Workloads with Terraform?",
+      "What is the pricing model for Assured Workloads?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://console.cloud.google.com/assured-workloads",
+      "gcloudCommand": "gcloud assured workloads list --location=LOCATION --organization=ORG_ID"
+    }
+  },
+  {
+    "id": "looker-studio",
+    "name": "Looker Studio",
+    "prefix": "ls-",
+    "category": "business-apps",
+    "icon": "/gcp-icons/looker-studio.svg",
+    "description": "Google Looker Studio (formerly Data Studio) is a free tool for creating interactive dashboards and reports.",
+    "cloudProvider": "gcp",
+    "serviceId": "datastudio.googleapis.com",
+    "naming": {
+      "convention": "ls-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/looker-studio/docs",
+      "pricing": "https://cloud.google.com/looker-studio/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "# Looker Studio is a web application\n# Access at lookerstudio.google.com",
+      "deploymentManager": "# Looker Studio is a managed web service\n# No Deployment Manager resource needed"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Looker Studio?",
+      "How do I get started with Looker Studio?",
+      "Can you show me how to deploy Looker Studio with Terraform?",
+      "What is the pricing model for Looker Studio?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://lookerstudio.google.com",
+      "gcloudCommand": "gcloud info"
+    }
+  },
+  {
+    "id": "appsheet",
+    "name": "AppSheet",
+    "prefix": "as-",
+    "category": "business-apps",
+    "icon": "/gcp-icons/appsheet.svg",
+    "description": "Google AppSheet is a no-code application development platform for building mobile and web apps.",
+    "cloudProvider": "gcp",
+    "serviceId": "appsheet.googleapis.com",
+    "naming": {
+      "convention": "as-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/appsheet/docs",
+      "pricing": "https://cloud.google.com/appsheet/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "# AppSheet is a no-code platform\n# Access at appsheet.com",
+      "deploymentManager": "# AppSheet is a managed web service\n# No Deployment Manager resource needed"
+    },
+    "suggestedQuestions": [
+      "What are the key features of AppSheet?",
+      "How do I get started with AppSheet?",
+      "Can you show me how to deploy AppSheet with Terraform?",
+      "What is the pricing model for AppSheet?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://www.appsheet.com",
+      "gcloudCommand": "gcloud info"
+    }
+  },
+  {
+    "id": "google-workspace-essentials",
+    "name": "Google Workspace Essentials",
+    "prefix": "gwe-",
+    "category": "business-apps",
+    "icon": "/gcp-icons/google-workspace-essentials.svg",
+    "description": "Google Workspace Essentials provides collaboration and productivity tools including Meet, Drive, Docs, and Chat.",
+    "cloudProvider": "gcp",
+    "serviceId": "admin.googleapis.com",
+    "naming": {
+      "convention": "gwe-{workload}-{environment}",
+      "length": "1-63",
+      "validCharacters": "Lowercase letters, numbers, hyphens",
+      "scope": "project"
+    },
+    "references": {
+      "googleCloudDocs": "https://cloud.google.com/google-workspace-essentials/docs",
+      "pricing": "https://cloud.google.com/google-workspace-essentials/pricing",
+      "terraformDocs": "https://registry.terraform.io/providers/hashicorp/google/latest/docs",
+      "deploymentManagerDocs": "https://cloud.google.com/deployment-manager/docs/configuration/supported-resource-types"
+    },
+    "code": {
+      "terraform": "# Google Workspace is managed via Admin Console\n# at admin.google.com",
+      "deploymentManager": "# Google Workspace is a managed service\n# No Deployment Manager resource needed"
+    },
+    "suggestedQuestions": [
+      "What are the key features of Google Workspace Essentials?",
+      "How do I get started with Google Workspace Essentials?",
+      "Can you show me how to deploy Google Workspace Essentials with Terraform?",
+      "What is the pricing model for Google Workspace Essentials?"
+    ],
+    "utilities": {
+      "consoleUrl": "https://admin.google.com",
+      "gcloudCommand": "gcloud info"
+    }
+  }
+]

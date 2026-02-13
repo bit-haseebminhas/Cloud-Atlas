@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { CloudResource, AzureResource, AwsResource } from "@/types/resource";
-import { isAzureResource } from "@/lib/cloud-resources";
+import { CloudResource, AzureResource, AwsResource, GcpResource } from "@/types/resource";
+import { isAzureResource, isGcpResource } from "@/lib/cloud-resources";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -43,7 +43,8 @@ export function ChatSection({ resource }: ChatSectionProps) {
             name: resource.name,
             description: resource.description,
             namespace: isAzureResource(resource) ? (resource as AzureResource).namespace : undefined,
-            serviceNamespace: !isAzureResource(resource) ? (resource as AwsResource).serviceNamespace : undefined,
+            serviceNamespace: !isAzureResource(resource) && !isGcpResource(resource) ? (resource as AwsResource).serviceNamespace : undefined,
+            serviceId: isGcpResource(resource) ? (resource as GcpResource).serviceId : undefined,
             category: resource.category,
             cloudProvider: resource.cloudProvider,
             naming: resource.naming,

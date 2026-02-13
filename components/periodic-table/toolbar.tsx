@@ -36,10 +36,18 @@ export function Toolbar({
   cloudProvider,
 }: ToolbarProps) {
   const handleShare = async () => {
-    const title = cloudProvider === "azure" ? "Azure Atlas | BITSUMMIT" : "AWS Atlas | BITSUMMIT";
-    const text = cloudProvider === "azure"
-      ? "Explore Azure services with Azure Atlas"
-      : "Explore AWS services with AWS Atlas";
+    const titles: Record<CloudProvider, string> = {
+      azure: "Azure Atlas | BITSUMMIT",
+      aws: "AWS Atlas | BITSUMMIT",
+      gcp: "GCP Atlas | BITSUMMIT",
+    };
+    const texts: Record<CloudProvider, string> = {
+      azure: "Explore Azure services with Azure Atlas",
+      aws: "Explore AWS services with AWS Atlas",
+      gcp: "Explore GCP services with GCP Atlas",
+    };
+    const title = titles[cloudProvider];
+    const text = texts[cloudProvider];
 
     if (navigator.share) {
       await navigator.share({
@@ -52,13 +60,19 @@ export function Toolbar({
     }
   };
 
-  const searchPlaceholder = cloudProvider === "azure"
-    ? "Search Azure services..."
-    : "Search AWS services...";
+  const searchPlaceholders: Record<CloudProvider, string> = {
+    azure: "Search Azure services...",
+    aws: "Search AWS services...",
+    gcp: "Search GCP services...",
+  };
+  const searchPlaceholder = searchPlaceholders[cloudProvider];
 
-  const expertLabel = cloudProvider === "azure"
-    ? "Talk to Azure Expert"
-    : "Talk to AWS Expert";
+  const expertLabels: Record<CloudProvider, string> = {
+    azure: "Talk to Azure Expert",
+    aws: "Talk to AWS Expert",
+    gcp: "Talk to GCP Expert",
+  };
+  const expertLabel = expertLabels[cloudProvider];
 
   const handleFullscreen = () => {
     if (document.fullscreenElement) {
@@ -210,7 +224,7 @@ export function Toolbar({
                   Talk to Expert
                 </Button>
               </TooltipTrigger>
-              <TooltipContent>Contact BITSUMMIT {cloudProvider === "azure" ? "Azure" : "AWS"} experts</TooltipContent>
+              <TooltipContent>Contact BITSUMMIT {{ azure: "Azure", aws: "AWS", gcp: "GCP" }[cloudProvider]} experts</TooltipContent>
             </Tooltip>
 
             {/* Zoom controls */}
