@@ -2,7 +2,7 @@
 
 An interactive periodic table of Azure services with AI-powered chat assistance. Built by BITSUMMIT.
 
-**Live Site:** [azureperiodictable.bitsummit.com](https://azureperiodictable.bitsummit.com)
+**Live Site:** [cloudatlas.bitsummit.com](https://cloudatlas.bitsummit.com)
 
 ## Features
 
