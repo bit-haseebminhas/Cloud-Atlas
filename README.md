@@ -102,8 +102,4 @@ This project is configured for Azure Static Web Apps with GitHub Actions CI/CD.
 
 ## License
 
-Proprietary - BITSUMMIT
-
-## Contributing
-
-This is a private project. Contact BITSUMMIT for contribution guidelines.
+OpenSource
